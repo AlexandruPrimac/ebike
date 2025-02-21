@@ -3,20 +3,14 @@
 ## Authors:##
 **Team:** 1
 
-**Team Members:** - Tanguy Garaedts -
+**Team Members:** 
+- Tanguy Garaedts
 
-                  - Alexandru Primac -
+- Alexandru Primac
 
-                  - Maria Alexandra Miron Gavril -
+- Maria Alexandra Miron Gavril
 
-                  - Tom Van Meel -
-
-
-**emails:** - alexandru.primac@student.kdg.be -
-            - tanguy.geraedts@student.kdg.be - 
-            - mariaalexandra.mirongavril@student.kdg.be -
-            - tom.vanmeel@student.kdg.be -
-
+- Tom Van Meel
 
 **Class:** ACS201
 
@@ -61,3 +55,9 @@ This project outlines the core structure of the system, which manages electric b
 3. Add the PostgreSQL data source. 
 
 ![alt text](DataSource Setup.png)
+
+#### Support and Contact
+- tanguy.geraedts@student.kdg.be
+- gabriel.uwaila@student.kdg.be
+- tom.vanmeel@student.kdg.be
+- alexandru.primac@student.kdg.be
