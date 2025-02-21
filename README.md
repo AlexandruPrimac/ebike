@@ -57,7 +57,8 @@ This project outlines the core structure of the system, which manages electric b
 ![alt text](DataSource Setup.png)
 
 #### Support and Contact
+
 - tanguy.geraedts@student.kdg.be
-- gabriel.uwaila@student.kdg.be
+- mariaalexandra.mirongavril@student.kdg.be
 - tom.vanmeel@student.kdg.be
 - alexandru.primac@student.kdg.be
