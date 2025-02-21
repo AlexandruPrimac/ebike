@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.domain.bike;
+package be.kdg.springprojectebike.domain.bike.enums;
 
 import lombok.Getter;
 
@@ -7,10 +7,10 @@ public enum DriveType {
     CHAIN("Chain"),
     BELT("Belt");
 
-    private final String name;
+    private final String displayName;
 
     DriveType(String name) {
-        this.name = name;
+        this.displayName = name;
     }
 
 }

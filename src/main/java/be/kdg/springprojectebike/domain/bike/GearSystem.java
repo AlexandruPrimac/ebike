@@ -15,7 +15,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class GearSystem extends BaseEntity {
+public class GearSystem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

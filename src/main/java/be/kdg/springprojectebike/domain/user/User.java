@@ -21,7 +21,7 @@ public abstract class User extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
-    private String name;
+    private String username;
     private String email;
     private String password;
 }

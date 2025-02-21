@@ -15,7 +15,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Motor extends BaseEntity {
+public class Motor {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.domain.bike;
 
+import be.kdg.springprojectebike.domain.bike.enums.DriveType;
 import be.kdg.springprojectebike.domain.util.BaseEntity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
