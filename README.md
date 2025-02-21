@@ -1,9 +1,10 @@
-# Spring Project ebike EvalEbike - Integration 4
+# Spring Project ebike - EvalEbike - Integration 4
 
 ## Authors:##
 **Team:** 1
 
-**Team Members:** - Tanguy Garaedts
+**Team Members:** 
+                - Tanguy Garaedts
 
                  - Alexandru Primac
 
@@ -12,12 +13,13 @@
                  - Tom Van Meel
 
 
-**emails:** - alexandru.primac@student.kdg.be
+**emails:** 
+            - alexandru.primac@student.kdg.be
 
             - tanguy.geraedts@student.kdg.be  
 
             - mariaalexandra.mirongavril@student.kdg.be
-            
+
             - tom.vanmeel@student.kdg.be
 
 
