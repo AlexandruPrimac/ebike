@@ -1,17 +1,24 @@
 # Spring Project ebike EvalEbike - Integration 4
 
-## Authors ##
+## Authors:##
 **Team:** 1
 
-**Team Members** Tanguy Garaedts
-                 Alexandru Primac
-                 Maria Alexandra Miron Gavril
-                 Tom Van Meel
+**Team Members:** - Tanguy Garaedts
 
-**emails:** alexandru.primac@student.kdg.be
-            tanguy.geraedts@student.kdg.be  
-            mariaalexandra.mirongavril@student.kdg.be
-            tom.vanmeel@student.kdg.be
+                 - Alexandru Primac
+
+                 - Maria Alexandra Miron Gavril
+
+                 - Tom Van Meel
+
+
+**emails:** - alexandru.primac@student.kdg.be
+
+            - tanguy.geraedts@student.kdg.be  
+
+            - mariaalexandra.mirongavril@student.kdg.be
+            
+            - tom.vanmeel@student.kdg.be
 
 
 **Class:** ACS201
@@ -23,12 +30,6 @@
 ## Domain Explanation 
 ### Domain Overview:
 This project outlines the core structure of the system, which manages electric bikes, their users, and testing procedures. It defines key components, their attributes, and how they interact.
-The system revolves around:
-Data Handling: Real-time test data storage and measurement units.
-Users (Customers, Technicians, Admins)
-Bikes (Customer Bikes, Batteries, Motors)
-Testing (Performance, Battery, Safety)
-Locations (Workshops, Test Centers)
 
 ### The system revolves around:
 1. **Data Handling**:
