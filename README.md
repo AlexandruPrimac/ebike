@@ -35,7 +35,7 @@ This project outlines the core structure of the system, which manages electric b
 4. **Testing**:
    - Performance, Battery, Safety, functional operations, visual inspection, test types.
 
-5. **Testing**:
+5. **Location**:
    - Workshops, Test Centers
 
 ---
