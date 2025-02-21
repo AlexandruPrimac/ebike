@@ -1,6 +1,6 @@
 # Spring Project ebike EvalEbike - Integration 4
 
-## Authors:##
+## Authors:
 **Team:** 1
 
 **Team Members:** 
@@ -55,6 +55,11 @@ This project outlines the core structure of the system, which manages electric b
 3. Add the PostgreSQL data source. 
 
 ![alt text](DataSource Setup.png)
+
+
+---
+
+---
 
 #### Support and Contact
 
