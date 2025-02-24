@@ -47,10 +47,7 @@ public class Test extends BaseEntity {
     private Location location;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<Check> checkList;
-
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<PlannedTest> plannedTests;
+    private List<TestCheck> checkList;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
     private List<DataFrame> dataFrames;
@@ -60,4 +57,7 @@ public class Test extends BaseEntity {
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
     private List<FunctionalOperation> functionalOperations;
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
+    private List<TestAssignment> testAssignments;
 }

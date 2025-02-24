@@ -10,5 +10,8 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 public class SuperAdmin extends User {
-
+    @Override
+    public String getRole() {
+        return "SUPER_ADMIN";
+    }
 }
