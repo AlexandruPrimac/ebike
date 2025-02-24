@@ -24,7 +24,4 @@ public class Check {
 
     private Boolean isDone;
 
-    @ManyToOne
-    @JoinColumn(name = "test_uuid")
-    private Test test;
 }

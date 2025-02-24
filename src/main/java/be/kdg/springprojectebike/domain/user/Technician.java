@@ -11,4 +11,8 @@ import lombok.*;
 @AllArgsConstructor
 public class Technician extends User {
 
+    @Override
+    public String getRole() {
+        return "TECHNICIAN";
+    }
 }
