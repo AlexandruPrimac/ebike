@@ -1,9 +1,9 @@
-INSERT INTO users (uuid, username, email, password, created_at, updated_at, user_type)
+INSERT INTO users (uuid, first_name, last_name, username, email, password, created_at, updated_at, user_type)
 VALUES
-    ('11111111-1111-1111-1111-111111111111', 'customer', 'customer@example.com', '$2a$10$7KoHadmIhA78QNenXHtEeuOiLJLYbe35XdUU8dKBVaPgM9CfxnSEm', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'Customer'),
-    ('22222222-2222-2222-2222-222222222222', 'technician', 'technician@example.com', '$2a$10$rPfEM6LqOBakAcCjjbeiS.3meHjOTxsEyADgZ1.kepxEMQK7VRyPm', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'Technician'),
-    ('33333333-3333-3333-3333-333333333333', 'admin','admin@example.com', '$2a$10$8N4IGRLlQxPoWz6fOB1Tn./nWLbodrZVcHoMZTMi9Xn2USlbENc3e', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'Admin'),
-    ('44444444-4444-4444-4444-444444444444', 'superadmin', 'superadmin@example.com', '$2a$10$PRilLH54M5rqaYPRjCAJEuV6U35TO/Lo4mAjBbdoFAluOTNm4LSoG', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'SuperAdmin');
+    ('11111111-1111-1111-1111-111111111111', 'bob', 'sponge','customer', 'customer@example.com', '$2a$10$7KoHadmIhA78QNenXHtEeuOiLJLYbe35XdUU8dKBVaPgM9CfxnSEm', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'Customer'),
+    ('22222222-2222-2222-2222-222222222222', 'star', 'patrik','technician', 'technician@example.com', '$2a$10$rPfEM6LqOBakAcCjjbeiS.3meHjOTxsEyADgZ1.kepxEMQK7VRyPm', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'Technician'),
+    ('33333333-3333-3333-3333-333333333333', 'george', 'lucas','admin','admin@example.com', '$2a$10$8N4IGRLlQxPoWz6fOB1Tn./nWLbodrZVcHoMZTMi9Xn2USlbENc3e', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'Admin'),
+    ('44444444-4444-4444-4444-444444444444', 'man', 'super','superadmin', 'superadmin@example.com', '$2a$10$PRilLH54M5rqaYPRjCAJEuV6U35TO/Lo4mAjBbdoFAluOTNm4LSoG', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'SuperAdmin');
 
 -- Insert into child tables
 INSERT INTO customers (uuid)

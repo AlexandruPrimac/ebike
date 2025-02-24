@@ -1,14 +1,18 @@
 package be.kdg.springprojectebike.service.user;
 
+import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
 import be.kdg.springprojectebike.repository.user.UserRepository;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * Custom service implementation of UserDetailsService that loads user details from the database.
@@ -37,7 +41,7 @@ public class CustomUserDetailsService implements UserDetailsService {
      * @throws UsernameNotFoundException if the user with the provided username doesn't exist
      */
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public CustomUserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         logger.debug("Fetching user details for username: {}", username);
 
         User user = userRepository.findByUsername(username)
@@ -48,10 +52,12 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         logger.debug("User found: {} with role(s): {}", user.getUsername(), user.getRole());
 
-        return org.springframework.security.core.userdetails.User
-                .withUsername(user.getUsername())
-                .password(user.getPassword())
-                .roles(user.getRole())
-                .build();
+        return new CustomUserDetails(
+                user.getUuid(),
+                user.getUsername(),
+                user.getPassword(),
+                "", //add Picture Later
+                List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole()))
+        );
     }
 }
