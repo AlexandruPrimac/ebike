@@ -55,5 +55,4 @@ public class TechnicianService {
         return technicians;
     }
 
-
 }

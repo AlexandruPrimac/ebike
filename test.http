@@ -1,0 +1,9 @@
+### Create a new technician
+POST http://localhost:80/api/technicians
+Content-Type: application/json
+
+{
+  "username": "newTechnician",
+  "password": "securePassword123",
+  "email": "technician@example.com"
+}
