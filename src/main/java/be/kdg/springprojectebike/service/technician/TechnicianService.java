@@ -1,0 +1,59 @@
+package be.kdg.springprojectebike.service.technician;
+
+import be.kdg.springprojectebike.domain.user.Technician;
+import be.kdg.springprojectebike.exceptions.UserNotFoundException;
+import be.kdg.springprojectebike.repository.technician.TechnicianRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.UUID;
+
+
+/**
+ * Technician Service that handles all user information about technicians.
+ */
+@Service
+public class TechnicianService {
+
+    private static final Logger logger = LoggerFactory.getLogger(TechnicianService.class.getName());
+
+    private final TechnicianRepository technicianRepository;
+
+    public TechnicianService(TechnicianRepository technicianRepository) {
+        this.technicianRepository = technicianRepository;
+    }
+
+
+    /**
+     * Finds a technician by their unique UUID.
+     *
+     * @param id The UUID of the technician to find.
+     * @return The found Technician object.
+     * @throws UserNotFoundException If no technician with the given UUID is found.
+     */
+    public Technician findTechnicianById(UUID id) {
+        Technician technician = technicianRepository.findById(id)
+                .orElseThrow(() -> {
+                    logger.error("User not found with uuid: {}", id);
+                    return new UserNotFoundException("User not found with uuid: " + id);
+                });
+
+        logger.info("Technician: {}", technician);
+        return technician;
+    }
+
+    /**
+     * Retrieves a list of all technicians from the database.
+     *
+     * @return A list of all Technician objects.
+     */
+    public List<Technician> findAllTechnicians() {
+        List<Technician> technicians = technicianRepository.findAll();
+        logger.info("Successfully retrieved all Technicians with count: {}", technicians.size());
+        return technicians;
+    }
+
+
+}
