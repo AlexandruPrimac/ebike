@@ -26,7 +26,7 @@ public class TestAssignment {
 
     @OneToOne
     @JoinColumn(name = "test_definition_uuid")
-    private TestDefinition testDefinition;
+    private TestType testDefinition;
 
 
 }

@@ -10,12 +10,12 @@ import lombok.Setter;
 import java.util.UUID;
 
 @Entity
-@Table(name = "test_definitions")
+@Table(name = "test_types")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class TestDefinition {
+public class TestType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
