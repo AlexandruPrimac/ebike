@@ -1,9 +1,9 @@
-package be.kdg.springprojectebike.service.technician;
+package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.api.dto.TechnicianDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
-import be.kdg.springprojectebike.repository.technician.TechnicianRepository;
+import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
