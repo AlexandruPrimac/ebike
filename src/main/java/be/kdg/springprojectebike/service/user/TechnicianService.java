@@ -4,6 +4,7 @@ import be.kdg.springprojectebike.api.dto.TechnicianDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
+import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -86,15 +87,14 @@ public class TechnicianService {
         Technician technician = technicianRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("Technician not found with ID: " + id));
 
-        if (StringUtils.hasText(technicianDTO.getUsername())) {
-            technician.setUsername(technicianDTO.getUsername());
-        }
-        if (StringUtils.hasText(technicianDTO.getEmail())) {
-            technician.setEmail(technicianDTO.getEmail());
-        }
+
+        FieldUpdateUtil.updateFieldIfNotEmpty(technicianDTO.getUsername(), technician::setUsername);
+        FieldUpdateUtil.updateFieldIfNotEmpty(technicianDTO.getEmail(), technician::setEmail);
+
         if (StringUtils.hasText(technicianDTO.getPassword())) {
             technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
         }
+
 
         logger.info("Technician updated successfully: {}", technician);
         return technicianRepository.save(technician);
