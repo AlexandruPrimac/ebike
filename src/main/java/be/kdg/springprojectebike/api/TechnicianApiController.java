@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.api;
 
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.api.dto.TechnicianDTO;
-import be.kdg.springprojectebike.service.technician.TechnicianService;
+import be.kdg.springprojectebike.service.user.TechnicianService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;

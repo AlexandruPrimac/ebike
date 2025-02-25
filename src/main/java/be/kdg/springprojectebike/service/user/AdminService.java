@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.domain.user.Admin;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
-import be.kdg.springprojectebike.repository.admin.AdminRepository;
+import be.kdg.springprojectebike.repository.user.AdminRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
