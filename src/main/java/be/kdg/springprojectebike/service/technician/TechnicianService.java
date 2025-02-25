@@ -1,10 +1,12 @@
 package be.kdg.springprojectebike.service.technician;
 
+import be.kdg.springprojectebike.api.dto.TechnicianDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
 import be.kdg.springprojectebike.repository.technician.TechnicianRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,9 +22,12 @@ public class TechnicianService {
     private static final Logger logger = LoggerFactory.getLogger(TechnicianService.class.getName());
 
     private final TechnicianRepository technicianRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public TechnicianService(TechnicianRepository technicianRepository) {
+
+    public TechnicianService(TechnicianRepository technicianRepository, PasswordEncoder passwordEncoder) {
         this.technicianRepository = technicianRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
 
@@ -55,5 +60,17 @@ public class TechnicianService {
         return technicians;
     }
 
+    /**
+     * creates a technician
+     * @param technicianDTO
+     * @return
+     */
+    public Technician createTechnician(TechnicianDTO technicianDTO) {
+        Technician technician = new Technician();
+        technician.setUsername(technicianDTO.getUsername());
+        technician.setEmail(technicianDTO.getEmail());
+        technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
 
+        return technicianRepository.save(technician);
+    }
 }

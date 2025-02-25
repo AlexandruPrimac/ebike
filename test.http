@@ -1,0 +1,16 @@
+### Log in as an admin or technician
+POST http://localhost/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+username=admin
+&password=admin
+
+### Create a new technician
+POST http://localhost:80/api/technicians
+Content-Type: application/json
+
+{
+  "username": "newTechnician",
+  "password": "securePassword123",
+  "email": "technician@example.com"
+}
