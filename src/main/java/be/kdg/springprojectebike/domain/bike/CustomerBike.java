@@ -23,6 +23,8 @@ public class CustomerBike extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID uuid;
 
+    private String bikeName;
+
     @Column(unique = true)
     private int frameNumber;
 

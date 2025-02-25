@@ -1,8 +1,10 @@
 package be.kdg.springprojectebike.api;
 
 
+import be.kdg.springprojectebike.api.dto.CustomerBikeDTO;
 import be.kdg.springprojectebike.api.dto.CustomerDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.util.AuthComponent;
 import org.slf4j.Logger;
@@ -14,6 +16,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -23,11 +26,24 @@ public class CustomerApiController {
     private static final Logger logger = LoggerFactory.getLogger(CustomerApiController.class);
 
     private final CustomerService customerService;
+    private final CustomerBikeService customerBikeService;
     private final AuthComponent authComponent;
 
-    public CustomerApiController(CustomerService customerService, AuthComponent authComponent) {
+    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent) {
         this.customerService = customerService;
+        this.customerBikeService = customerBikeService;
         this.authComponent = authComponent;
+    }
+
+
+    @GetMapping("/{id}/bikes")
+    public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        if (!authComponent.hasPermission(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        List<CustomerBikeDTO> customerBikeDTOS = customerBikeService.getBikesByCustomerId(id);
+        return ResponseEntity.ok(customerBikeDTOS);
     }
 
     @PutMapping("/{id}")
