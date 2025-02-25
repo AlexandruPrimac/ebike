@@ -2,10 +2,13 @@ package be.kdg.springprojectebike.api;
 
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.api.dto.TechnicianDTO;
-import be.kdg.springprojectebike.service.user.TechnicianService;
+import be.kdg.springprojectebike.service.technician.TechnicianService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/technicians")
@@ -19,8 +22,15 @@ public class TechnicianApiController {
 
     @PostMapping()
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Technician> createTechnician(@RequestBody TechnicianDTO technicianDTO) {
+    public ResponseEntity<Technician> createTechnician(@Valid @RequestBody TechnicianDTO technicianDTO) {
         Technician technician = technicianService.createTechnician(technicianDTO);
         return ResponseEntity.ok(technician);
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<Technician> updateTechnician(@PathVariable UUID id, @Valid @RequestBody TechnicianDTO technicianDTO) {
+        Technician updatedTechnician = technicianService.updateTechnician(id, technicianDTO);
+        return ResponseEntity.ok(updatedTechnician);
     }
 }

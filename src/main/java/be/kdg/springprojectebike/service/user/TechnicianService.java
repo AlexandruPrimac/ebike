@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 import java.util.UUID;
@@ -71,6 +72,31 @@ public class TechnicianService {
         technician.setEmail(technicianDTO.getEmail());
         technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
 
+        return technicianRepository.save(technician);
+    }
+
+    /**
+     * Updates a technician's details.
+     * @param id Technician UUID
+     * @param technicianDTO Updated fields
+     * @return Updated Technician
+     * @throws UserNotFoundException If technician is not found
+     */
+    public Technician updateTechnician(UUID id, TechnicianDTO technicianDTO) {
+        Technician technician = technicianRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("Technician not found with ID: " + id));
+
+        if (StringUtils.hasText(technicianDTO.getUsername())) {
+            technician.setUsername(technicianDTO.getUsername());
+        }
+        if (StringUtils.hasText(technicianDTO.getEmail())) {
+            technician.setEmail(technicianDTO.getEmail());
+        }
+        if (StringUtils.hasText(technicianDTO.getPassword())) {
+            technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
+        }
+
+        logger.info("Technician updated successfully: {}", technician);
         return technicianRepository.save(technician);
     }
 }
