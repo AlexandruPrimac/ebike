@@ -8,6 +8,22 @@
 <body>
 <h1>Welcome to the Admin Dashboard!</h1>
 <p>You have access to admin-only features here.</p>
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Admin Information</h5>
+            <p><strong>Username:</strong> <span th:text="${admin.username}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${admin.email}"></span></p>
+            <p><strong>First Name:</strong> <span th:text="${admin.firstName}"></span></p>
+            <p><strong>Last Name:</strong> <span th:text="${admin.lastName}"></span></p>
+            <p><strong>Created At:</strong> <span th:text="${admin.createdAt}"></span></p>
+            <p><strong>Updated At:</strong> <span th:text="${admin.updatedAt}"></span></p>
+        </div>
+    </div>
+</div>
+
+
 <p>To log out, click the button below:</p>
 <form action="/auth/logout" method="POST">
     <button type="submit">Logout</button>
