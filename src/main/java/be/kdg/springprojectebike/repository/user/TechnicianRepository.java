@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.repository.technician;
+package be.kdg.springprojectebike.repository.user;
 
 import be.kdg.springprojectebike.domain.user.Technician;
 import org.springframework.data.jpa.repository.JpaRepository;

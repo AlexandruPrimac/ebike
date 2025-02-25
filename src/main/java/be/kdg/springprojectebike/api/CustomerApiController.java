@@ -1,0 +1,44 @@
+package be.kdg.springprojectebike.api;
+
+
+import be.kdg.springprojectebike.api.dto.CustomerDTO;
+import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.service.user.CustomerService;
+import be.kdg.springprojectebike.util.AuthComponent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/customers")
+public class CustomerApiController {
+
+    private static final Logger logger = LoggerFactory.getLogger(CustomerApiController.class);
+
+    private final CustomerService customerService;
+    private final AuthComponent authComponent;
+
+    public CustomerApiController(CustomerService customerService, AuthComponent authComponent) {
+        this.customerService = customerService;
+        this.authComponent = authComponent;
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPER_ADMIN')")
+    public ResponseEntity<CustomerDTO> updateCustomer(@PathVariable UUID id, @RequestBody CustomerDTO customerDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+
+        if (!authComponent.hasPermission(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        CustomerDTO updatedCustomerDTO = customerService.updateCustomer(id, customerDTO);
+        return ResponseEntity.ok(updatedCustomerDTO);
+    }
+}

@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.controller.user;
 
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
-import be.kdg.springprojectebike.service.technician.TechnicianService;
+import be.kdg.springprojectebike.service.user.TechnicianService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
