@@ -35,17 +35,6 @@ public class CustomerApiController {
         this.authComponent = authComponent;
     }
 
-
-    @GetMapping("/{id}/bikes")
-    public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        if (!authComponent.hasPermission(userDetails, id)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
-        }
-
-        List<CustomerBikeDTO> customerBikeDTOS = customerBikeService.getBikesByCustomerId(id);
-        return ResponseEntity.ok(customerBikeDTOS);
-    }
-
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN') or hasRole('SUPER_ADMIN')")
     public ResponseEntity<CustomerDTO> updateCustomer(@PathVariable UUID id, @RequestBody CustomerDTO customerDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
@@ -57,4 +46,26 @@ public class CustomerApiController {
         CustomerDTO updatedCustomerDTO = customerService.updateCustomer(id, customerDTO);
         return ResponseEntity.ok(updatedCustomerDTO);
     }
+
+    @GetMapping("/{id}/bikes")
+    public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        if (!authComponent.hasPermission(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        List<CustomerBikeDTO> customerBikeDTOS = customerBikeService.getBikesByCustomerId(id);
+        return ResponseEntity.ok(customerBikeDTOS);
+    }
+
+    @PostMapping("/{id}/bikes")
+    public ResponseEntity<CustomerBikeDTO> addBikeToCustomer(@PathVariable UUID id, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        if (!authComponent.hasPermission(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        CustomerBikeDTO savedBike = customerBikeService.addBikeToCustomer(id, bikeDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedBike);
+    }
+
+
 }
