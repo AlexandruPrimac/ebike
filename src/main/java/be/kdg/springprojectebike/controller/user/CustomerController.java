@@ -1,7 +1,14 @@
 package be.kdg.springprojectebike.controller.user;
 
+import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.domain.user.Customer;
+import be.kdg.springprojectebike.service.user.CustomerService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -10,8 +17,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @PreAuthorize("hasRole('CUSTOMER')")
 public class CustomerController {
 
+    private static final Logger logger = LoggerFactory.getLogger(CustomerController.class);
+
+    private final CustomerService customerService;
+
+    public CustomerController(CustomerService customerService) {
+        this.customerService = customerService;
+    }
+
     @GetMapping("/dashboard")
-    public String customerDashboard() {
+    public String customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+
+        Customer customer = customerService.findCustomerById(userDetails.getId());
+        model.addAttribute("customer", customer);
+
         return "dashboards/customerDashboard";
     }
 
