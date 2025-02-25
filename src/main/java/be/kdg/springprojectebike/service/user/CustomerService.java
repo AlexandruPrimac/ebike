@@ -1,8 +1,10 @@
 package be.kdg.springprojectebike.service.user;
 
+import be.kdg.springprojectebike.api.dto.CustomerDTO;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
+import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -67,5 +69,27 @@ public class CustomerService {
         List<Customer> customers = customerRepository.findAll();
         logger.info("Successfully retrieved all Customers with count: {}", customers.size());
         return customers;
+    }
+
+    /**
+     * Updates an existing customer with the provided customer details.
+     *
+     * @param id the unique identifier of the customer to be updated
+     * @param customerDTO the data transfer object containing the customer details to update
+     * @return the updated customer DTO after saving it to the repository
+     */
+    public CustomerDTO updateCustomer(UUID id, CustomerDTO customerDTO){
+        Customer customer = findCustomerById(id);
+
+        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getUsername(), customer::setUsername);
+        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getFirstName(), customer::setFirstName);
+        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getLastName(), customer::setLastName);
+        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getEmail(), customer::setEmail);
+        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getPassword(), customer::setPassword);
+
+        logger.info("Successfully updated Customer with id: {} ", id);
+        customerRepository.save(customer);
+
+        return modelMapper.map(customer, CustomerDTO.class);
     }
 }
