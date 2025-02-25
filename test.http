@@ -8,6 +8,7 @@ username=admin
 ### Create a new technician
 POST http://localhost:80/api/technicians
 Content-Type: application/json
+Cookie: JSESSIONID=1C9E00B33DD8A00BF41ED8670B49E0BE
 
 {
   "username": "newTechnician",
@@ -16,9 +17,9 @@ Content-Type: application/json
 }
 
 ### Update an existing technician (Admin only)
-PUT http://localhost/api/technicians/{{TECHNICIAN_ID}}
+PUT http://localhost/api/technicians/720b879e-2418-4e9a-9aad-c912760a600c
 Content-Type: application/json
-Authorization: Bearer {{TOKEN}}
+Cookie: JSESSIONID=1C9E00B33DD8A00BF41ED8670B49E0BE
 
 {
   "username": "updatedTechnician",
