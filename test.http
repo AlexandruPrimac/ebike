@@ -14,3 +14,13 @@ Content-Type: application/json
   "password": "securePassword123",
   "email": "technician@example.com"
 }
+
+### Update an existing technician (Admin only)
+PUT http://localhost/api/technicians/{{TECHNICIAN_ID}}
+Content-Type: application/json
+Authorization: Bearer {{TOKEN}}
+
+{
+  "username": "updatedTechnician",
+  "email": "updatedTechnician@example.com"
+}
