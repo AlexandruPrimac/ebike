@@ -3,6 +3,8 @@ package be.kdg.springprojectebike.service.user;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
+import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
+import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -18,9 +20,11 @@ public class CustomerService {
 
     private static final Logger logger = LoggerFactory.getLogger(CustomerService.class);
 
+    private final ModelMapper modelMapper;
     private final CustomerRepository customerRepository;
 
-    public CustomerService(CustomerRepository customerRepository) {
+    public CustomerService(ModelMapper modelMapper, CustomerRepository customerRepository) {
+        this.modelMapper = modelMapper;
         this.customerRepository = customerRepository;
     }
 
@@ -42,6 +46,17 @@ public class CustomerService {
         return customer;
     }
 
+    /**
+     * Finds a customer by UUID and converts it to a CustomerViewModel.
+     *
+     * @param id The UUID of the customer.
+     * @return The CustomerViewModel.
+     * @throws UserNotFoundException If no customer with the given UUID is found.
+     */
+    public CustomerViewModel findCustomerViewModelById(UUID id) {
+        Customer customer = findCustomerById(id);
+        return modelMapper.map(customer, CustomerViewModel.class);
+    }
 
     /**
      * Retrieves a list of all customers from the database.

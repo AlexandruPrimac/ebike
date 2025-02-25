@@ -3,6 +3,7 @@ package be.kdg.springprojectebike.controller.user;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.service.user.CustomerService;
+import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -28,8 +29,8 @@ public class CustomerController {
     @GetMapping("/dashboard")
     public String customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        Customer customer = customerService.findCustomerById(userDetails.getId());
-        model.addAttribute("customer", customer);
+        CustomerViewModel customerViewModel = customerService.findCustomerViewModelById(userDetails.getId());
+        model.addAttribute("customer", customerViewModel);
 
         return "dashboards/customerDashboard";
     }
