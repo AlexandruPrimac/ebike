@@ -13,26 +13,5 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserService {
 
-    private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
-
-    /**
-     * creates a technician
-     * @param technicianDTO
-     * @return
-     */
-    public Technician createTechnician(TechnicianDTO technicianDTO) {
-        Technician technician = new Technician();
-        technician.setUsername(technicianDTO.getUsername());
-        technician.setEmail(technicianDTO.getEmail());
-        technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
-
-        return userRepository.save(technician);
-    }
 }
 

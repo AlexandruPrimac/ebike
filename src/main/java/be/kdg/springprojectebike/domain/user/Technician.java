@@ -9,6 +9,7 @@ import lombok.*;
 @Getter
 @Setter
 @AllArgsConstructor
+@ToString
 public class Technician extends User {
 
     @Override
