@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.api;
 
 
+import be.kdg.springprojectebike.api.dto.CreateCustomerBikeDTO;
 import be.kdg.springprojectebike.api.dto.CustomerBikeDTO;
 import be.kdg.springprojectebike.api.dto.CustomerDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
@@ -58,7 +59,7 @@ public class CustomerApiController {
     }
 
     @PostMapping("/{id}/bikes")
-    public ResponseEntity<CustomerBikeDTO> addBikeToCustomer(@PathVariable UUID id, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<CustomerBikeDTO> addBikeToCustomer(@PathVariable UUID id, @RequestBody CreateCustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
         if (!authComponent.hasPermission(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
