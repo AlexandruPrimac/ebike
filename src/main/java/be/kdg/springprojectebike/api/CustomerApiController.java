@@ -60,7 +60,7 @@ public class CustomerApiController {
 
     @PostMapping("/{id}/bikes")
     public ResponseEntity<CustomerBikeDTO> addBikeToCustomer(@PathVariable UUID id, @RequestBody CreateCustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        if (!authComponent.hasPermission(userDetails, id)) {
+        if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
@@ -68,5 +68,13 @@ public class CustomerApiController {
         return ResponseEntity.status(HttpStatus.CREATED).body(savedBike);
     }
 
+    @PutMapping("/{id}/bikes")
+    public ResponseEntity<CustomerBikeDTO> updateBikeForCustomer(@PathVariable UUID id, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails){
+        if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
 
+        CustomerBikeDTO updatedBike = customerBikeService.updateCustomerBike(id, bikeDTO);
+        return ResponseEntity.status(HttpStatus.OK).body(updatedBike);
+    }
 }

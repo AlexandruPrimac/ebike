@@ -81,11 +81,11 @@ public class CustomerService {
     public CustomerDTO updateCustomer(UUID id, CustomerDTO customerDTO){
         Customer customer = findCustomerById(id);
 
-        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getUsername(), customer::setUsername);
-        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getFirstName(), customer::setFirstName);
-        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getLastName(), customer::setLastName);
-        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getEmail(), customer::setEmail);
-        FieldUpdateUtil.updateFieldIfNotEmpty(customerDTO.getPassword(), customer::setPassword);
+        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getUsername(), customer::setUsername);
+        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getFirstName(), customer::setFirstName);
+        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getLastName(), customer::setLastName);
+        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getEmail(), customer::setEmail);
+        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getPassword(), customer::setPassword);
 
         logger.info("Successfully updated Customer with id: {} ", id);
         customerRepository.save(customer);

@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.api.dto;
 
 import be.kdg.springprojectebike.domain.bike.Bike;
+import be.kdg.springprojectebike.domain.bike.enums.BikeSize;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,8 +15,8 @@ public class CustomerBikeDTO {
     private UUID uuid;
     private String bikeName;
     private String frameNumber;
-    private String bikeSize;
-    private double odometerReading;
+    private BikeSize bikeSize;
+    private Double odometerReading;
     private Instant createdAt;
     private Instant updatedAt;
 }

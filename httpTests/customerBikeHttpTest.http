@@ -20,3 +20,16 @@ Cookie: JSESSIONID=44CBB6C822ACFFDC1732BC2830B12B08
   "odometerReading": 250.75,
   "bikeId": "11111111-1111-1111-1111-111111111111"
 }
+
+### Update a Customer Bike
+PUT {{base_url}}/customers/{{id}}/bikes
+Content-Type: application/json
+Cookie: JSESSIONID=ED2868813182AC7481EE515B9DF7F3C6
+
+{
+  "uuid": "33333333-3333-3333-3333-333333333333",
+  "bikeName": "My Bike_UPDATED",
+  "frameNumber": "123456",
+  "bikeSize": "L",
+  "odometerReading": 1400
+}
