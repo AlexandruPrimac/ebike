@@ -1,8 +1,11 @@
 package be.kdg.springprojectebike.api;
 
 
+import be.kdg.springprojectebike.api.dto.CreateCustomerBikeDTO;
+import be.kdg.springprojectebike.api.dto.CustomerBikeDTO;
 import be.kdg.springprojectebike.api.dto.CustomerDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.util.AuthComponent;
 import org.slf4j.Logger;
@@ -14,6 +17,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -23,10 +27,12 @@ public class CustomerApiController {
     private static final Logger logger = LoggerFactory.getLogger(CustomerApiController.class);
 
     private final CustomerService customerService;
+    private final CustomerBikeService customerBikeService;
     private final AuthComponent authComponent;
 
-    public CustomerApiController(CustomerService customerService, AuthComponent authComponent) {
+    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent) {
         this.customerService = customerService;
+        this.customerBikeService = customerBikeService;
         this.authComponent = authComponent;
     }
 
@@ -40,5 +46,35 @@ public class CustomerApiController {
 
         CustomerDTO updatedCustomerDTO = customerService.updateCustomer(id, customerDTO);
         return ResponseEntity.ok(updatedCustomerDTO);
+    }
+
+    @GetMapping("/{id}/bikes")
+    public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        if (!authComponent.hasPermission(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        List<CustomerBikeDTO> customerBikeDTOS = customerBikeService.getBikesByCustomerId(id);
+        return ResponseEntity.ok(customerBikeDTOS);
+    }
+
+    @PostMapping("/{id}/bikes")
+    public ResponseEntity<CustomerBikeDTO> addBikeToCustomer(@PathVariable UUID id, @RequestBody CreateCustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        CustomerBikeDTO savedBike = customerBikeService.addBikeToCustomer(id, bikeDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedBike);
+    }
+
+    @PutMapping("/{id}/bikes")
+    public ResponseEntity<CustomerBikeDTO> updateBikeForCustomer(@PathVariable UUID id, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails){
+        if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        CustomerBikeDTO updatedBike = customerBikeService.updateCustomerBike(id, bikeDTO);
+        return ResponseEntity.status(HttpStatus.OK).body(updatedBike);
     }
 }

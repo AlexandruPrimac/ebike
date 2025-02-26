@@ -19,12 +19,26 @@ public class AuthComponent {
      * @return true if the authenticated user has permission, false otherwise.
      */
     public boolean hasPermission(CustomUserDetails userDetails, UUID resourceId) {
-        // First check if the user is Admin or Super Admin
         if (isAdminOrSuperAdmin(userDetails.getAuthorities())) {
-            return true; // Admins or Super Admins can modify any resource
+            return true;
         }
 
-        // If not an Admin or Super Admin, check if it's the same user (resourceId matches)
+        return userDetails.getId().equals(resourceId);
+    }
+
+    /**
+     * Checks if the authenticated user has permission to access or modify the resource.
+     * The permission is granted if the user is a Technician, Admin or Super Admin or if the user is modifying their own resource.
+     *
+     * @param userDetails The authenticated user's details.
+     * @param resourceId The ID of the resource being accessed or modified.
+     * @return true if the authenticated user has permission, false otherwise.
+     */
+    public boolean hasPermissionWithTechnician(CustomUserDetails userDetails, UUID resourceId) {
+        if(isAdminOrSuperAdmin(userDetails.getAuthorities())) {
+            return true;
+        }
+
         return userDetails.getId().equals(resourceId);
     }
 
@@ -58,6 +72,10 @@ public class AuthComponent {
      */
     private boolean isAdminOrSuperAdmin(Collection<? extends GrantedAuthority> authorities) {
         return hasRole(authorities, "ROLE_ADMIN") || hasRole(authorities, "ROLE_SUPER_ADMIN");
+    }
+
+    private boolean isTechnicianOrHigher(Collection<? extends GrantedAuthority> authorities) {
+        return hasRole(authorities, "ROLE_TECHNICIAN") || isAdminOrSuperAdmin(authorities);
     }
 
     /**

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Dashboard</title>
 </head>
-<body>
+<body th:attr="data-customer-id=${customer.uuid}">
 <h1>Welcome to the Customer Dashboard!</h1>
 <p>You have access to customer-only features here.</p>
 
@@ -23,9 +23,18 @@
     </div>
 </div>
 
+<div class="container mt-4">
+    <h2>Your Bikes</h2>
+    <div id="bikes-list">
+        <!-- Bikes will be loaded here dynamically -->
+    </div>
+</div>
+
 <p>To log out, click the button below:</p>
 <form action="/auth/logout" method="POST">
     <button type="submit">Logout</button>
 </form>
+
+<script src="/js/customer-dashboard-bikes.js"></script>
 </body>
 </html>

@@ -88,8 +88,8 @@ public class TechnicianService {
                 .orElseThrow(() -> new UserNotFoundException("Technician not found with ID: " + id));
 
 
-        FieldUpdateUtil.updateFieldIfNotEmpty(technicianDTO.getUsername(), technician::setUsername);
-        FieldUpdateUtil.updateFieldIfNotEmpty(technicianDTO.getEmail(), technician::setEmail);
+        FieldUpdateUtil.updateFieldIfNotNull(technicianDTO.getUsername(), technician::setUsername);
+        FieldUpdateUtil.updateFieldIfNotNull(technicianDTO.getEmail(), technician::setEmail);
 
         if (StringUtils.hasText(technicianDTO.getPassword())) {
             technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
