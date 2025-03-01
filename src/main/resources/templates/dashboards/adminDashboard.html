@@ -23,10 +23,13 @@
     </div>
 </div>
 
-
 <p>To log out, click the button below:</p>
 <form action="/auth/logout" method="POST">
     <button type="submit">Logout</button>
 </form>
+
+<!-- User Table Fragment -->
+<div th:replace="fragments/user-table :: userTable"></div>
+
 </body>
 </html>

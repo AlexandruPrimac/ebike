@@ -32,6 +32,9 @@ public class CustomerController {
         CustomerViewModel customerViewModel = customerService.findCustomerViewModelById(userDetails.getId());
         model.addAttribute("customer", customerViewModel);
 
+        String role = userDetails.getAuthorities().iterator().next().getAuthority();
+        model.addAttribute("role", role);
+
         return "dashboards/customerDashboard";
     }
 

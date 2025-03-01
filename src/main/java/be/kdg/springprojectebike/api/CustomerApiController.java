@@ -1,9 +1,7 @@
 package be.kdg.springprojectebike.api;
 
 
-import be.kdg.springprojectebike.api.dto.CreateCustomerBikeDTO;
-import be.kdg.springprojectebike.api.dto.CustomerBikeDTO;
-import be.kdg.springprojectebike.api.dto.CustomerDTO;
+import be.kdg.springprojectebike.api.dto.*;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.user.CustomerService;
@@ -34,6 +32,17 @@ public class CustomerApiController {
         this.customerService = customerService;
         this.customerBikeService = customerBikeService;
         this.authComponent = authComponent;
+    }
+
+    @GetMapping()
+    public ResponseEntity<List<UserDTO>> getAllCustomers(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestParam(value = "name", required = false) String name,
+            @RequestParam(value = "email", required = false) String email) {
+
+
+        List<UserDTO> users = customerService.findAllCustomers(name, email);
+        return ResponseEntity.ok(users);
     }
 
     @PutMapping("/{id}")

@@ -1,10 +1,12 @@
 package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.api.dto.TechnicianDTO;
+import be.kdg.springprojectebike.api.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
+import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,11 +25,13 @@ public class TechnicianService {
 
     private static final Logger logger = LoggerFactory.getLogger(TechnicianService.class.getName());
 
+    private final ModelMapper modelMapper;
     private final TechnicianRepository technicianRepository;
     private final PasswordEncoder passwordEncoder;
 
 
-    public TechnicianService(TechnicianRepository technicianRepository, PasswordEncoder passwordEncoder) {
+    public TechnicianService(ModelMapper modelMapper, TechnicianRepository technicianRepository, PasswordEncoder passwordEncoder) {
+        this.modelMapper = modelMapper;
         this.technicianRepository = technicianRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -56,10 +60,22 @@ public class TechnicianService {
      *
      * @return A list of all Technician objects.
      */
-    public List<Technician> findAllTechnicians() {
-        List<Technician> technicians = technicianRepository.findAll();
+    public List<UserDTO> findAllTechnicians(String name, String email) {
+        List<Technician> technicians;
+
+        if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
+            technicians = technicianRepository.findByFirstNameContainingIgnoreCaseAndEmailContainingIgnoreCase(name, email);
+        } else if (name != null && !name.isEmpty()) {
+            technicians = technicianRepository.findByFirstNameContainingIgnoreCase(name);
+        } else if (email != null && !email.isEmpty()) {
+            technicians = technicianRepository.findByEmailContainingIgnoreCase(email);
+        } else {
+            technicians = technicianRepository.findAll();
+        }
         logger.info("Successfully retrieved all Technicians with count: {}", technicians.size());
-        return technicians;
+        return technicians.stream()
+                .map(customer -> modelMapper.map(customer, UserDTO.class))
+                .toList();
     }
 
     /**
