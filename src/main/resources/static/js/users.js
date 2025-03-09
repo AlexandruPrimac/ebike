@@ -25,6 +25,8 @@ function displayUsers(users) {
     users.forEach(user => {
         let row = `<tr>
             <td>${user.username}</td>
+            <td>${user.firstName}</td>
+            <td>${user.lastName}</td>
             <td>${user.email}</td>
             <td>${user.role}</td>
         </tr>`;

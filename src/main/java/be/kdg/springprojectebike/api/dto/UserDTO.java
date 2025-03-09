@@ -11,6 +11,8 @@ public class UserDTO {
 
     private UUID uuid;
     private String username;
+    private String firstName;
+    private String lastName;
     private String email;
     private String role;
 
