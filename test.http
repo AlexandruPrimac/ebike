@@ -29,3 +29,17 @@ Cookie: JSESSIONID=1C9E00B33DD8A00BF41ED8670B49E0BE
   "username": "updatedTechnician",
   "email": "updatedTechnician@example.com"
 }
+
+###
+
+POST {{base_url}}/customers
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "JoeDoe",
+  "firstName": "Joe",
+  "lastName": "Doe",
+  "email": "john@gmail.com",
+  "password": "joe1234"
+}

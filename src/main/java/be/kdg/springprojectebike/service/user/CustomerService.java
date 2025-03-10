@@ -10,6 +10,7 @@ import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,10 +26,12 @@ public class CustomerService {
 
     private final ModelMapper modelMapper;
     private final CustomerRepository customerRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public CustomerService(ModelMapper modelMapper, CustomerRepository customerRepository) {
+    public CustomerService(ModelMapper modelMapper, CustomerRepository customerRepository, PasswordEncoder passwordEncoder) {
         this.modelMapper = modelMapper;
         this.customerRepository = customerRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /**
@@ -38,9 +41,9 @@ public class CustomerService {
      * @return The found Customer object.
      * @throws UserNotFoundException If no customer with the given UUID is found.
      */
-    public Customer findCustomerById(UUID id){
+    public Customer findCustomerById(UUID id) {
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(()-> {
+                .orElseThrow(() -> {
                     logger.error("Customer with id {} not found", id);
                     return new UserNotFoundException("Customer with id " + id + " not found");
                 });
@@ -66,7 +69,7 @@ public class CustomerService {
      *
      * @return A list of all Customer objects.
      */
-    public List<UserDTO> findAllCustomers(String name, String email){
+    public List<UserDTO> findAllCustomers(String name, String email) {
         List<Customer> customers;
 
         if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
@@ -89,11 +92,11 @@ public class CustomerService {
     /**
      * Updates an existing customer with the provided customer details.
      *
-     * @param id the unique identifier of the customer to be updated
+     * @param id          the unique identifier of the customer to be updated
      * @param customerDTO the data transfer object containing the customer details to update
      * @return the updated customer DTO after saving it to the repository
      */
-    public CustomerDTO updateCustomer(UUID id, CustomerDTO customerDTO){
+    public CustomerDTO updateCustomer(UUID id, CustomerDTO customerDTO) {
         Customer customer = findCustomerById(id);
 
         FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getUsername(), customer::setUsername);
@@ -106,5 +109,16 @@ public class CustomerService {
         customerRepository.save(customer);
 
         return modelMapper.map(customer, CustomerDTO.class);
+    }
+
+    public Customer add(String username, String firstName, String lastName, String email, String password) {
+        Customer user = new Customer();
+        logger.info("Adding user: {}", user);
+        user.setUsername(username);
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setEmail(email);
+        user.setPassword(passwordEncoder.encode(password));
+        return customerRepository.save(user);
     }
 }

@@ -3,16 +3,17 @@ package be.kdg.springprojectebike.api;
 
 import be.kdg.springprojectebike.api.dto.*;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,11 +28,13 @@ public class CustomerApiController {
     private final CustomerService customerService;
     private final CustomerBikeService customerBikeService;
     private final AuthComponent authComponent;
+    private final CustomerMapper customerMapper;
 
-    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent) {
+    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper) {
         this.customerService = customerService;
         this.customerBikeService = customerBikeService;
         this.authComponent = authComponent;
+        this.customerMapper = customerMapper;
     }
 
     @GetMapping()
@@ -78,12 +81,18 @@ public class CustomerApiController {
     }
 
     @PutMapping("/{id}/bikes")
-    public ResponseEntity<CustomerBikeDTO> updateBikeForCustomer(@PathVariable UUID id, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails){
+    public ResponseEntity<CustomerBikeDTO> updateBikeForCustomer(@PathVariable UUID id, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
         if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
         CustomerBikeDTO updatedBike = customerBikeService.updateCustomerBike(id, bikeDTO);
         return ResponseEntity.status(HttpStatus.OK).body(updatedBike);
+    }
+
+    @PostMapping
+    public ResponseEntity<CustomerDTO> addUser(@Valid @RequestBody final AddCustomerDto userDto) {
+        final Customer user = customerService.add(userDto.username(), userDto.firstName(), userDto.lastName(), userDto.email(), userDto.password());
+        return ResponseEntity.status(HttpStatus.CREATED).body(customerMapper.toDto(user));  // 201 response with created resource
     }
 }
