@@ -27,9 +27,11 @@ public class AdminController {
 
     @GetMapping("/dashboard")
     public String adminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-
+        String role = userDetails.getAuthorities().iterator().next().getAuthority();
         Admin admin = adminService.findAdminById(userDetails.getId());
+
         model.addAttribute("admin", admin);
+        model.addAttribute("role", role);
 
         return "dashboards/adminDashboard";
     }
