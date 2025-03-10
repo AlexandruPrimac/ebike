@@ -13,6 +13,7 @@ function fetchUsers(role) {
         .then(users => {
             allUsers = users;
             displayUsers(users);
+            updateActiveButton(role);
         })
         .catch(error => console.error("Error fetching users:", error));
 }
@@ -20,7 +21,6 @@ function fetchUsers(role) {
 function displayUsers(users) {
     const tableBody = document.querySelector("#userTable tbody");
     tableBody.innerHTML = "";
-
 
     users.forEach(user => {
         let row = `<tr>
@@ -44,4 +44,17 @@ function filterTable() {
             displayUsers(users);
         })
         .catch(error => console.error("Error fetching search results:", error));
+}
+
+function updateActiveButton(role) {
+    document.querySelectorAll("#userFilterControls .btn").forEach(btn => {
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-secondary");
+    });
+
+    const activeButton = document.querySelector(`[onclick="fetchUsers('${role}')"]`);
+    if (activeButton) {
+        activeButton.classList.remove("btn-secondary");
+        activeButton.classList.add("btn-primary");
+    }
 }
