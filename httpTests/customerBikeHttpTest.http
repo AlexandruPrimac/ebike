@@ -11,7 +11,7 @@ username=customer
 ### Create new Customer Bike
 POST {{base_url}}/customers/{{id}}/bikes
 Content-Type: application/json
-Cookie: JSESSIONID=44CBB6C822ACFFDC1732BC2830B12B08
+Cookie: JSESSIONID=7C4757BFADD97749A3FE4FC848393A97
 
 {
   "bikeName": "My Commuter Bike",
