@@ -1,8 +1,10 @@
 package be.kdg.springprojectebike.service.user;
 
+import be.kdg.springprojectebike.api.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Admin;
 import be.kdg.springprojectebike.exceptions.UserNotFoundException;
 import be.kdg.springprojectebike.repository.user.AdminRepository;
+import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -18,9 +20,11 @@ public class AdminService {
 
     private static final Logger logger = LoggerFactory.getLogger(AdminService.class);
 
+    private final ModelMapper modelMapper;
     private final AdminRepository adminRepository;
 
-    public AdminService(AdminRepository adminRepository) {
+    public AdminService(ModelMapper modelMapper, AdminRepository adminRepository) {
+        this.modelMapper = modelMapper;
         this.adminRepository = adminRepository;
     }
 
@@ -47,9 +51,23 @@ public class AdminService {
      *
      * @return A list of all Admin objects.
      */
-    public List<Admin> findAllTechnicians() {
-        List<Admin> admins = adminRepository.findAll();
+    public List<UserDTO> findAllAdmins(String name, String email) {
+        List<Admin> admins;
+
+        if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
+            admins = adminRepository.findByFirstNameContainingIgnoreCaseAndEmailContainingIgnoreCase(name, email);
+        } else if (name != null && !name.isEmpty()) {
+            admins = adminRepository.findByFirstNameContainingIgnoreCase(name);
+        } else if (email != null && !email.isEmpty()) {
+            admins = adminRepository.findByEmailContainingIgnoreCase(email);
+        } else {
+            admins = adminRepository.findAll();
+        }
+
         logger.info("Successfully retrieved all Admin with count: {}", admins.size());
-        return admins;
+        return admins.stream()
+                .map(customer -> modelMapper.map(customer, UserDTO.class))
+                .toList();
     }
+
 }

@@ -30,6 +30,9 @@ public class TechnicianController {
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
         model.addAttribute("technician", technician);
 
+        String role = userDetails.getAuthorities().iterator().next().getAuthority();
+        model.addAttribute("role", role);
+
         return "dashboards/technicianDashboard";
     }
 }
