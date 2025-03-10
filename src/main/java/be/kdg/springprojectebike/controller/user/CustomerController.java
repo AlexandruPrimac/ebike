@@ -38,4 +38,15 @@ public class CustomerController {
         return "dashboards/customerDashboard";
     }
 
+    @GetMapping("/add-bike")
+    public String customerAddBike(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+
+        CustomerViewModel customerViewModel = customerService.findCustomerViewModelById(userDetails.getId());
+        model.addAttribute("customer", customerViewModel);
+
+        String role = userDetails.getAuthorities().iterator().next().getAuthority();
+        model.addAttribute("role", role);
+
+        return "customerAddBike";
+    }
 }

@@ -1,0 +1,36 @@
+export function handleBikeFormSubmission() {
+    const form = document.getElementById("bikeForm");
+    const customerId = document.body.getAttribute("data-customer-id");
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const bikeData = {
+            bikeId: document.getElementById("bikeModel").value,
+            bikeName: document.getElementById("bikeName").value,
+            frameNumber: document.getElementById("frameNumber").value,
+            bikeSize: document.getElementById("bikeSize").value,
+            odometerReading: parseFloat(document.getElementById("odometerReading").value),
+        };
+
+        try {
+            const response = await fetch("/api/customers/" + customerId + "/bikes", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(bikeData)
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to add bike.");
+            }
+
+            alert("Bike added successfully!");
+            form.reset();
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Error adding bike.");
+        }
+    });
+}
