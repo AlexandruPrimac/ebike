@@ -3,7 +3,7 @@ package be.kdg.springprojectebike.service.user;
 import be.kdg.springprojectebike.api.dto.TechnicianDTO;
 import be.kdg.springprojectebike.api.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
-import be.kdg.springprojectebike.exceptions.UserNotFoundException;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import org.modelmapper.ModelMapper;
@@ -42,13 +42,13 @@ public class TechnicianService {
      *
      * @param id The UUID of the technician to find.
      * @return The found Technician object.
-     * @throws UserNotFoundException If no technician with the given UUID is found.
+     * @throws NotFoundException If no technician with the given UUID is found.
      */
     public Technician findTechnicianById(UUID id) {
         Technician technician = technicianRepository.findById(id)
                 .orElseThrow(() -> {
                     logger.error("User not found with uuid: {}", id);
-                    return new UserNotFoundException("User not found with uuid: " + id);
+                    return new NotFoundException("User not found with uuid: " + id);
                 });
 
         logger.info("Technician: {}", technician);
@@ -97,11 +97,11 @@ public class TechnicianService {
      * @param id Technician UUID
      * @param technicianDTO Updated fields
      * @return Updated Technician
-     * @throws UserNotFoundException If technician is not found
+     * @throws NotFoundException If technician is not found
      */
     public Technician updateTechnician(UUID id, TechnicianDTO technicianDTO) {
         Technician technician = technicianRepository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException("Technician not found with ID: " + id));
+                .orElseThrow(() -> new NotFoundException("Technician not found with ID: " + id));
 
 
         FieldUpdateUtil.updateFieldIfNotNull(technicianDTO.getUsername(), technician::setUsername);
