@@ -2,6 +2,7 @@ plugins {
 	java
 	id("org.springframework.boot") version "3.4.2"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("application") // Apply the application plugin
 }
 
 group = "be.kdg"
@@ -80,4 +81,9 @@ dependencies {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+}
+
+application {
+	// Specify the main class of your application
+	mainClass.set("be.kdg.springprojectebike.Application")
 }

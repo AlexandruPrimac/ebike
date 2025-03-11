@@ -1,0 +1,152 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin-top: 70px; /* Prevents content from being hidden under the navbar */
+}
+
+/* Navbar */
+.navbar {
+    background: transparent; /* Initially transparent */
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 0;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.navbar-brand .logo-text {
+    font-family: 'Poppins', sans-serif;
+    color: #007bff; /* Blue color for the logo text */
+    text-transform: uppercase;
+}
+
+/* Navbar Links */
+.navbar-nav .nav-item {
+    margin-left: 15px;
+}
+
+.navbar-nav .nav-link {
+    color: #333;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 10px 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #007bff; /* Blue color on hover */
+    transform: translateY(-3px);
+}
+
+.navbar-nav .nav-link:active {
+    color: #6610f2;
+    transform: translateY(2px);
+}
+
+/* Remove special styles for the last nav item (Settings) */
+.navbar-nav .nav-item:last-child .nav-link {
+    padding: 10px 15px;
+    background: transparent; /* Remove the blue background */
+    border-radius: 25px;
+    color: #333; /* Keep the text color same as other nav items */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-nav .nav-item:last-child .nav-link:hover {
+    color: #007bff; /* Blue color on hover */
+    transform: translateY(-3px); /* Same hover effect as other items */
+}
+
+.navbar-nav .nav-item:last-child .nav-link:active {
+    color: #6610f2;
+    transform: translateY(2px);
+}
+
+/* Profile Dropdown */
+.dropdown {
+    display: flex;
+    align-items: center;
+}
+
+.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: none;
+    padding: 0;
+    color: #007bff; /* Set profile name text color to blue */
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.dropdown-toggle:hover {
+    color: #0056b3; /* Darker blue when hovered */
+}
+
+.dropdown-toggle img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+}
+
+.dropdown-menu {
+    min-width: 150px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    color: #333; /* Default text color for dropdown items */
+    transition: background 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: rgba(0, 123, 255, 0.1); /* Blue background on hover */
+    color: #007bff; /* Blue color on hover */
+}
+
+/* Responsive Navbar */
+@media (max-width: 991px) {
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .navbar-nav .nav-item {
+        margin: 10px 0;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .navbar-brand {
+        font-size: 1.6rem;
+    }
+}
+
+/* Navbar Scroll Effect */
+.navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
