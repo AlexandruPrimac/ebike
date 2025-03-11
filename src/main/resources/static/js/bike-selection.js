@@ -1,16 +1,19 @@
-import { handleBikeFormSubmission } from "./customer-add-bike.js";  // Corrected import path
+document.addEventListener("DOMContentLoaded", function () {
+    const bikeModelSelect = document.getElementById("bikeModel");
+    const selectedBikeUuid = bikeModelSelect.getAttribute("data-selected-bike");
 
-document.addEventListener("DOMContentLoaded", function() {
     fetch('/api/bikes')
         .then(response => response.json())
         .then(data => {
-            const bikeModelSelect = document.getElementById("bikeModel");
-
-            // Populate the select dropdown with options
             data.forEach(bike => {
                 const option = document.createElement("option");
                 option.value = bike.uuid;
                 option.textContent = `${bike.brandName} - ${bike.modelName} (${bike.driveType})`;
+
+                if (bike.uuid === selectedBikeUuid) {
+                    option.selected = true;
+                }
+
                 bikeModelSelect.appendChild(option);
             });
         })
@@ -18,6 +21,4 @@ document.addEventListener("DOMContentLoaded", function() {
             console.error("Error fetching bike models:", error);
             alert("Failed to load bike models.");
         });
-
-    handleBikeFormSubmission();
 });

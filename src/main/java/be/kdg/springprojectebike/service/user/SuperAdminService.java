@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.api.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.SuperAdmin;
-import be.kdg.springprojectebike.exceptions.UserNotFoundException;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.SuperAdminRepository;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -30,13 +30,13 @@ public class SuperAdminService {
      *
      * @param id The UUID of the superadmin to find.
      * @return The found SuperAdmin object.
-     * @throws UserNotFoundException If no superadmin with the given UUID is found.
+     * @throws NotFoundException If no superadmin with the given UUID is found.
      */
     public SuperAdmin findSuperAdminById(UUID id) {
         SuperAdmin superAdmin = superAdminRepository.findById(id)
                 .orElseThrow(() -> {
                     logger.error("SuperAdmin not found with uuid: {}", id);
-                    return new UserNotFoundException("SuperAdmin not found with uuid: " + id);
+                    return new NotFoundException("SuperAdmin not found with uuid: " + id);
                 });
 
         logger.info("SuperAdmin: {}", superAdmin);
