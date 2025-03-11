@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="fragments/head :: head">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bike Details</title>
+</head>
+<body th:attr="data-customer-id=${customerId}, data-bike-id=${bike.getUuid()}">
+
+<div class="container mt-4">
+  <h1 class="mb-4">Bike Details</h1>
+
+  <div class="container mt-4">
+    <div class="row">
+      <!-- Bike Information Card -->
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title" th:text="${bike.bikeName}"></h5>
+            <h6>Bike Information</h6>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><strong>Brand:</strong> <span th:text="${bike.getBike().getBrandName()}"></span></li>
+              <li class="list-group-item"><strong>Model:</strong> <span th:text="${bike.getBike().getModelName()}"></span></li>
+              <li class="list-group-item"><strong>Frame Number:</strong> <span th:text="${bike.getFrameNumber()}"></span></li>
+              <li class="list-group-item"><strong>Bike Size:</strong> <span th:text="${bike.getBikeSize()}"></span></li>
+              <li class="list-group-item"><strong>Drive Type:</strong> <span th:text="${bike.getBike().getDriveType()}"></span></li>
+              <li class="list-group-item"><strong>Odometer Reading:</strong> <span th:text="${bike.getOdometerReading()}"></span> km</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gear System Card -->
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Gear System</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><strong>Gear Name:</strong> <span th:text="${bike.getBike().getGearSystem().getGearName()}"></span></li>
+              <li class="list-group-item"><strong>Gear Type:</strong> <span th:text="${bike.getBike().getGearSystem().getGearType()}"></span></li>
+              <li class="list-group-item"><strong>Front Gears:</strong> <span th:text="${bike.getBike().getGearSystem().getFrontGears()}"></span></li>
+              <li class="list-group-item"><strong>Back Gears:</strong> <span th:text="${bike.getBike().getGearSystem().getBackGears()}"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motor Specifications Card -->
+      <div class="col-md-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Motor Specifications</h5>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><strong>Motor Type:</strong> <span th:text="${bike.getBike().getMotor().getMotorType()}"></span></li>
+              <li class="list-group-item"><strong>Max Assistance:</strong> <span th:text="${bike.getBike().getMotor().getMaxAssistance()}"></span></li>
+              <li class="list-group-item"><strong>Max Motor Power:</strong> <span th:text="${bike.getBike().getMotor().getMaxMotorPower()}"></span></li>
+              <li class="list-group-item"><strong>Nominal Motor Power:</strong> <span th:text="${bike.getBike().getMotor().getNominalMotorPower()}"></span></li>
+              <li class="list-group-item"><strong>Motor Torque:</strong> <span th:text="${bike.getBike().getMotor().getMotorTorque()}"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="d-flex gap-2 mt-3">
+    <a th:href="@{/customer-bikes/{id}/edit(id=${bike.getUuid()})}" class="btn btn-primary">Edit</a>
+    <form id="bikeFormDelete">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+
+  <h3 class="mt-4">Tests</h3>
+  <div class="alert alert-info">Test list</div>
+
+  <script src="/js/customer-delete-bike.js" type="module"></script>
+
+</div>
+
+</body>
+</html>

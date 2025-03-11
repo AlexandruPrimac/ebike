@@ -16,7 +16,6 @@ public class CustomerBikeDTO {
     private String bikeName;
     private String frameNumber;
     private BikeSize bikeSize;
-    private Double odometerReading;
     private Instant createdAt;
     private Instant updatedAt;
 }

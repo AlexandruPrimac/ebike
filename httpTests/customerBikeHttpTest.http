@@ -17,7 +17,6 @@ Cookie: JSESSIONID=7C4757BFADD97749A3FE4FC848393A97
   "bikeName": "My Commuter Bike",
   "frameNumber": "987654",
   "bikeSize": "L",
-  "odometerReading": 250.75,
   "bikeId": "11111111-1111-1111-1111-111111111111"
 }
 
@@ -31,5 +30,4 @@ Cookie: JSESSIONID=ED2868813182AC7481EE515B9DF7F3C6
   "bikeName": "My Bike_UPDATED",
   "frameNumber": "123456",
   "bikeSize": "L",
-  "odometerReading": 1400
 }
