@@ -30,6 +30,8 @@ public class CustomerController {
     public String customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
         CustomerViewModel customerViewModel = customerService.findCustomerViewModelById(userDetails.getId());
+        model.addAttribute("username", customerViewModel.getUsername());
+
         model.addAttribute("customer", customerViewModel);
 
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
