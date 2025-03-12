@@ -28,6 +28,7 @@ public class TechnicianController {
     public String technicianDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
+        model.addAttribute("username", technician.getUsername());
         model.addAttribute("technician", technician);
 
         String role = userDetails.getAuthorities().iterator().next().getAuthority();

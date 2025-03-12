@@ -9,7 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/navbar.css}">
     <script src="/js/navbar.js" defer></script>
 </head>
-<body th:attr="data-customer-id=${customer.uuid}">
+<body>
 <div th:fragment="navbar">
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
         <div class="container">
@@ -37,7 +37,7 @@
                 <div class="dropdown ms-3">
                     <a class="btn btn-light dropdown-toggle d-flex align-items-center" href="#" role="button" id="profileDropdown"
                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="ms-2" th:text="${customer.firstName}"></span>
+                        <span class="ms-2" th:text="${username}"></span>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
                         <li><a class="dropdown-item" href="#profile">View Profile</a></li>

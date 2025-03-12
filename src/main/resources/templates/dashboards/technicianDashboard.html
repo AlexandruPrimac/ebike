@@ -1,36 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
-<head th:replace="fragments/head :: head">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Technician Dashboard</title>
-</head>
-<body>
-<h1>Welcome to the Technician Dashboard!</h1>
 
-<div class="container mt-4">
-    <div class="card">
-        <div class="card-body">
-            <h5 class="card-title">Technician Information</h5>
-            <p><strong>Username:</strong> <span th:text="${technician.username}"></span></p>
-            <p><strong>Email:</strong> <span th:text="${technician.email}"></span></p>
-            <p><strong>First Name:</strong> <span th:text="${technician.firstName}"></span></p>
-            <p><strong>Last Name:</strong> <span th:text="${technician.lastName}"></span></p>
-            <p><strong>Created At:</strong> <span th:text="${technician.createdAt}"></span></p>
-            <p><strong>Updated At:</strong> <span th:text="${technician.updatedAt}"></span></p>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/userTable.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/technicianDashboard.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/footer.js" defer></script>
+    <script src="/js/navbar.js" defer></script>
+</head>
+<body th:attr="data-user-id=${technician.uuid}">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5 text-center">
+    <h1 class="fw-bold text-white"
+        style="font-size: 2.5rem; background: linear-gradient(90deg, #007bff, #6610f2);
+               -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: fadeIn 1s ease-in-out;">
+        Welcome to your profile! <span style="display: inline-block; animation: wave 1.5s infinite;"></span>
+    </h1>
+    <p class="text-muted mt-3" style="font-size: 1.2rem; animation: fadeIn 1.2s ease-in-out;">
+        You have exclusive access to all your technician features. Let's ride! 🚴‍♂️
+    </p>
+</div>
+
+<div class="container mt-5">
+    <div class="card customer-card shadow-lg border-0 rounded-4 overflow-hidden"
+         style="backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.2); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);">
+
+        <!-- Header -->
+        <div class="card-header text-white text-center fw-bold py-3"
+             style="background: linear-gradient(135deg, #007bff, #6610f2); font-size: 1.4rem;">
+            <i class="fas fa-user-circle me-2"></i> Technician Profile
+        </div>
+
+        <!-- Body -->
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center">
+                <div class="profile-avatar me-3"
+                     style="width: 70px; height: 70px; background: linear-gradient(135deg, #6a11cb, #2575fc); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; border-radius: 50%;">
+                    <span th:text="${technician.firstName.substring(0,1) + technician.lastName.substring(0,1)}"></span>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-1" th:text="${technician.firstName + ' ' + technician.lastName}"></h5>
+                    <p class="text-muted mb-0"><i class="fas fa-envelope me-1"></i> <span th:text="${technician.email}"></span></p>
+                </div>
+            </div>
+
+            <hr class="my-3">
+
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="fw-bold text-primary mb-1"><i class="fas fa-user me-2"></i> Username</p>
+                    <p class="text-dark" th:text="${technician.username}"></p>
+                </div>
+                <div class="col-md-6">
+                    <p class="fw-bold text-primary mb-1"><i class="fas fa-calendar-alt me-2"></i> Account Created</p>
+                    <p class="text-dark" th:text="${technician.createdAt}"></p>
+                </div>
+                <div class="col-md-6">
+                    <p class="fw-bold text-primary mb-1"><i class="fas fa-calendar-check me-2"></i> Last Updated</p>
+                    <p class="text-dark" th:text="${technician.updatedAt}"></p>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
-<p>You have access to technician-only features here.</p>
-<p>To log out, click the button below:</p>
 
-<form action="/auth/logout" method="POST">
-    <button type="submit" class="btn btn-danger">Logout</button>
-</form>
 
-<!-- User Table Fragment -->
-<div th:replace="fragments/user-table :: userTable"></div>
 
+<!-- Technician-Specific Features -->
+<div class="container mt-5">
+    <h2 class="text-center">Technician Tools</h2>
+
+    <!-- User Table Fragment -->
+    <div th:replace="fragments/user-table :: userTable"></div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>
