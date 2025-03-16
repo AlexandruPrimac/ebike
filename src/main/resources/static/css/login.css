@@ -1,30 +1,10 @@
 /* Body Background */
 body {
-    background: linear-gradient(135deg, #35799c, #9b59b6); /* Liquid blue to purple */
+    background: linear-gradient(135deg, #eef2f3, #dfe9f3);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: background 0.5s ease;
-}
-
-/* Chameleon Gradient Background */
-.bg-chameleon {
-    background: linear-gradient(135deg, #35799c, #9b59b6); /* Chameleon liquid blue and purple */
-    background-size: 400% 400%;
-    animation: gradientAnimation 10s ease infinite;
-}
-
-@keyframes gradientAnimation {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
 }
 
 /* Login Card */

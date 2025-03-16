@@ -1,57 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-<head th:replace="fragments/head :: head">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Bike</title>
+
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/editBike.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+
+    <script src="/js/footer.js" defer></script>
+    <script src="/js/navbar.js" defer></script>
+    <script src="/js/customer-edit-bike.js" type="module" defer></script>
+    <script src="/js/bike-selection.js" type="module" defer></script>
 </head>
-<body th:attr="data-customer-id=${customerId}" class="container mt-4">
+<body th:attr="data-customer-id=${customerId}">
 
-<h2 class="mb-4">Edit Bike</h2>
-<form id="bikeFormEdit" class="mb-4" th:attr="data-bike-id=${bike.getUuid()}" th:object="${bike}">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 
-    <div class="mb-3">
-        <label for="bikeModel" class="form-label">Bike Model:</label>
-        <select id="bikeModel" name="bikeModel" class="form-select" required th:data-selected-bike="${bike.getBike().getUuid()}">
-            <!-- Options will be populated by JavaScript -->
-        </select>
-    </div>
+<div>
+    <h1 class="mb-4">Edit Bike</h1>
 
-    <div class="mb-3">
-        <label for="bikeName" class="form-label">Bike Name:</label>
-        <input type="text" id="bikeName" name="bikeName" class="form-control" th:value="*{bikeName}" required>
-    </div>
+    <form id="bikeFormEdit" class="mb-4" th:attr="data-bike-id=${bike.getUuid()}" th:object="${bike}">
 
-    <div class="mb-3">
-        <label for="frameNumber" class="form-label">Frame Number:</label>
-        <input type="text" id="frameNumber" name="frameNumber" class="form-control" th:value="*{frameNumber}" required>
-    </div>
+        <div class="mb-3">
+            <label for="bikeModel" class="form-label">Bike Model:</label>
+            <select id="bikeModel" name="bikeModel" class="form-select" required
+                    th:data-selected-bike="${bike.getBike().getUuid()}">
+                <!-- Options will be populated by JavaScript -->
+            </select>
+        </div>
 
-    <div class="mb-3">
-        <label for="bikeSize" class="form-label">Bike Size:</label>
-        <select id="bikeSize" name="bikeSize" class="form-select" required>
-            <option value="XS" th:selected="${bike.bikeSize.name() == 'XS'}">XS</option>
-            <option value="S" th:selected="${bike.bikeSize.name() == 'S'}">S</option>
-            <option value="M" th:selected="${bike.bikeSize.name() == 'M'}">M</option>
-            <option value="L" th:selected="${bike.bikeSize.name() == 'L'}">L</option>
-            <option value="XL" th:selected="${bike.bikeSize.name() == 'XL'}">XL</option>
-            <option value="XXL" th:selected="${bike.bikeSize.name() == 'XXL'}">XXL</option>
-        </select>
-    </div>
+        <div class="mb-3">
+            <label for="bikeName" class="form-label">Bike Name:</label>
+            <input type="text" id="bikeName" name="bikeName" class="form-control" th:value="*{bikeName}" required>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Save Changes</button>
-</form>
+        <div class="mb-3">
+            <label for="frameNumber" class="form-label">Frame Number:</label>
+            <input type="text" id="frameNumber" name="frameNumber" class="form-control" th:value="*{frameNumber}"
+                   required>
+        </div>
 
+        <div class="mb-3">
+            <label for="bikeSize" class="form-label">Bike Size:</label>
+            <select id="bikeSize" name="bikeSize" class="form-select" required>
+                <option value="XS" th:selected="${bike.bikeSize.name() == 'XS'}">XS</option>
+                <option value="S" th:selected="${bike.bikeSize.name() == 'S'}">S</option>
+                <option value="M" th:selected="${bike.bikeSize.name() == 'M'}">M</option>
+                <option value="L" th:selected="${bike.bikeSize.name() == 'L'}">L</option>
+                <option value="XL" th:selected="${bike.bikeSize.name() == 'XL'}">XL</option>
+                <option value="XXL" th:selected="${bike.bikeSize.name() == 'XXL'}">XXL</option>
+            </select>
+        </div>
 
-<hr>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </form>
+</div>
 
-<p class="mt-4">To log out, click the button below:</p>
-<form action="/auth/logout" method="POST">
-    <button type="submit" class="btn btn-danger">Logout</button>
-</form>
-
-<script src="/js/customer-edit-bike.js" type="module"></script>
-<script src="/js/bike-selection.js" type="module"></script>
-
+<div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>

@@ -42,7 +42,9 @@ public class SecurityConfiguration {
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
-                        .requestMatchers("/api/customers").permitAll()
+                        .requestMatchers("/api/customers").hasRole("CUSTOMER")
+                        .requestMatchers("/api/bikes").authenticated()
+
 
 
                         // Static Resources
