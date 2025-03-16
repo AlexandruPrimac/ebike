@@ -1,9 +1,12 @@
 package be.kdg.springprojectebike.domain.user;
 
+import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.domain.util.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 
@@ -27,6 +30,10 @@ public abstract class User extends BaseEntity {
 
     private String firstName;
     private String lastName;
+
+    @OneToMany(mappedBy = "createdBy", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Bike> bikes = new ArrayList<>();
+
 
     public String getRole(){
         return "USER";

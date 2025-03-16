@@ -36,4 +36,27 @@ public class TechnicianController {
 
         return "dashboards/technicianDashboard";
     }
+
+    @GetMapping("/bikes")
+    public String bikesPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+
+        Technician technician = technicianService.findTechnicianById(userDetails.getId());
+        model.addAttribute("username", technician.getUsername());
+
+        String role = userDetails.getAuthorities().iterator().next().getAuthority();
+        model.addAttribute("role", role);
+
+        return "all-bikes";
+    }
+
+    @GetMapping("/bikes/add")
+    public String addBikeModel(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+        Technician technician = technicianService.findTechnicianById(userDetails.getId());
+        model.addAttribute("username", technician.getUsername());
+
+        String role = userDetails.getAuthorities().iterator().next().getAuthority();
+        model.addAttribute("role", role);
+
+        return "addBikeModel";
+    }
 }
