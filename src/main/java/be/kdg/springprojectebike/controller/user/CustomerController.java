@@ -1,7 +1,6 @@
 package be.kdg.springprojectebike.controller.user;
 
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
-import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
 import org.slf4j.Logger;
@@ -44,6 +43,7 @@ public class CustomerController {
     public String customerAddBike(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
         CustomerViewModel customerViewModel = customerService.findCustomerViewModelById(userDetails.getId());
+        model.addAttribute("username", customerViewModel.getUsername());
         model.addAttribute("customer", customerViewModel);
 
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
