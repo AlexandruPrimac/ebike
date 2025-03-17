@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="fragments/head :: head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Details</title>
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="mb-4">Test Details</h2>
+
+    <div class="card">
+        <div class="card-header">
+            Test Information
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th scope="row">Test UUID:</th>
+                    <td th:text="${test != null ? test.uuid : 'N/A'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Test Status:</th>
+                    <td th:text="${test != null ? test.testStatus : 'N/A'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Technician UUID:</th>
+                    <td th:text="${test != null && test.technician != null ? test.technician.uuid : 'N/A'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Bike UUID:</th>
+                    <td th:text="${test != null && test.customerBike != null ? test.customerBike.uuid : 'N/A'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Location UUID:</th>
+                    <td th:text="${test != null && test.location != null ? test.location.uuid : 'N/A'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Score UUID:</th>
+                    <td th:text="${test != null && test.score != null ? test.score.uuid : 'N/A'}"></td>
+                </tr>
+<!--                <tr>-->
+<!--                    <th scope="row">Number of Checks:</th>-->
+<!--                    <td th:text="${test != null && test.checkList != null ? #lists.size(checkList) : 0}"></td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                    <th scope="row">Number of Data Frames:</th>-->
+<!--                    <td th:text="${test != null && test.dataFrames != null ? #lists.size(test.dataFrames) : 0}"></td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                    <th scope="row">Number of Visual Inspections:</th>-->
+<!--                    <td th:text="${test != null && test.visualInspections != null ? #lists.size(test.visualInspections) : 0}"></td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                    <th scope="row">Number of Functional Operations:</th>-->
+<!--                    <td th:text="${test != null && test.functionalOperations != null ? #lists.size(test.functionalOperations) : 0}"></td>-->
+<!--                </tr>-->
+<!--                <tr>-->
+<!--                    <th scope="row">Number of Test Assignments:</th>-->
+<!--                    <td th:text="${test != null && test.testAssignments != null ? #lists.size(test.testAssignments) : 0}"></td>-->
+<!--                </tr>-->
+                </tbody>
+            </table>
+            <a href="/technician/dashboard" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

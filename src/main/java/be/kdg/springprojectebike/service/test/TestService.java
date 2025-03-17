@@ -9,7 +9,9 @@ import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -31,5 +33,20 @@ public class TestService {
         test.setTestStatus(TestStatus.NOT_STARTED);
 
         return testRepository.save(test);
+    }
+
+    public Optional<Test> findTestByUuid(UUID uuid) {
+        return testRepository.findById(uuid);
+    }
+
+    @Transactional
+    public Test getTestById(UUID id) {
+        Test test = testRepository.findByIdWithCheckList(id)
+                .orElseThrow(() -> new IllegalArgumentException("Test not found"));
+
+        // Force Hibernate to initialize the lazy collection
+        test.getCheckList().size();  // This triggers the loading of the lazy collection
+
+        return test;
     }
 }

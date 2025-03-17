@@ -42,6 +42,7 @@ public class SecurityConfiguration {
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers("/tests/**").permitAll()
                         .requestMatchers("/api/customers").permitAll()
 
 
