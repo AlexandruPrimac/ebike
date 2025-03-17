@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         })
         .catch(error => {
-            console.error("Error fetching bike models:", error);
-            alert("Failed to load bike models.");
+            console.error("Error fetching motors:", error);
+            alert("Failed to load motors.");
         });
 });

@@ -26,7 +26,6 @@ export function handleBikeEditFormSubmission() {
             }
 
             alert("Bike updated successfully!");
-            // Optional: Redirect or refresh
             window.location.href = `/customer-bikes/${bikeId}`;
         } catch (error) {
             console.error("Error:", error);
