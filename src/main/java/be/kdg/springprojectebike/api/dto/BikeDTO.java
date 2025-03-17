@@ -16,4 +16,5 @@ public class BikeDTO {
     private DriveType driveType;
     private UUID motorUuid;
     private UUID gearSystemUuid;
+    private UUID createdByUuid;
 }

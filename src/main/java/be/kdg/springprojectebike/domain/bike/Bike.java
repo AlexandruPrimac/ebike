@@ -1,7 +1,6 @@
 package be.kdg.springprojectebike.domain.bike;
 
 import be.kdg.springprojectebike.domain.bike.enums.DriveType;
-import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.domain.util.BaseEntity;
 import jakarta.persistence.*;

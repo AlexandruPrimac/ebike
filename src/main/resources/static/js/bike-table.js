@@ -8,10 +8,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 const row = document.createElement("tr");
 
                 row.innerHTML = `
-                            <td>${bike.brandName}</td>
-                            <td>${bike.modelName}</td>
-                            <td>${bike.driveType}</td>
-                        `;
+                    <td>${bike.brandName}</td>
+                    <td>${bike.modelName}</td>
+                    <td>${bike.driveType}</td>
+                    <td>
+                        <a href="/technician/bikes/${bike.uuid}" class="btn btn-warning">View</a>
+                    </td>
+                `;
 
                 bikeTableBody.appendChild(row);
             });

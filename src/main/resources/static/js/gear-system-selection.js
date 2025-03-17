@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const gearSystemSelect = document.getElementById("gearSystem");
-    const selectedGearSystemUuid = gearSystemSelect.getAttribute("data-selected-gear-system");
+    const selectedGearSystemUuid = gearSystemSelect.getAttribute("data-selected-gear-system-id");
 
     fetch('/api/bikes/gear-systems')
         .then(response => response.json())

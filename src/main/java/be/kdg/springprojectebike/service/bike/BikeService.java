@@ -10,6 +10,7 @@ import be.kdg.springprojectebike.repository.bike.BikeRepository;
 import be.kdg.springprojectebike.repository.bike.GearSystemRepository;
 import be.kdg.springprojectebike.repository.bike.MotorRepository;
 import be.kdg.springprojectebike.repository.user.UserRepository;
+import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,6 +38,25 @@ public class BikeService {
         this.modelMapper = modelMapper;
     }
 
+
+    /**
+     * Retrieves a Bike Model from the database and converts it to a BikeDTO.
+     *
+     * @param id the UUID of the bike model
+     * @return the found BikeDTO entity
+     * @throws NotFoundException if no bike is found with the given ID
+     */
+    public BikeDTO findBikeById(UUID id) {
+        return bikeRepository.findById(id)
+                .map(bike -> modelMapper.map(bike, BikeDTO.class))
+                .orElseThrow(() -> {
+                    String errorMessage = String.format("Bike with ID %s not found", id);
+                    logger.error(errorMessage);
+                    return new NotFoundException(errorMessage);
+                });
+    }
+
+
     /**
      * Retrieves a list of all Bike (Models) from the database.
      *
@@ -52,6 +72,14 @@ public class BikeService {
                 .toList();
     }
 
+    /**
+     * Adds a new Bike Model to the database.
+     *
+     * @param userId the UUID of the user adding the bike
+     * @param bikeDTO the BikeDTO containing the new bike details
+     * @return the newly created BikeDTO
+     * @throws NotFoundException if the user, gear system, or motor is not found
+     */
     public BikeDTO addBikeModel(UUID userId, BikeDTO bikeDTO) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new NotFoundException("User not found with ID: " + userId));
@@ -72,6 +100,38 @@ public class BikeService {
                 .build();
 
         bike = bikeRepository.save(bike);
+
+        return modelMapper.map(bike, BikeDTO.class);
+    }
+
+
+    /**
+     * Updates an existing Bike Model in the database.
+     *
+     * @param bikeId the UUID of the bike to update
+     * @param userId the UUID of the user making the update
+     * @param bikeDTO the updated bike details
+     * @return the updated BikeDTO
+     * @throws NotFoundException if the bike is not found
+     */
+    public BikeDTO updateBike(UUID bikeId, UUID userId, BikeDTO bikeDTO) {
+        Bike bike = bikeRepository.findById(bikeId)
+                .orElseThrow(() -> new NotFoundException("Bike with ID " + bikeId + " not found"));
+
+        FieldUpdateUtil.updateFieldIfNotNull(bikeDTO.getBrandName(), bike::setBrandName);
+        FieldUpdateUtil.updateFieldIfNotNull(bikeDTO.getModelName(), bike::setModelName);
+        FieldUpdateUtil.updateFieldIfNotNull(bikeDTO.getDriveType(), bike::setDriveType);
+
+        if (bikeDTO.getMotorUuid() != null) {
+            bike.setMotor(motorRepository.findById(bikeDTO.getMotorUuid()).orElse(null));
+        }
+
+        if (bikeDTO.getGearSystemUuid() != null) {
+            bike.setGearSystem(gearSystemRepository.findById(bikeDTO.getGearSystemUuid()).orElse(null));
+        }
+
+        logger.info("Bike with ID {} updated successfully by user with ID {}", bikeId, userId);
+        bikeRepository.save(bike);
 
         return modelMapper.map(bike, BikeDTO.class);
     }

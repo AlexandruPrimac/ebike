@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const MotorSelect = document.getElementById("motorModel");
-    const selectedMotorUuid = MotorSelect.getAttribute("data-selected-motor");
+    const selectedMotorUuid = MotorSelect.getAttribute("data-motor-id");
 
 
     fetch('/api/bikes/motors')

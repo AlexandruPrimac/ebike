@@ -1,7 +1,6 @@
 package be.kdg.springprojectebike.api;
 
 import be.kdg.springprojectebike.api.dto.BikeDTO;
-import be.kdg.springprojectebike.api.dto.CreateCustomerBikeDTO;
 import be.kdg.springprojectebike.api.dto.GearSystemDTO;
 import be.kdg.springprojectebike.api.dto.MotorDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
@@ -16,6 +15,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/bikes")
@@ -38,12 +38,23 @@ public class BikeApiController {
         return ResponseEntity.ok(bikeService.findAll());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<BikeDTO> getBikeById(@PathVariable("id") UUID id) {
+        BikeDTO bikeDTO = bikeService.findBikeById(id);
+        return ResponseEntity.ok(bikeDTO);
+    }
+
     @PostMapping
     public ResponseEntity<BikeDTO> createBike(@RequestBody BikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
         BikeDTO createdBike = bikeService.addBikeModel(userDetails.getId(), bikeDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdBike);
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<BikeDTO> updateBike(@PathVariable UUID id, @RequestBody BikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        BikeDTO updatedBike = bikeService.updateBike(id, userDetails.getId(), bikeDTO);
+        return ResponseEntity.ok(updatedBike);
+    }
 
     @GetMapping("/motors")
     public ResponseEntity<List<MotorDTO>> getAllMotors() {
