@@ -95,5 +95,15 @@
 </div>
 
 <div th:replace="~{fragments/footer :: footer}"></div>
+
+<script>
+    const translations = {
+        frameNumber: "[[#{bike.card.frame_number}]]",
+        size: "[[#{bike.card.size}]]",
+        lastTested: "[[#{bike.card.last_tested}]]",
+        viewDetails: "[[#{bike.card.view_details}]]"
+    };
+</script>
+
 </body>
 </html>
