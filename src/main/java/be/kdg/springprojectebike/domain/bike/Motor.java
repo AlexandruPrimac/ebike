@@ -7,6 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -27,4 +29,6 @@ public class Motor {
     private Integer nominalMotorPower;
     private Integer motorTorque;
 
+    @OneToMany(mappedBy = "motor", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Bike> bikes = new ArrayList<>();
 }
