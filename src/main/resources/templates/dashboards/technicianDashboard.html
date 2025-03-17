@@ -22,11 +22,19 @@
     </div>
 </div>
 
+<div class="mt-4">
+    <a href="/technician/tests/create" class="btn btn-primary">Create New Test</a>
+</div>
+
 <p>You have access to technician-only features here.</p>
 <p>To log out, click the button below:</p>
 
 <form action="/auth/logout" method="POST">
     <button type="submit" class="btn btn-danger">Logout</button>
 </form>
+
+<!-- User Table Fragment -->
+<div th:replace="fragments/user-table :: userTable"></div>
+
 </body>
 </html>

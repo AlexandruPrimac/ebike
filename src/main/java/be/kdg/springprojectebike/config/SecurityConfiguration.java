@@ -42,6 +42,12 @@ public class SecurityConfiguration {
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
+                        .requestMatchers("/api/customers").permitAll()
+
+
+                        // Static Resources
+                        .requestMatchers("/js/**", "/webjars/**", "/images/**", "/video/**", "/favicon/**", "/css/**").permitAll()
+
                         .anyRequest().authenticated()
                 )
 
@@ -51,6 +57,7 @@ public class SecurityConfiguration {
                         .successHandler(customAuthenticationSuccessHandler)
                         .permitAll()
                 )
+
 
                 .logout(logout -> logout
                         .logoutUrl("/auth/logout")

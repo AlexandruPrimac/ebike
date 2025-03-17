@@ -2,12 +2,11 @@ package be.kdg.springprojectebike.controller.user;
 
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
-import be.kdg.springprojectebike.service.technician.TechnicianService;
+import be.kdg.springprojectebike.service.user.TechnicianService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,6 +29,9 @@ public class TechnicianController {
 
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
         model.addAttribute("technician", technician);
+
+        String role = userDetails.getAuthorities().iterator().next().getAuthority();
+        model.addAttribute("role", role);
 
         return "dashboards/technicianDashboard";
     }

@@ -1,0 +1,31 @@
+<th:block th:fragment="userTable">
+    <div id="userFilterControls" class="mb-3">
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="fetchUsers('users')">ALL</button>
+            <button class="btn btn-secondary" th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN')}" onclick="fetchUsers('super-admins')">SuperAdmins</button>
+            <button class="btn btn-secondary" th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN') or #strings.equals(role, 'ROLE_ADMIN')}" onclick="fetchUsers('admins')">Admins</button>
+            <button class="btn btn-secondary" th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN') or #strings.equals(role, 'ROLE_ADMIN') or #strings.equals(role, 'ROLE_TECHNICIAN')}" onclick="fetchUsers('technicians')">Technicians</button>
+            <button class="btn btn-secondary" onclick="fetchUsers('customers')">Customers</button>
+        </div>
+
+        <!-- Search Input -->
+        <input type="text" id="searchInput" class="form-control mt-2" placeholder="Search by email..." onkeyup="filterTable()">
+    </div>
+
+    <table id="userTable" class="table table-striped">
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="/js/users.js"></script>
+</th:block>
+
+
