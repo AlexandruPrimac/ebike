@@ -120,4 +120,8 @@ public class CustomerBikeService {
         return modelMapper.map(customerBike, CustomerBikeDTO.class);
     }
 
+    public List<CustomerBike> getAllBikes() {
+        return customerBikeRepository.findAll();
+    }
+
 }

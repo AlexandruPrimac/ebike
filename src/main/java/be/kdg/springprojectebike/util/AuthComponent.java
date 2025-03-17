@@ -35,7 +35,7 @@ public class AuthComponent {
      * @return true if the authenticated user has permission, false otherwise.
      */
     public boolean hasPermissionWithTechnician(CustomUserDetails userDetails, UUID resourceId) {
-        if(isAdminOrSuperAdmin(userDetails.getAuthorities())) {
+        if(isTechnicianOrHigher(userDetails.getAuthorities())) {
             return true;
         }
 

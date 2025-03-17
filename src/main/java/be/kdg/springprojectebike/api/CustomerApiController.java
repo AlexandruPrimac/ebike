@@ -62,7 +62,7 @@ public class CustomerApiController {
 
     @GetMapping("/{id}/bikes")
     public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        if (!authComponent.hasPermission(userDetails, id)) {
+        if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
@@ -83,6 +83,7 @@ public class CustomerApiController {
     @PutMapping("/{id}/bikes")
     public ResponseEntity<CustomerBikeDTO> updateBikeForCustomer(@PathVariable UUID id, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
         if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
+            logger.debug("User with id {} does not have permission to update bike with id {}", userDetails.getId(), id);
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
