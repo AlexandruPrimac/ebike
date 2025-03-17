@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- In your HTML head -->
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
     <title>Customer Dashboard</title>
 
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
@@ -24,10 +28,11 @@
     <h1 class="fw-bold text-white"
         style="font-size: 2.5rem; background: linear-gradient(90deg, #007bff, #6610f2);
                -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: fadeIn 1s ease-in-out;">
-        Welcome to your profile! <span style="display: inline-block; animation: wave 1.5s infinite;"></span>
+        <span th:text="#{profile.title}"></span>
+        <span style="display: inline-block; animation: wave 1.5s infinite;"></span>
     </h1>
     <p class="text-muted mt-3" style="font-size: 1.2rem; animation: fadeIn 1.2s ease-in-out;">
-        You have exclusive access to all your customer features. Let's ride! 🚴‍♂️
+        <span th:text="#{profile.subtitle}"></span>
     </p>
 </div>
 
@@ -38,7 +43,7 @@
         <!-- Header -->
         <div class="card-header text-white text-center fw-bold py-3"
              style="background: linear-gradient(135deg, #007bff, #6610f2); font-size: 1.4rem;">
-            <i class="fas fa-user-circle me-2"></i> Customer Profile
+            <i class="fas fa-user-circle me-2"></i> <span th:text="#{profile.customer_profile}"></span>
         </div>
 
         <!-- Body -->
@@ -58,15 +63,15 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <p class="fw-bold text-primary mb-1"><i class="fas fa-user me-2"></i> Username</p>
+                    <p class="fw-bold text-primary mb-1"><i class="fas fa-user me-2"></i> <span th:text="#{profile.username}"></span></p>
                     <p class="text-dark" th:text="${customer.username}"></p>
                 </div>
                 <div class="col-md-6">
-                    <p class="fw-bold text-primary mb-1"><i class="fas fa-calendar-alt me-2"></i> Account Created</p>
+                    <p class="fw-bold text-primary mb-1"><i class="fas fa-calendar-alt me-2"></i> <span th:text="#{profile.account_created}"></span></p>
                     <p class="text-dark" th:text="${customer.createdAt}"></p>
                 </div>
                 <div class="col-md-6">
-                    <p class="fw-bold text-primary mb-1"><i class="fas fa-calendar-check me-2"></i> Last Updated</p>
+                    <p class="fw-bold text-primary mb-1"><i class="fas fa-calendar-check me-2"></i> <span th:text="#{profile.last_updated}"></span></p>
                     <p class="text-dark" th:text="${customer.updatedAt}"></p>
                 </div>
             </div>
@@ -75,7 +80,7 @@
 </div>
 
 <div class="container mt-5">
-    <h2 class="text-center">Your Bikes</h2>
+    <h2 class="text-center"><span th:text="#{profile.your_bikes}"></span></h2>
 
     <!-- Bikes Grid -->
     <div class="row g-4" id="bikes-list">
@@ -84,9 +89,21 @@
 </div>
 <br>
 <div class="text-center">
-    <button class="btn btn-primary mb-3" onclick="window.location.href='/customer/add-bike'">Add Bike</button>
+    <button class="btn btn-primary mb-3" onclick="window.location.href='/customer/add-bike'">
+        <span th:text="#{profile.add_bike}"></span>
+    </button>
 </div>
 
 <div th:replace="~{fragments/footer :: footer}"></div>
+
+<script>
+    const translations = {
+        frameNumber: "[[#{bike.card.frame_number}]]",
+        size: "[[#{bike.card.size}]]",
+        lastTested: "[[#{bike.card.last_tested}]]",
+        viewDetails: "[[#{bike.card.view_details}]]"
+    };
+</script>
+
 </body>
 </html>
