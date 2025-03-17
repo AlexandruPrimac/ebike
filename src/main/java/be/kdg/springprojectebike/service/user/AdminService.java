@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.api.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Admin;
-import be.kdg.springprojectebike.exceptions.UserNotFoundException;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.AdminRepository;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -33,13 +33,13 @@ public class AdminService {
      *
      * @param id The UUID of the admin to find.
      * @return The found Admin object.
-     * @throws UserNotFoundException If no admin with the given UUID is found.
+     * @throws NotFoundException If no admin with the given UUID is found.
      */
     public Admin findAdminById(UUID id) {
         Admin admin = adminRepository.findById(id)
                 .orElseThrow(() -> {
                     logger.error("User not found with uuid: {}", id);
-                    return new UserNotFoundException("User not found with uuid: " + id);
+                    return new NotFoundException("User not found with uuid: " + id);
                 });
 
         logger.info("Admin: {}", admin);
@@ -66,7 +66,7 @@ public class AdminService {
 
         logger.info("Successfully retrieved all Admin with count: {}", admins.size());
         return admins.stream()
-                .map(customer -> modelMapper.map(customer, UserDTO.class))
+                .map(admin -> modelMapper.map(admin, UserDTO.class))
                 .toList();
     }
 

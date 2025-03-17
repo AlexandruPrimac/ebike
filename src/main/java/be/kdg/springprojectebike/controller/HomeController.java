@@ -10,9 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class HomeController {
 
     @GetMapping("/")
-    public String home(@AuthenticationPrincipal User user, Model model) {
-        model.addAttribute("username", user.getUsername());
-        model.addAttribute("roles", user.getAuthorities());
+    public String home() {
         return "home";
     }
 }

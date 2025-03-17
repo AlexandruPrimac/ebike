@@ -3,7 +3,7 @@ package be.kdg.springprojectebike.service.user;
 import be.kdg.springprojectebike.api.dto.CustomerDTO;
 import be.kdg.springprojectebike.api.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Customer;
-import be.kdg.springprojectebike.exceptions.UserNotFoundException;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
@@ -39,13 +39,13 @@ public class CustomerService {
      *
      * @param id The UUID of the customer to find.
      * @return The found Customer object.
-     * @throws UserNotFoundException If no customer with the given UUID is found.
+     * @throws NotFoundException If no customer with the given UUID is found.
      */
     public Customer findCustomerById(UUID id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> {
                     logger.error("Customer with id {} not found", id);
-                    return new UserNotFoundException("Customer with id " + id + " not found");
+                    return new NotFoundException("Customer with id " + id + " not found");
                 });
 
         logger.info("Customer with id {} found", id);
@@ -57,7 +57,7 @@ public class CustomerService {
      *
      * @param id The UUID of the customer.
      * @return The CustomerViewModel.
-     * @throws UserNotFoundException If no customer with the given UUID is found.
+     * @throws NotFoundException If no customer with the given UUID is found.
      */
     public CustomerViewModel findCustomerViewModelById(UUID id) {
         Customer customer = findCustomerById(id);

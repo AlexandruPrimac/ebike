@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.service.technician;
 
 import be.kdg.springprojectebike.api.dto.TechnicianDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
-import be.kdg.springprojectebike.exceptions.UserNotFoundException;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import org.junit.jupiter.api.Test;
@@ -60,7 +60,7 @@ class TechnicianServiceTest {
 
         when(technicianRepository.findById(id)).thenReturn(Optional.empty());
 
-        assertThrows(UserNotFoundException.class, () -> technicianService.updateTechnician(id, updateDTO));
+        assertThrows(NotFoundException.class, () -> technicianService.updateTechnician(id, updateDTO));
     }
 }
 

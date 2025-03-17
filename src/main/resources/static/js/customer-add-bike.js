@@ -10,8 +10,9 @@ export function handleBikeFormSubmission() {
             bikeName: document.getElementById("bikeName").value,
             frameNumber: document.getElementById("frameNumber").value,
             bikeSize: document.getElementById("bikeSize").value,
-            odometerReading: parseFloat(document.getElementById("odometerReading").value),
         };
+
+        console.log("Form submitted with data:", bikeData);
 
         try {
             const response = await fetch("/api/customers/" + customerId + "/bikes", {
@@ -27,10 +28,15 @@ export function handleBikeFormSubmission() {
             }
 
             alert("Bike added successfully!");
-            form.reset();
+            // Redirect to the customer dashboard
+            window.location.href = "/customer/dashboard";
         } catch (error) {
             console.error("Error:", error);
             alert("Error adding bike.");
         }
     });
 }
+
+document.addEventListener("DOMContentLoaded", function () {
+    handleBikeFormSubmission();
+});

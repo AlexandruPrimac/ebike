@@ -2,10 +2,9 @@ package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.User;
-import be.kdg.springprojectebike.exceptions.UserNotFoundException;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.UserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.slf4j.Logger;
@@ -47,7 +46,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> {
                     logger.error("User not found with username: {}", username);
-                    return new UserNotFoundException("User not found with username: " + username);
+                    return new NotFoundException("User not found with username: " + username);
                 });
 
         logger.debug("User found: {} with role(s): {}", user.getUsername(), user.getRole());
