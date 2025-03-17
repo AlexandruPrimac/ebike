@@ -38,6 +38,7 @@ public class CustomerBikeController {
             return "error/access-denied";
         }
 
+        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("bike", customerBike);
         model.addAttribute("customerId", userDetails.getId());
         return "bike-details";
@@ -52,6 +53,7 @@ public class CustomerBikeController {
             return "error/access-denied";
         }
 
+        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("customerId", userDetails.getId());
         model.addAttribute("bike", customerBike);
         return "cEditBike";
