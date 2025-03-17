@@ -1,0 +1,17 @@
+package be.kdg.springprojectebike.api.dto;
+
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.UUID;
+
+@Getter
+@Setter
+public class GearSystemDTO {
+
+    private UUID uuid;
+    private String gearName;
+    private String gearType;
+    private Integer frontGears;
+    private Integer backGears;
+}

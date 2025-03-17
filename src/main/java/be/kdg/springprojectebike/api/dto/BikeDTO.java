@@ -14,4 +14,7 @@ public class BikeDTO {
     private String brandName;
     private String modelName;
     private DriveType driveType;
+    private UUID motorUuid;
+    private UUID gearSystemUuid;
+    private UUID createdByUuid;
 }
