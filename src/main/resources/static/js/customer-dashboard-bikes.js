@@ -19,11 +19,12 @@ document.addEventListener('DOMContentLoaded', function() {
                                 ${bike.bikeName}
                             </div>
                             <div class="card-body">
-                                <p class="card-text"><strong>Frame Number:</strong> ${bike.frameNumber}</p>
-                                <p class="card-text"><strong>Size:</strong> ${bike.bikeSize}</p>
-                                <p class="card-text text-muted"><strong>Last Tested:</strong> March 2024</p>
+                                <p class="card-text" th:text="#{bike.card.frame_number}">${bike.frameNumber}</p>
+                                <p class="card-text"><strong th:text="#{bike.card.frame_number}"></strong> ${bike.frameNumber}</p>
+                                <p class="card-text"><strong th:text="#{bike.card.size}"></strong> ${bike.bikeSize}</p>
+                                <p class="card-text text-muted"><strong th:text="#{bike.card.last_tested}"></strong> March 2024</p>
                                 <div class="text-center mt-3">
-                                    <a class="btn btn-outline-primary" href="/customer-bikes/${bike.uuid}">View Details</a>
+                                    <a class="btn btn-outline-primary" href="/customer-bikes/${bike.uuid}" th:text="#{bike.card.view_details}">View Details</a>
                                 </div>
                             </div>
                         </div>
