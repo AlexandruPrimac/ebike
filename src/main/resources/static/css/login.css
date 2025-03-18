@@ -1,188 +1,115 @@
-/* Import futuristic font */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
-
+/* Body Background */
 body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Orbitron', sans-serif;
-    background: #12002a;
-    color: white;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
+    background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-/* Fullscreen sections stacked vertically */
-section {
+/* Login Card */
+.login-card {
     width: 100%;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 5%;
-    position: relative;
-}
-
-/* Hero Section */
-#hero {
-    background: url('static/assets/background.jpg') center/cover no-repeat;
-    text-align: center;
-    position: relative;
-}
-
-#hero .logo-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-.logo-circle {
-    width: 70px;
-    height: 70px;
-    background: linear-gradient(135deg, #6a11cb, #2575fc);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 2rem;
-    font-weight: bold;
-    color: white;
-}
-
-.logo-text {
-    font-size: 2rem;
-    margin-left: 15px;
-}
-
-/* Title Styling */
-#hero h1 {
-    font-size: 6rem;
-    margin: 10px 0;
-    font-weight: bold;
-}
-
-#hero p {
-    font-size: 1.5rem;
-}
-
-/* About Us Section */
-#about {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-evenly;
-    text-align: left;
-    background: linear-gradient(to right, #12002a, #1a0135);
-    padding: 5%;
-}
-
-#about .logo-big {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #ff00ff, #5000ff);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 3rem;
-    font-weight: bold;
-    color: white;
-}
-
-#about .content {
-    max-width: 600px;
-}
-
-#about h2 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-}
-
-/* FAQ Section */
-#faq {
-    text-align: center;
-    background: #1a0135;
-}
-
-.faq-container {
-    display: flex;
-    flex-direction: column;
-    width: 50%;
-}
-
-.faq-card {
-    background: white;
-    color: black;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1.2rem;
-    text-align: left;
-    position: relative;
-}
-
-/* Keep the arrow to the right */
-.faq-question {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-}
-
-/* Smooth Arrow Rotation */
-.faq-question .arrow {
-    font-size: 1.5rem;
+    max-width: 400px;
+    min-height: 500px;
+    border-radius: 15px; /* Rounded corners for the card */
+    background: #ffffff; /* White background */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
     transition: transform 0.3s ease;
 }
 
-/* Hidden answers initially */
-.faq-answer {
-    display: none;
-    padding: 10px;
-    font-size: 1rem;
-    color: black;
-    background: white;
-    border-radius: 0 0 10px 10px;
+.login-card:hover {
+    transform: scale(1.05);
 }
 
-/* When expanded, show the answer */
-.faq-card.expanded .faq-answer {
-    display: block;
-}
-
-
-/* Contact Section */
-#contact {
-    background: url('static/assets/background.jpg') center/cover;
-    text-align: center;
-}
-
-#contact h2 {
-    font-size: 2.5rem;
-}
-
-#contact p {
-    font-size: 1.5rem;
-}
-
-.social-icons a {
+/* Login Header Styling */
+.login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6a11cb, #35799c);
     color: white;
-    text-decoration: none;
-    margin-right: 15px;
-    font-size: 2rem;
+    border-top-left-radius: 15px; /* Rounded top corners */
+    border-top-right-radius: 15px;
+    padding: 20px;
 }
 
-/* Animations */
-@keyframes moveGradient {
-    0% { transform: translate(0%, 0%); background-position: 0% 50%; }
-    50% { transform: translate(20%, 20%); background-position: 50% 100%; }
-    100% { transform: translate(0%, 0%); background-position: 100% 50%; }
+.login-header svg {
+    fill: white;
 }
 
-@keyframes blobMove {
-    0% { transform: translateX(0px) translateY(0px); }
-    100% { transform: translateX(50px) translateY(-50px); }
+.login-header h1 {
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+}
+
+.login-header p {
+    font-size: 1rem;
+}
+
+/* Input Styling */
+.input-group-text {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+.form-control-lg {
+    font-size: 1.2rem;
+    border-radius: 0.5rem;
+}
+
+/* Toggle Password Visibility */
+.password-toggle {
+    cursor: pointer;
+}
+
+/* Submit Button */
+button[type="submit"] {
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* Match button color with the header gradient */
+    border: none;
+    color: white; /* Ensure the text color is white */
+    border-radius: 1.5rem; /* Rounded button corners */
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 12px 20px; /* Add padding to make it bigger and more clickable */
+    width: 100%; /* Ensure the button spans the full width */
+    transition: background 0.3s ease;
+}
+
+/* Hover effect */
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb); /* Slight hover effect */
+}
+
+/* Focus state for accessibility */
+button[type="submit"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5); /* Add a subtle focus ring */
+}
+
+/* Form Text */
+.form-text {
+    font-size: 0.9rem;
+}
+
+/* Signup Link */
+a.text-primary {
+    color: #2575fc;
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .login-card {
+        width: 90%;
+    }
+}
+
+.login-header {
+    background: linear-gradient(135deg, #35799c, #2575fc) !important;
+    color: white;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 20px;
 }

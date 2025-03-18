@@ -22,7 +22,6 @@
 body {
     background: linear-gradient(135deg, #eef2f3, #dfe9f3);
     color: var(--text-color);
-    padding: 20px;
 
     transition: all 0.3s ease-in-out;
     opacity: 0;

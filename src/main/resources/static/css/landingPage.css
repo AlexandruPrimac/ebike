@@ -21,6 +21,10 @@ section {
     align-items: center;
     padding: 5%;
     position: relative;
+
+    transition: all 0.3s ease-in-out;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease-out forwards
 }
 
 /* Hero Section */
@@ -80,8 +84,8 @@ section {
 
 /* Adjusted "H" Logo */
 #about .logo-big {
-    width: 90px; /* Keep the logo small */
-    height: 180px; /* Elongated shape */
+    width: 120px; /* Keep the logo small */
+    height: 150px; /* Elongated shape */
     border-radius: 50px; /* Oval shape */
     background: linear-gradient(135deg, #ff00ff, #5000ff);
     display: flex;
@@ -102,7 +106,7 @@ section {
 
 /* Fixed Paragraph */
 #about p {
-    max-width: 700px; /* Keeps text width readable */
+    max-width: 850px; /* Keeps text width readable */
     font-size: 1.4rem;
     line-height: 1.8;
     color: #e0e0e0;
@@ -135,6 +139,23 @@ section {
         font-size: 1.2rem;
         padding: 0 30px;
         text-align: center;
+    }
+}
+
+/* 🎭 Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -218,27 +239,3 @@ section {
     100% { transform: translate(0%, 0%); background-position: 100% 50%; }
 }
 
-/* Login Button */
-.login-button {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 1000;
-}
-
-.btn-login {
-    display: inline-block;
-    padding: 10px 20px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: white;
-    background: linear-gradient(135deg, #6a11cb, #2575fc);
-    border-radius: 25px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.btn-login:hover {
-    background: linear-gradient(135deg, #2575fc, #6a11cb);
-    transform: scale(1.05);
-}
