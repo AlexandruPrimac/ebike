@@ -25,7 +25,7 @@ section {
 
 /* Hero Section */
 #hero {
-    background: url('assets/background.jpg') center/cover no-repeat;
+    background: url('static/assets/background.jpg') center/cover no-repeat;
     text-align: center;
     position: relative;
 }
@@ -192,7 +192,7 @@ section {
 
 /* Contact Section */
 #contact {
-    background: url('assets/background.jpg') center/cover;
+    background: url('static/assets/background.jpg') center/cover;
     text-align: center;
 }
 
