@@ -5,12 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer Dashboard</title>
 </head>
-<body>
+<body th:attr="data-customer-id=${customer.uuid}">
 <h1>Welcome to the Customer Dashboard!</h1>
 <p>You have access to customer-only features here.</p>
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Customer Information</h5>
+            <p><strong>Username:</strong> <span th:text="${customer.username}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${customer.email}"></span></p>
+            <p><strong>First Name:</strong> <span th:text="${customer.firstName}"></span></p>
+            <p><strong>Last Name:</strong> <span th:text="${customer.lastName}"></span></p>
+            <p><strong>Created At:</strong> <span th:text="${customer.createdAt}"></span></p>
+            <p><strong>Updated At:</strong> <span th:text="${customer.updatedAt}"></span></p>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <h2>Your Bikes</h2>
+    <button onclick="window.location.href='/customer/add-bike'">Add Bike</button>
+    <div id="bikes-list">
+        <!-- Bikes will be loaded here dynamically -->
+    </div>
+</div>
+
+
 <p>To log out, click the button below:</p>
 <form action="/auth/logout" method="POST">
     <button type="submit">Logout</button>
 </form>
+
+<script src="/js/customer-dashboard-bikes.js"></script>
 </body>
 </html>

@@ -23,13 +23,18 @@ public class CustomerBike extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID uuid;
 
+    @Builder.Default
+    private String bikeName = "NewBike";
+
     @Column(unique = true)
-    private int frameNumber;
+    private String frameNumber;
 
     @Enumerated(EnumType.STRING)
-    private BikeSize bikeSize;
+    @Builder.Default
+    private BikeSize bikeSize = BikeSize.UNKNOWN;
 
-    private double odometerReading;
+    @Builder.Default
+    private double odometerReading = 0.0;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "battery_id", unique = true)
@@ -38,4 +43,8 @@ public class CustomerBike extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "customer_id")
     private Customer customer;
+
+    @ManyToOne
+    @JoinColumn(name = "bike_id")
+    private Bike bike;
 }
