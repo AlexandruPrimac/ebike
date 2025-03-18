@@ -10,7 +10,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 public class HomeController {
 
     @GetMapping("/")
-    public String home() {
-        return "home";
+    public String showHomePage(@AuthenticationPrincipal User user, Model model) {
+        if (user != null) {
+            // Authenticated user: send them to home.html with user details
+            model.addAttribute("username", user.getUsername());
+            model.addAttribute("roles", user.getAuthorities());
+            return "home";
+        }
+
+        // Unauthenticated user: show index.html (landing page)
+        return "index";
     }
 }
