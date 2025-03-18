@@ -19,8 +19,13 @@ public class HomeController {
     @GetMapping("/")
     public String showHomePage(@AuthenticationPrincipal CustomUserDetails user, Model model) {
 
-        model.addAttribute("username", user.getUsername());
-        model.addAttribute("roles", user.getAuthorities());
+        if (user != null) {
+            model.addAttribute("username", user.getUsername());
+            model.addAttribute("roles", user.getAuthorities());
+        } else {
+            model.addAttribute("username", "Guest");
+            model.addAttribute("roles", "None");
+        }
 
         return "index";
     }
