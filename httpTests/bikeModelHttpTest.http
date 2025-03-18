@@ -1,0 +1,22 @@
+@base_url = http://localhost/api
+
+
+### Log in as an user
+POST {{base_url}}/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+username=technician
+    &password=technician
+
+### Create new Customer Bike
+POST {{base_url}}/bikes
+Content-Type: application/json
+Cookie: JSESSIONID=1D1F4B7E3508F61FA1E9EAFCA67442FF
+
+{
+  "brandName": "bike-brand-name",
+  "modelName": "bike-model-name",
+  "driveType": "CHAIN",
+  "motorUuid": "44444444-4444-4444-4444-444444444444",
+  "gearSystemUuid": "88888888-8888-8888-8888-888888888888"
+}

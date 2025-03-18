@@ -13,12 +13,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 bikesList.innerHTML = '<p>You have no bikes registered.</p>';
             } else {
                 bikesList.innerHTML = bikes.map(bike => `
-                    <div class="card mb-3">
-                        <div class="card-body">
-                            <h5 class="card-title">${bike.bikeName}</h5>
-                            <p><strong>Frame Number:</strong> ${bike.frameNumber}</p>
-                            <p><strong>Bike Size:</strong> ${bike.bikeSize}</p>
-                            <p><strong>Odometer Reading:</strong> ${bike.odometerReading}</p>
+                    <div class="col-12 col-md-6">
+                        <div class="card bike-card shadow-lg border-0 rounded-4 overflow-hidden">
+                            <div class="card-header text-white text-center fw-bold" style="background: linear-gradient(135deg, #007bff, #6610f2);">
+                                ${bike.bikeName}
+                            </div>
+                            <div class="card-body">
+                                <p class="card-text"><strong>${translations.frameNumber}</strong> ${bike.frameNumber}</p>
+                                <p class="card-text"><strong>${translations.size}</strong> ${bike.bikeSize}</p>
+                                <p class="card-text text-muted"><strong>${translations.lastTested}</strong> March 2024</p>
+                                <div class="text-center mt-3">
+                                    <a class="btn btn-outline-primary" href="/customer-bikes/${bike.uuid}">${translations.viewDetails}</a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `).join('');

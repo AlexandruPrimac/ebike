@@ -30,6 +30,7 @@ public class AdminController {
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         Admin admin = adminService.findAdminById(userDetails.getId());
 
+        model.addAttribute("username", admin.getUsername());
         model.addAttribute("admin", admin);
         model.addAttribute("role", role);
 
