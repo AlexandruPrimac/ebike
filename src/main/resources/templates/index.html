@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Reports | EVALebike</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" th:href="@{/css/landingPage.css}">
+    <script th:src="@{/js/landingPage.js}" defer></script>
+</head>
+<body>
+<!-- Login Button -->
+<div class="login-button">
+    <a href="/auth/login" class="btn-login">Login</a>
+</div>
+
+<!-- Hero Section -->
+<section id="hero">
+    <div class="logo-container">
+        <div class="logo-circle">H</div>
+        <span class="logo-text">EVALEBIKE</span>
+    </div>
+    <h1>DIGITAL REPORTS</h1>
+    <p>Team 1 ACS 201 <br> Integration 4</p>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="logo-big">H</div>
+    <h2>ABOUT US</h2>
+    <p>At the Research Center for Sustainable Industry, we are driven by innovation and excellence. Our mission is to transform the future of electric mobility by pioneering cutting-edge technology for the testing, diagnostics, and refurbishment of electric bicycles.
+
+        This initiative is part of the "eVALeBike" project, where we have developed a state-of-the-art universal test bench. This system enables bike shops, shared repair centers, and second-hand e-bike workshops to perform comprehensive performance and quality checks. With features like real-time data analysis, automated test procedures, and cloud-based reporting, we aim to empower technicians and customers alike with transparent, reliable information.
+
+        Join us in redefining the standards for electric bike testing and sustainability.
+        </p>
+</section>
+
+<!-- FAQ Section -->
+<section id="faq">
+    <h2>FAQs</h2>
+    <div class="faq-container">
+        <div class="faq-card">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>How does the e-bike test bench work?</span>
+                <span class="arrow">▼</span>
+            </div>
+            <p class="faq-answer">The test bench simulates real-world conditions, analyzing performance data like battery capacity and motor power. It connects to the bike’s network, runs tests, and displays results in real-time.</p>
+        </div>
+
+        <div class="faq-card">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Who can access the test results?</span>
+                <span class="arrow">▼</span>
+            </div>
+            <p class="faq-answer">Technicians can retrieve stored test data, while customers receive detailed reports via QR code or email, helping them understand the bike’s condition.</p>
+        </div>
+
+        <div class="faq-card">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>What tests can the bench perform?</span>
+                <span class="arrow">▼</span>
+            </div>
+            <p class="faq-answer">It offers full power, battery capacity, tire, and brake tests. Technicians can also run custom tests with manual settings. Additional tests for lighting and vibration are being developed.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2>Verify a bike or view the stats.</h2>
+    <p><strong>PHONE:</strong> (123) 456-7890</p>
+    <p><strong>EMAIL:</strong> hello@reallygreatsite.com</p>
+    <div class="social-icons">
+        <a href="#">📷</a>
+        <a href="#">🌐</a>
+        <a href="#">📍</a>
+        <a href="#">📘</a>
+    </div>
+</section>
+</body>
+</html>
