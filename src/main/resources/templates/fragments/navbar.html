@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,10 +28,12 @@
             <!-- Navbar Links -->
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home" th:text="#{navbar.home}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/" th:text="#{navbar.home}">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#bikes" th:text="#{navbar.bikes}">Your Bikes</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#profile" th:text="#{navbar.profile}">Profile</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#settings" th:text="#{navbar.settings}">Settings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profile" th:text="#{navbar.profile}">Profile</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#settings" th:text="#{navbar.settings}">Settings</a>
+                    </li>
                 </ul>
 
                 <ul class="navbar-nav ms-auto">
@@ -46,28 +48,65 @@
                     </li>
                 </ul>
 
-                <!-- Profile Dropdown -->
-                <div class="dropdown ms-3">
-                    <a class="btn btn-light dropdown-toggle d-flex align-items-center" href="#" role="button"
-                       id="profileDropdown"
-                       data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="ms-2" th:text="${username}"></span>
-                    </a>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
-                        <li><a class="dropdown-item" href="#profile" th:text="#{navbar.view_profile}">View Profile</a></li>
-                        <li><a class="dropdown-item" href="#settings" th:text="#{navbar.settings}">Settings</a></li>
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <li>
-                            <form action="/auth/logout" method="POST">
-                                <button class="dropdown-item text-danger" type="submit" th:text="#{navbar.logout}">Logout</button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
+
             </div>
         </div>
+
+        <!-- Profile Dropdown -->
+        <div sec:authorize="isAuthenticated()" class="dropdown ms-3">
+            <a class="btn btn-light dropdown-toggle d-flex align-items-center" href="#" role="button"
+               id="profileDropdown"
+               data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="ms-2" th:text="${username}">Username</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                <li>
+                    <a class="dropdown-item"
+                       th:href="@{/customer/dashboard}"
+                       sec:authorize="hasRole('CUSTOMER')"
+                       th:text="#{navbar.view_profile}">View Profile</a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       th:href="@{/technician/dashboard}"
+                       sec:authorize="hasRole('TECHNICIAN')"
+                       th:text="#{navbar.view_profile}">View Profile</a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       th:href="@{/admin/dashboard}"
+                       sec:authorize="hasRole('ADMIN')"
+                       th:text="#{navbar.view_profile}">View Profile</a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       th:href="@{/super-admin/dashboard}"
+                       sec:authorize="hasRole('SUPER_ADMIN')"
+                       th:text="#{navbar.view_profile}">View Profile</a>
+                </li>
+                <li><a class="dropdown-item" href="#settings" th:text="#{navbar.settings}">Settings</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li>
+                    <form action="/auth/logout" method="POST">
+                        <button class="dropdown-item text-danger" type="submit" th:text="#{navbar.logout}">
+                            Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Login Button -->
+        <li sec:authorize="!isAuthenticated()" class="nav-item ms-4" style="list-style: none;">
+            <a href="/auth/login" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm fw-bold">
+                🔑 Login
+            </a>
+        </li>
     </nav>
 </div>
 </body>
