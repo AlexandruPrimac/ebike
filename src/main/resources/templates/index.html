@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{landingPage.title}">Digital Reports | EVALebike</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/landingPage.css}">
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/footer.js" defer></script>
+    <script src="/js/navbar.js" defer></script>
+    <script th:src="@{/js/landingPage.js}" defer></script>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Hero Section -->
+<section id="hero">
+    <div class="logo-container">
+        <div class="logo-circle">H</div>
+        <span class="logo-text">EVAL E-BIKE</span>
+    </div>
+    <h1 th:text="#{hero.title}">DIGITAL REPORTS</h1>
+    <p th:text="#{hero.description}">Team 1 ACS 201 <br> Integration 4</p>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <div class="logo-big">H</div>
+    <h2 th:text="#{about.title}">ABOUT US</h2>
+    <p th:text="#{about.description}">
+        At the Research Center for Sustainable Industry, we are driven by innovation and excellence...
+    </p>
+</section>
+
+<!-- FAQ Section -->
+<section id="faq">
+    <h2 th:text="#{faq.title}">FAQs</h2>
+    <div class="faq-container">
+        <div class="faq-card">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span th:text="#{faq.q1}">How does the e-bike test bench work?</span>
+                <span class="arrow">▼</span>
+            </div>
+            <p class="faq-answer" th:text="#{faq.a1}">The test bench simulates real-world conditions...</p>
+        </div>
+
+        <div class="faq-card">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span th:text="#{faq.q2}">Who can access the test results?</span>
+                <span class="arrow">▼</span>
+            </div>
+            <p class="faq-answer" th:text="#{faq.a2}">Technicians can retrieve stored test data...</p>
+        </div>
+
+        <div class="faq-card">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span th:text="#{faq.q3}">What tests can the bench perform?</span>
+                <span class="arrow">▼</span>
+            </div>
+            <p class="faq-answer" th:text="#{faq.a3}">It offers full power, battery capacity, tire, and brake tests...</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2 th:text="#{contact.title}">Verify a bike or view the stats.</h2>
+    <p><strong th:text="#{contact.phone}">PHONE:</strong> (123) 456-7890</p>
+    <p><strong th:text="#{contact.email}">EMAIL:</strong> hello@reallygreatsite.com</p>
+    <div class="social-icons">
+        <a href="#">📷</a>
+        <a href="#">🌐</a>
+        <a href="#">📍</a>
+        <a href="#">📘</a>
+    </div>
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

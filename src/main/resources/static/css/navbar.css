@@ -7,7 +7,7 @@
 }
 
 body {
-    margin-top: 70px; /* Prevents content from being hidden under the navbar */
+    padding-top: 70px;
 }
 
 /* Navbar */
@@ -24,7 +24,7 @@ body {
 .navbar-brand {
     font-size: 1.8rem;
     font-weight: 600;
-    color: #333;
+    color: #336;
     transition: color 0.3s ease;
 }
 
@@ -58,15 +58,15 @@ body {
 }
 
 /* Remove special styles for the last nav item (Settings) */
-.navbar-nav .nav-item:last-child .nav-link {
+.navbar-nav .nav-item .nav-link {
     padding: 10px 15px;
     background: transparent; /* Remove the blue background */
     border-radius: 25px;
-    color: #333; /* Keep the text color same as other nav items */
+    color: #6610f2;
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-.navbar-nav .nav-item:last-child .nav-link:hover {
+.navbar-nav .nav-item .nav-link:hover {
     color: #007bff; /* Blue color on hover */
     transform: translateY(-3px); /* Same hover effect as other items */
 }
@@ -146,7 +146,43 @@ body {
 }
 
 /* Navbar Scroll Effect */
+/* Scrolled Navbar (White + Shadow + Shrinks) */
 .navbar.scrolled {
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: white;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+}
+
+/* Smooth Text & Logo Size Change */
+.navbar .navbar-brand {
+    transition: transform 0.4s ease-in-out;
+}
+
+.navbar.scrolled .navbar-brand {
+    transform: scale(0.9);
+}
+
+/* Login Button */
+.login-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.btn-login {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    transform: scale(1.05);
 }
