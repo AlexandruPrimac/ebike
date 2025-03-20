@@ -8,8 +8,10 @@ import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.service.test.TestService;
+import be.kdg.springprojectebike.util.AuthComponent;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -24,7 +26,6 @@ import java.util.UUID;
 public class TechnicianApiController {
 
     private final TechnicianService technicianService;
-    private final TestService testService;
 
     @GetMapping
     public ResponseEntity<List<UserDTO>> getAllTechnicians(
@@ -49,12 +50,4 @@ public class TechnicianApiController {
         return ResponseEntity.ok(updatedTechnician);
     }
 
-    @PostMapping("/tests")
-    @PreAuthorize("hasRole('TECHNICIAN')")
-    public ResponseEntity<TestDTO> createTest(@Valid @RequestBody CreateTestDTO dto) {
-        TestDTO createdTest = testService.createTest(dto.getTechnicianId(), dto.getBikeId());
-
-
-        return ResponseEntity.ok(createdTest);
-    }
 }

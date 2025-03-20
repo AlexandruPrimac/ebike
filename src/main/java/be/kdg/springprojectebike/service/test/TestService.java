@@ -1,12 +1,11 @@
 package be.kdg.springprojectebike.service.test;
 
-import be.kdg.springprojectebike.api.dto.BikeDTO;
 import be.kdg.springprojectebike.api.dto.TestDTO;
+import be.kdg.springprojectebike.api.dto.mapper.TestMapper;
 import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
-import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
@@ -15,8 +14,10 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -45,6 +46,13 @@ public class TestService {
 
     public Optional<Test> findTestByUuid(UUID uuid) {
         return testRepository.findById(uuid);
+    }
+
+
+    public List<TestDTO> findAllTests() {
+        return testRepository.findAll().stream()
+                .map(TestMapper.INSTANCE::toDTO)
+                .collect(Collectors.toList());
     }
 
     @Transactional

@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
             data[key] = value;
         });
 
-        fetch("/api/technicians/tests", {
+        fetch("/api/tests", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

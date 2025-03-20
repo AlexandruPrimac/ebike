@@ -12,7 +12,6 @@ import java.util.UUID;
 @Setter
 public class CustomerBikeDTO {
 
-    @Getter
     private UUID uuid;
     private String bikeName;
     private String frameNumber;
