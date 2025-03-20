@@ -6,7 +6,6 @@ import be.kdg.springprojectebike.api.dto.TechnicianDTO;
 import be.kdg.springprojectebike.api.dto.CreateTestDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
-import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.service.test.TestService;
 import jakarta.validation.Valid;
@@ -53,17 +52,9 @@ public class TechnicianApiController {
     @PostMapping("/tests")
     @PreAuthorize("hasRole('TECHNICIAN')")
     public ResponseEntity<TestDTO> createTest(@Valid @RequestBody CreateTestDTO dto) {
-        Test createdTest = testService.createTest(dto.getTechnicianId(), dto.getBikeId());
+        TestDTO createdTest = testService.createTest(dto.getTechnicianId(), dto.getBikeId());
 
-        TestDTO responseDTO = new TestDTO(
-                createdTest.getUuid(),
-                createdTest.getTestStatus(),
-                createdTest.getCustomerBike().getUuid(),
-                createdTest.getTechnician().getUuid(),
-                createdTest.getLocation() != null ? createdTest.getLocation().getUuid() : null,
-                createdTest.getScore() != null ? createdTest.getScore().getUuid() : null
-        );
 
-        return ResponseEntity.ok(responseDTO);
+        return ResponseEntity.ok(createdTest);
     }
 }

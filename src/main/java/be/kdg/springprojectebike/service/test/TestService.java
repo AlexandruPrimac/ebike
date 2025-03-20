@@ -1,13 +1,17 @@
 package be.kdg.springprojectebike.service.test;
 
+import be.kdg.springprojectebike.api.dto.BikeDTO;
+import be.kdg.springprojectebike.api.dto.TestDTO;
 import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,11 +21,13 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class TestService {
+
     private final TestRepository testRepository;
     private final TechnicianRepository technicianRepository;
     private final CustomerBikeRepository customerBikeRepository;
+    private final ModelMapper modelMapper;
 
-    public Test createTest(UUID technicianId, UUID bikeId) {
+    public TestDTO createTest(UUID technicianId, UUID bikeId) {
         Technician technician = technicianRepository.findById(technicianId)
                 .orElseThrow(() -> new IllegalArgumentException("Technician not found")); //usernotfoundexeption
         CustomerBike bike = customerBikeRepository.findById(bikeId)
@@ -32,7 +38,9 @@ public class TestService {
         test.setCustomerBike(bike);
         test.setTestStatus(TestStatus.NOT_STARTED);
 
-        return testRepository.save(test);
+        testRepository.save(test);
+
+        return modelMapper.map(test, TestDTO.class);
     }
 
     public Optional<Test> findTestByUuid(UUID uuid) {
