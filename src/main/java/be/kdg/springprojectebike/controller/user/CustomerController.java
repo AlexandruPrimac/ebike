@@ -30,8 +30,7 @@ public class CustomerController {
 
         CustomerViewModel customerViewModel = customerService.findCustomerViewModelById(userDetails.getId());
         model.addAttribute("username", customerViewModel.getUsername());
-
-        model.addAttribute("customer", customerViewModel);
+        model.addAttribute("profileEntity", customerViewModel);
 
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);

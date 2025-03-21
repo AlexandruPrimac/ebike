@@ -31,7 +31,7 @@ public class AdminController {
         Admin admin = adminService.findAdminById(userDetails.getId());
 
         model.addAttribute("username", admin.getUsername());
-        model.addAttribute("admin", admin);
+        model.addAttribute("profileEntity", admin);
         model.addAttribute("role", role);
 
         return "dashboards/dashboard-admin";

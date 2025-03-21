@@ -27,7 +27,7 @@ public class SuperAdminController {
         SuperAdmin superadmin = superAdminService.findSuperAdminById(userDetails.getId());
 
         model.addAttribute("username", superadmin.getUsername());
-        model.addAttribute("superadmin", superadmin);
+        model.addAttribute("profileEntity", superadmin);
         model.addAttribute("role", role);
 
         return "dashboards/dashboard-super-admin";

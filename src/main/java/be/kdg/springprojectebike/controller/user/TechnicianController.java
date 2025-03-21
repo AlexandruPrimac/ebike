@@ -38,7 +38,7 @@ public class TechnicianController {
 
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
         model.addAttribute("username", technician.getUsername());
-        model.addAttribute("technician", technician);
+        model.addAttribute("profileEntity", technician);
 
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
