@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.controller;
 
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.util.AuthComponent;
 import org.slf4j.Logger;
@@ -41,7 +41,7 @@ public class CustomerBikeController {
         model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("bike", customerBike);
         model.addAttribute("customerId", userDetails.getId());
-        return "bike-details";
+        return "customer-bikes/customer-bike-details";
     }
 
     @GetMapping("/{id}/edit")
@@ -56,6 +56,6 @@ public class CustomerBikeController {
         model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("customerId", userDetails.getId());
         model.addAttribute("bike", customerBike);
-        return "cEditBike";
+        return "customer-bikes/customer-bike-edit";
     }
 }

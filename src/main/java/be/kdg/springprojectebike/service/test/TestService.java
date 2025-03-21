@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.service.test;
 
-import be.kdg.springprojectebike.api.dto.TestDTO;
-import be.kdg.springprojectebike.api.dto.mapper.TestMapper;
+import be.kdg.springprojectebike.webapi.dto.TestDTO;
+import be.kdg.springprojectebike.webapi.dto.mapper.TestMapper;
 import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;

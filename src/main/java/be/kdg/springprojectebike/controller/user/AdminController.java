@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.controller.user;
 
 import be.kdg.springprojectebike.domain.user.Admin;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.AdminService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,10 +31,10 @@ public class AdminController {
         Admin admin = adminService.findAdminById(userDetails.getId());
 
         model.addAttribute("username", admin.getUsername());
-        model.addAttribute("admin", admin);
+        model.addAttribute("profileEntity", admin);
         model.addAttribute("role", role);
 
-        return "dashboards/adminDashboard";
+        return "dashboards/dashboard-admin";
     }
 
 }

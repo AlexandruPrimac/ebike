@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.controller.user;
 
-import be.kdg.springprojectebike.api.dto.BikeDTO;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.webapi.dto.BikeDTO;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
@@ -38,12 +38,12 @@ public class TechnicianController {
 
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
         model.addAttribute("username", technician.getUsername());
-        model.addAttribute("technician", technician);
+        model.addAttribute("profileEntity", technician);
 
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
 
-        return "dashboards/technicianDashboard";
+        return "dashboards/dashboard-technician";
     }
 
     @GetMapping("/bikes")
@@ -55,7 +55,7 @@ public class TechnicianController {
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
 
-        return "bike-model/all-bikes";
+        return "bike-model/bike-model-all";
     }
 
     @GetMapping("/bikes/add")
@@ -66,7 +66,7 @@ public class TechnicianController {
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
 
-        return "bike-model/addBikeModel";
+        return "bike-model/bike-model-add";
     }
 
     @GetMapping("bikes/{id}")
@@ -76,7 +76,7 @@ public class TechnicianController {
 
         model.addAttribute("bike", bikeDTO);
         model.addAttribute("customerId", userDetails.getId());
-        return "bike-model/bikeModelDetails";
+        return "bike-model/bike-model-details";
     }
 
     @GetMapping("bikes/{id}/edit")
@@ -87,6 +87,6 @@ public class TechnicianController {
         model.addAttribute("customerId", userDetails.getId());
         model.addAttribute("bike", bikeDTO);
 
-        return "bike-model/editBikeModel";
+        return "bike-model/bike-model-edit";
     }
 }

@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.api.dto.TechnicianDTO;
-import be.kdg.springprojectebike.api.dto.UserDTO;
+import be.kdg.springprojectebike.webapi.dto.TechnicianDTO;
+import be.kdg.springprojectebike.webapi.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
