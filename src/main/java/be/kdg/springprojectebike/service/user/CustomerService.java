@@ -121,4 +121,8 @@ public class CustomerService {
         user.setPassword(passwordEncoder.encode(password));
         return customerRepository.save(user);
     }
+
+    public List<Customer> getAllCustomers() {
+        return customerRepository.findAll();
+    }
 }

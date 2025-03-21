@@ -1,11 +1,17 @@
 package be.kdg.springprojectebike.api;
 
+import be.kdg.springprojectebike.api.dto.TestDTO;
 import be.kdg.springprojectebike.api.dto.UserDTO;
+import be.kdg.springprojectebike.api.dto.TechnicianDTO;
+import be.kdg.springprojectebike.api.dto.CreateTestDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
-import be.kdg.springprojectebike.api.dto.TechnicianDTO;
 import be.kdg.springprojectebike.service.user.TechnicianService;
+import be.kdg.springprojectebike.service.test.TestService;
+import be.kdg.springprojectebike.util.AuthComponent;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -16,25 +22,21 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/technicians")
+@RequiredArgsConstructor
 public class TechnicianApiController {
 
     private final TechnicianService technicianService;
 
-    public TechnicianApiController(TechnicianService technicianService) {
-        this.technicianService = technicianService;
-    }
-
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<UserDTO>> getAllTechnicians(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "email", required = false) String email) {
-
         List<UserDTO> users = technicianService.findAllTechnicians(name, email);
         return ResponseEntity.ok(users);
     }
 
-    @PostMapping()
+    @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Technician> createTechnician(@Valid @RequestBody TechnicianDTO technicianDTO) {
         Technician technician = technicianService.createTechnician(technicianDTO);
@@ -47,4 +49,5 @@ public class TechnicianApiController {
         Technician updatedTechnician = technicianService.updateTechnician(id, technicianDTO);
         return ResponseEntity.ok(updatedTechnician);
     }
+
 }

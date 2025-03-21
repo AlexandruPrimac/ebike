@@ -35,11 +35,23 @@ public class AuthComponent {
      * @return true if the authenticated user has permission, false otherwise.
      */
     public boolean hasPermissionWithTechnician(CustomUserDetails userDetails, UUID resourceId) {
-        if(isAdminOrSuperAdmin(userDetails.getAuthorities())) {
+        if(isTechnicianOrHigher(userDetails.getAuthorities())) {
             return true;
         }
 
         return userDetails.getId().equals(resourceId);
+    }
+
+
+    /**
+     * Checks if the authenticated user has permission to access or modify the resource
+     * with the condition that the user must be a Technician or higher.
+     *
+     * @param userDetails The authenticated user's details.
+     * @return true if the user has Technician or higher role, false otherwise.
+     */
+    public boolean hasPermissionTechnician(CustomUserDetails userDetails) {
+        return isTechnicianOrHigher(userDetails.getAuthorities());
     }
 
     /**
