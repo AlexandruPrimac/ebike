@@ -30,7 +30,6 @@ public class TestController {
     @GetMapping("/tests/{id}")
     public String getTestDetails(@PathVariable UUID id, Model model) {
         Test test = testService.getTestById(id);
-        List<TestCheck> checkList = new ArrayList<>(test.getCheckList());
 
         model.addAttribute("test", test);
         return "tests/test-details";
