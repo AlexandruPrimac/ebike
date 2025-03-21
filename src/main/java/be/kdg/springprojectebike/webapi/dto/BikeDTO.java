@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.api.dto;
+package be.kdg.springprojectebike.webapi.dto;
 
 import be.kdg.springprojectebike.domain.bike.enums.DriveType;
 import lombok.Getter;

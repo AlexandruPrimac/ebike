@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.api.dto;
+package be.kdg.springprojectebike.webapi.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;

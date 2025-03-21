@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.api.dto;
+package be.kdg.springprojectebike.webapi.dto;
 
 import lombok.Getter;
 import lombok.Setter;

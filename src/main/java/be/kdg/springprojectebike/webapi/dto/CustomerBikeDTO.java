@@ -1,6 +1,5 @@
-package be.kdg.springprojectebike.api.dto;
+package be.kdg.springprojectebike.webapi.dto;
 
-import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.domain.bike.enums.BikeSize;
 import lombok.Getter;
 import lombok.Setter;

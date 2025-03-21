@@ -1,6 +1,6 @@
-package be.kdg.springprojectebike.api.dto.mapper;
+package be.kdg.springprojectebike.webapi.dto.mapper;
 
-import be.kdg.springprojectebike.api.dto.TestDTO;
+import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.domain.test.Test;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

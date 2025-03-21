@@ -1,8 +1,8 @@
-package be.kdg.springprojectebike.api;
+package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.api.dto.BikeDTO;
-import be.kdg.springprojectebike.api.dto.GearSystemDTO;
-import be.kdg.springprojectebike.api.dto.MotorDTO;
+import be.kdg.springprojectebike.webapi.dto.BikeDTO;
+import be.kdg.springprojectebike.webapi.dto.GearSystemDTO;
+import be.kdg.springprojectebike.webapi.dto.MotorDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.bike.GearSystemService;

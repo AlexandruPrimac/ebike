@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.controller.user;
 
-import be.kdg.springprojectebike.api.dto.BikeDTO;
+import be.kdg.springprojectebike.webapi.dto.BikeDTO;
 import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.bike.BikeService;

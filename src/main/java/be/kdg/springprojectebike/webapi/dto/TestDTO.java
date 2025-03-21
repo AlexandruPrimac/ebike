@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.api.dto;
+package be.kdg.springprojectebike.webapi.dto;
 
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import lombok.Getter;

@@ -1,7 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
 import be.kdg.springprojectebike.domain.test.Test;
-import be.kdg.springprojectebike.domain.test.TestCheck;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import org.slf4j.Logger;
@@ -34,7 +33,6 @@ public class TestController {
         List<TestCheck> checkList = new ArrayList<>(test.getCheckList());
 
         model.addAttribute("test", test);
-        model.addAttribute("checkList", checkList);
         return "tests/test-details";
     }
 }
