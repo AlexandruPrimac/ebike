@@ -66,7 +66,7 @@ public class CustomerApiController {
 
     @GetMapping("/{id}/bikes")
     public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        if (!authComponent.hasPermission(userDetails, id)) {
+        if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
