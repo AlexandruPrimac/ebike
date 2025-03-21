@@ -1,11 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-<head th:replace="fragments/head-fragment :: head">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/general/footer.css}">
+  <link rel="stylesheet" th:href="@{/css/bikes/bike-details.css}">
+
+  <script src="/js/components/footer.js" defer></script>
+  <script src="/js/components/navbar.js" defer></script>
+
   <title>Bike Model Details</title>
 </head>
 <body>
+
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-5">
   <h2 class="mb-4">Bike Model Details</h2>
@@ -48,6 +59,9 @@
   </div>
 
 </div>
+<br><br>
+
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
 
 </body>
 </html>
