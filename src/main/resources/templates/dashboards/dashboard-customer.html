@@ -24,7 +24,7 @@
 <body th:attr="data-customer-id=${profileEntity.uuid}">
 
 <!-- NAV BAR-->
-<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <!-- PROFILE CARD -->
 <div th:replace="~{fragments/profile-card-fragment :: profileCard}"></div>
@@ -54,6 +54,6 @@
 </script>
 
 
-<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>
 </html>

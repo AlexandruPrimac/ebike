@@ -19,7 +19,7 @@
 </head>
 <body th:attr="data-customer-id=${customerId}, data-bike-id=${bike.getUuid()}">
 
-<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-4">
     <h1 class="mb-4" th:text="#{bike.details.title}">Bike Details</h1>
@@ -95,6 +95,6 @@
     <div class="alert alert-info" th:text="#{bike.details.test_list}">Test list</div>
 </div>
 
-<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>
 </html>

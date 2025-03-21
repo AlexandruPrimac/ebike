@@ -19,7 +19,7 @@
 <body>
 
 <!-- NAV BAR-->
-<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <!-- PROFILE CARD -->
 <div th:replace="~{fragments/profile-card-fragment :: profileCard}"></div>
@@ -29,10 +29,10 @@
     <h2 class="text-center" th:text="#{superadmin.tools.technician_tools}">Technician Tools</h2>
 
     <!-- User Table Fragment -->
-    <div th:replace="fragments/user-table :: userTable"></div>
+    <div th:replace="fragments/user-table-fragment :: userTable"></div>
 </div>
 
-<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>
 
 </html>

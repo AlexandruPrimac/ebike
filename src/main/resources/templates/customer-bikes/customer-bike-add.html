@@ -18,7 +18,7 @@
 </head>
 <body th:attr="data-customer-id=${customer.uuid}">
 
-<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 <div>
     <h2 class="mb-4" th:text="#{addBike.title}">Add a Bike</h2>
     <form id="bikeForm" class="mb-4">
@@ -56,6 +56,6 @@
     </form>
 </div>
 
-<div th:replace="~{fragments/footer :: footer}"></div>
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>
 </html>
