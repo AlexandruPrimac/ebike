@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.util.AuthComponent;
 import jakarta.validation.Valid;

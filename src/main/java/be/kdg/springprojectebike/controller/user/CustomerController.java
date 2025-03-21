@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.controller.user;
 
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
 import org.slf4j.Logger;

@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.controller.user;
 
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.SuperAdmin;
 import be.kdg.springprojectebike.service.user.SuperAdminService;
 import org.springframework.security.access.prepost.PreAuthorize;

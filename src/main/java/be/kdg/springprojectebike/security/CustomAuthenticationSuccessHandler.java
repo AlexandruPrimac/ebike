@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.service.security;
+package be.kdg.springprojectebike.security;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

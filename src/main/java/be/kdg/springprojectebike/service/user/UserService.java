@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.webapi.dto.UserDTO;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.repository.user.UserRepository;
 import org.modelmapper.ModelMapper;

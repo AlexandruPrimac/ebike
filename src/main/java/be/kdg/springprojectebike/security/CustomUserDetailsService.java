@@ -1,6 +1,5 @@
-package be.kdg.springprojectebike.service.user;
+package be.kdg.springprojectebike.security;
 
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.UserRepository;

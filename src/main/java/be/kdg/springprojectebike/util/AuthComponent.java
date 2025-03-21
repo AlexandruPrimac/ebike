@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.util;
 
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Component;
 

@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.webapi;
 
 
 import be.kdg.springprojectebike.webapi.dto.UserDTO;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;

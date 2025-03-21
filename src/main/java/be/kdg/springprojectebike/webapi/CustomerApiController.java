@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.webapi;
 
 
 import be.kdg.springprojectebike.webapi.dto.*;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.service.bike.BikeService;

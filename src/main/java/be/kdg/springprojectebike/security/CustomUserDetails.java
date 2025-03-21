@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.domain.user;
+package be.kdg.springprojectebike.security;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

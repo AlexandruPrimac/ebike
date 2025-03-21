@@ -2,7 +2,7 @@ package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.webapi.dto.UserDTO;
 import be.kdg.springprojectebike.webapi.dto.TechnicianDTO;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import jakarta.validation.Valid;

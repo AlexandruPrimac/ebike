@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.webapi.dto.UserDTO;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.AdminService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
