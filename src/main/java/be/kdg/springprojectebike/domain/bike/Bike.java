@@ -1,12 +1,10 @@
 package be.kdg.springprojectebike.domain.bike;
 
 import be.kdg.springprojectebike.domain.bike.enums.DriveType;
+import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.domain.util.BaseEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.UUID;
 
@@ -16,6 +14,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Bike extends BaseEntity {
 
     @Id
@@ -28,11 +27,16 @@ public class Bike extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private DriveType driveType;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "motor_id")
     private Motor motor;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "gear_system_id")
     private GearSystem gearSystem;
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User createdBy;
+
 }

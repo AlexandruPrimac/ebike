@@ -26,6 +26,9 @@ public class Test extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
+    @Column(name = "qr_code")
+    private String qrCodeFilePath;
+
     @Enumerated(EnumType.STRING)
     private TestStatus testStatus;
 
@@ -47,7 +50,7 @@ public class Test extends BaseEntity {
     private Location location;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<TestCheck> checkList;
+    private List<Check> checkList;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
     private List<DataFrame> dataFrames;
@@ -59,5 +62,5 @@ public class Test extends BaseEntity {
     private List<FunctionalOperation> functionalOperations;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<TestAssignment> testAssignments;
+    private List<PlannedTest> plannedTests;
 }
