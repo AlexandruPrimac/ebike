@@ -1,0 +1,20 @@
+@id = 22222222-1111-1111-1111-111111111111
+@base_url = http://localhost/api
+
+### Log in as an user
+POST {{base_url}}/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+username=customer
+&password=customer
+
+### Update an existing customer
+PUT {{base_url}}/customers/{{id}}
+Content-Type: application/json
+Cookie: JSESSIONID=1EA5FE2ED0099D78E4B725229530814D
+
+{
+  "firstName": "updated_bob",
+  "lastName": "updated_sponge_2",
+  "email": "updatedCustomer@example.com"
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/general/footer.css}">
+  <link rel="stylesheet" th:href="@{/css/bikes/bike-details.css}">
+
+  <script src="/js/components/footer.js" defer></script>
+  <script src="/js/components/navbar.js" defer></script>
+
+  <title>Bike Model Details</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
+
+<div class="container mt-5">
+  <h2 class="mb-4">Bike Model Details</h2>
+
+  <div class="card">
+    <div class="card-header">
+      Bike Information
+    </div>
+    <div class="card-body">
+      <table class="table table-striped">
+        <tbody>
+        <tr>
+          <th scope="row">Brand Name:</th>
+          <td th:text="${bike.brandName}">Trek</td>
+        </tr>
+        <tr>
+          <th scope="row">Model Name:</th>
+          <td th:text="${bike.modelName}">FX 3 Disc</td>
+        </tr>
+        <tr>
+          <th scope="row">Drive Type:</th>
+          <td th:text="${bike.driveType}">CHAIN</td>
+        </tr>
+        <tr>
+          <th scope="row">Motor UUID:</th>
+          <td th:text="${bike.motorUuid}">44444444-4444-4444-4444-444444444444</td>
+        </tr>
+        <tr>
+          <th scope="row">Gear System UUID:</th>
+          <td th:text="${bike.gearSystemUuid}">88888888-8888-8888-8888-888888888888</td>
+        </tr>
+        <tr>
+          <th scope="row">Created By (User UUID):</th>
+          <td th:text="${bike.createdByUuid}">123e4567-e89b-12d3-a456-426614174000</td>
+        </tr>
+        </tbody>
+      </table>
+      <a th:href="@{/technician/bikes/{uuid}/edit(uuid=${bike.getUuid()})}" class="btn btn-primary">Edit</a>
+    </div>
+  </div>
+
+</div>
+<br><br>
+
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
+
+</body>
+</html>
