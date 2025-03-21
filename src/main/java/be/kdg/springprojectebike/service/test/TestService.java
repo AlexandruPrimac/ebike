@@ -1,5 +1,7 @@
 package be.kdg.springprojectebike.service.test;
 
+import be.kdg.springprojectebike.domain.user.Customer;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.webapi.dto.mapper.TestMapper;
 import be.kdg.springprojectebike.domain.test.Test;
@@ -65,4 +67,17 @@ public class TestService {
 
         return test;
     }
+
+    public List<TestDTO> getTestsByCustomerBikeId(UUID customerBikeId) {
+        CustomerBike customerBike = customerBikeRepository.findById(customerBikeId)
+                .orElseThrow(() -> new NotFoundException("CustomerBike not found with id: " + customerBikeId));
+
+        List<Test> tests = testRepository.findTestByCustomerBike(customerBike);
+
+        return tests.stream()
+                .map(test -> modelMapper.map(test, TestDTO.class))
+                .collect(Collectors.toList());
+    }
+
+
 }
