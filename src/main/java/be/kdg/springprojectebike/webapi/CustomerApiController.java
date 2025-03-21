@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.webapi;
 
 
+import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.webapi.dto.*;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
@@ -31,14 +32,12 @@ public class CustomerApiController {
     private final CustomerBikeService customerBikeService;
     private final AuthComponent authComponent;
     private final CustomerMapper customerMapper;
-    private final BikeService bikeService;
 
-    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper, BikeService bikeService) {
+    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper) {
         this.customerService = customerService;
         this.customerBikeService = customerBikeService;
         this.authComponent = authComponent;
         this.customerMapper = customerMapper;
-        this.bikeService = bikeService;
     }
 
     @GetMapping()
