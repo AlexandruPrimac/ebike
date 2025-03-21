@@ -1,9 +1,7 @@
 package be.kdg.springprojectebike.controller;
 
-import be.kdg.springprojectebike.api.dto.CustomerBikeDTO;
-import be.kdg.springprojectebike.domain.bike.CustomerBike;
-import be.kdg.springprojectebike.domain.test.Test;
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.webapi.dto.CustomerBikeDTO;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
@@ -11,13 +9,11 @@ import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.util.AuthComponent;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpStatus;
 
@@ -44,7 +40,7 @@ public class TechnicianTestController {
 
         model.addAttribute("customers", customers);
         model.addAttribute("technician", technician);
-        return "create-test";
+        return "tests/create-test";
     }
 
     @GetMapping("/{id}/bikes")

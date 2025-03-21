@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.controller.user;
 
-import be.kdg.springprojectebike.domain.user.CustomUserDetails;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
 import org.slf4j.Logger;
@@ -30,13 +30,12 @@ public class CustomerController {
 
         CustomerViewModel customerViewModel = customerService.findCustomerViewModelById(userDetails.getId());
         model.addAttribute("username", customerViewModel.getUsername());
-
-        model.addAttribute("customer", customerViewModel);
+        model.addAttribute("profileEntity", customerViewModel);
 
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
 
-        return "dashboards/customerDashboard";
+        return "dashboards/dashboard-customer";
     }
 
     @GetMapping("/add-bike")
@@ -49,6 +48,6 @@ public class CustomerController {
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
 
-        return "customerAddBike";
+        return "customer-bikes/customer-bike-add";
     }
 }

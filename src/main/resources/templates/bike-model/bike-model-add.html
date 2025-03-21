@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="fragments/head-fragment :: head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard</title>
+</head>
+
+<div>
+    <h2 class="mb-4">Add a Bike Model</h2>
+    <form id="bikeForm" class="mb-4">
+
+
+        <div class="mb-3">
+            <label for="brandName" class="form-label">Brand Name:</label>
+            <input type="text" id="brandName" name="brandName" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="modelName" class="form-label">Model Name:</label>
+            <input type="text" id="modelName" name="modelName" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="driveType" class="form-label">Drive Type:</label>
+            <select id="driveType" name="driveType" class="form-control" required>
+                <option value="CHAIN">Chain</option>
+                <option value="BELT">Belt</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="motorModel" class="form-label">Motor:</label>
+            <select id="motorModel" name="motorModel" class="form-select" required>
+                <option value="">Select a Motor</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="gearSystem" class="form-label">Gear System:</label>
+            <select id="gearSystem" name="gearSystem" class="form-select" required>
+                <option value="">Select a Gear System</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Bike Model</button>
+    </form>
+</div>
+</body>
+
+<script src="/js/features/motors/motor-selection.js" type="module"></script>
+<script src="/js/features/gears/gear-system-selection.js" type="module"></script>
+<script src="/js/features/bikes/bike-add.js" type="module"></script>
+
+</html>

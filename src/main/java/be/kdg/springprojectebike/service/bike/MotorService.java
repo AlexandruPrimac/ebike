@@ -1,8 +1,6 @@
 package be.kdg.springprojectebike.service.bike;
 
-import be.kdg.springprojectebike.api.dto.BikeDTO;
-import be.kdg.springprojectebike.api.dto.MotorDTO;
-import be.kdg.springprojectebike.domain.bike.Bike;
+import be.kdg.springprojectebike.webapi.dto.MotorDTO;
 import be.kdg.springprojectebike.domain.bike.Motor;
 import be.kdg.springprojectebike.repository.bike.MotorRepository;
 import org.modelmapper.ModelMapper;
