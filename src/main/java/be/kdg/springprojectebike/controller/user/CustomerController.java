@@ -36,7 +36,7 @@ public class CustomerController {
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
 
-        return "dashboards/customerDashboard";
+        return "dashboards/dashboard-customer";
     }
 
     @GetMapping("/add-bike")
@@ -49,6 +49,6 @@ public class CustomerController {
         String role = userDetails.getAuthorities().iterator().next().getAuthority();
         model.addAttribute("role", role);
 
-        return "customerAddBike";
+        return "customer-bikes/customer-bike-add";
     }
 }

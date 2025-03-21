@@ -30,7 +30,7 @@ public class SuperAdminController {
         model.addAttribute("superadmin", superadmin);
         model.addAttribute("role", role);
 
-        return "dashboards/superAdminDashboard";
+        return "dashboards/dashboard-super-admin";
     }
 
 }

@@ -40,7 +40,7 @@ public class TechnicianTestController {
 
         model.addAttribute("customers", customers);
         model.addAttribute("technician", technician);
-        return "create-test";
+        return "tests/create-test";
     }
 
     @GetMapping("/{id}/bikes")

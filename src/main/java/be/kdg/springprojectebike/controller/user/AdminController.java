@@ -34,7 +34,7 @@ public class AdminController {
         model.addAttribute("admin", admin);
         model.addAttribute("role", role);
 
-        return "dashboards/adminDashboard";
+        return "dashboards/dashboard-admin";
     }
 
 }
