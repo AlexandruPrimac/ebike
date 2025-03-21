@@ -63,7 +63,7 @@ public class BikeService {
      * @return A list of all Bikes objects.
      */
     public List<BikeDTO> findAll() {
-        List<Bike> bikes = bikeRepository.findAll();
+        List<Bike> bikes = bikeRepository.findAllBikesWithGearSystemAndMotor();
 
         logger.info("Successfully retrieved all Bikes with count: {}", bikes.size());
 
