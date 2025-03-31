@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -22,13 +23,11 @@ public class PlannedTest {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
-    @Enumerated(EnumType.STRING)
-    private TestType testType;
+    private String testName;
 
     @Enumerated(EnumType.STRING)
     private TestDuration testDuration;
 
-    @ManyToOne
-    @JoinColumn(name = "test_uuid")
-    private Test test;
+    @OneToMany(mappedBy = "plannedTest")
+    private List<TestPlannedTest> tests;
 }

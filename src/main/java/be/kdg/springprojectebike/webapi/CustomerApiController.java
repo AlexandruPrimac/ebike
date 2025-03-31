@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/customers")
@@ -64,14 +65,28 @@ public class CustomerApiController {
     }
 
     @GetMapping("/{id}/bikes")
-    public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(
+            @PathVariable UUID id,
+            @RequestParam(required = false, defaultValue = "") String q,
+            @AuthenticationPrincipal CustomUserDetails userDetails) {
+
         if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        List<CustomerBikeDTO> customerBikeDTOS = customerBikeService.getBikesByCustomerId(id);
-        return ResponseEntity.ok(customerBikeDTOS);
+        // Fetch all bikes for the customer
+        List<CustomerBikeDTO> customerBikes = customerBikeService.getBikesByCustomerId(id);
+
+        // Filter bikes based on the search query (case-insensitive)
+        if (!q.isEmpty()) {
+            customerBikes = customerBikes.stream()
+                    .filter(bike -> bike.getBikeName().toLowerCase().contains(q.toLowerCase()))
+                    .collect(Collectors.toList());
+        }
+
+        return ResponseEntity.ok(customerBikes);
     }
+
 
     @PostMapping("/{id}/bikes")
     public ResponseEntity<CustomerBikeDTO> addBikeToCustomer(@PathVariable UUID id, @RequestBody CreateCustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {

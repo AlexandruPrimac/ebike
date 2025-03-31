@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.webapi.dto.CustomerBikeDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
@@ -9,6 +10,7 @@ import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -32,15 +34,33 @@ public class TechnicianTestController {
     private final AuthComponent authComponent;
 
 
+    @GetMapping
+    public String technicianTests(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+        List<TestDTO> tests = testService.findAllTests();
+        model.addAttribute("username", userDetails.getUsername());
+        model.addAttribute("tests", tests);
+        return "tests/test-all";
+    }
+
     // Show Create Test Form
     @GetMapping("/create")
     public String showCreateTestForm(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         List<Customer> customers = customerService.getAllCustomers(); // Fetch customers
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
 
+        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("customers", customers);
         model.addAttribute("technician", technician);
-        return "tests/create-test";
+        return "tests/test-create";
+    }
+
+    @GetMapping("/{id}")
+    public String showCreateTestForm(@PathVariable UUID id,  @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+        Test test = testService.getTestById(id);
+
+        model.addAttribute("username", userDetails.getUsername());
+        model.addAttribute("test", test);
+        return "tests/test-technician";
     }
 
     @GetMapping("/{id}/bikes")

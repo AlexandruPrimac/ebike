@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test all</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/general/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/bikes/bike-details.css}">
+
+    <!-- JavaScript -->
+    <script src="/js/components/footer.js" defer></script>
+    <script src="/js/components/navbar.js" defer></script>
+
+    <script src="/js/features/tests/test-table.js" type="module" defer></script>
+</head>
+
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
+
+<body>
+<div class="container mt-5">
+    <h2 class="text-center">Tests</h2>
+
+    <a th:href="@{/technician/dashboard}" class="btn btn-primary">Back to Dashboard</a>
+    <a th:href="@{/technician/tests/create}" class="btn btn-primary">Create test</a>
+
+    <div class="table-responsive">
+        <table id="bikeTable" class="table table-striped table-bordered">
+            <thead class="thead-dark">
+            <tr>
+                <th>Test ID</th>
+                <th>Status</th>
+                <th>Created Date</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
+</body>
+
+</html>
