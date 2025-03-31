@@ -48,7 +48,7 @@ public class Test extends BaseEntity {
     private Location location;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<Check> checkList;
+    private List<TestCheck> testChecks;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
     private List<DataFrame> dataFrames;

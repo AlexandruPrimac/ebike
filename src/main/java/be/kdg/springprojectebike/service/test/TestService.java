@@ -1,19 +1,15 @@
 package be.kdg.springprojectebike.service.test;
 
-import be.kdg.springprojectebike.domain.test.PlannedTest;
-import be.kdg.springprojectebike.domain.test.TestPlannedTest;
+import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
-import be.kdg.springprojectebike.repository.test.PlannedTestRepository;
-import be.kdg.springprojectebike.repository.test.TestPlannedTestRepository;
+import be.kdg.springprojectebike.repository.test.*;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.webapi.dto.mapper.TestMapper;
-import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
-import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
 import org.modelmapper.ModelMapper;
@@ -37,15 +33,19 @@ public class TestService {
     private final CustomerBikeRepository customerBikeRepository;
     private final PlannedTestRepository plannedTestRepository;
     private final TestPlannedTestRepository testPlannedTestRepository;
+    private final CheckRepository checkRepository;
+    private final TestCheckRepository testCheckRepository;
     private final ModelMapper modelMapper;
     private final QRCodeService qrCodeService;
 
-    public TestService(TestRepository testRepository, TechnicianRepository technicianRepository, CustomerBikeRepository customerBikeRepository, PlannedTestRepository plannedTestRepository, TestPlannedTestRepository testPlannedTestRepository, ModelMapper modelMapper, QRCodeService qrCodeService) {
+    public TestService(TestRepository testRepository, TechnicianRepository technicianRepository, CustomerBikeRepository customerBikeRepository, PlannedTestRepository plannedTestRepository, TestPlannedTestRepository testPlannedTestRepository, CheckRepository checkRepository, TestCheckRepository testCheckRepository, ModelMapper modelMapper, QRCodeService qrCodeService) {
         this.testRepository = testRepository;
         this.technicianRepository = technicianRepository;
         this.customerBikeRepository = customerBikeRepository;
         this.plannedTestRepository = plannedTestRepository;
         this.testPlannedTestRepository = testPlannedTestRepository;
+        this.checkRepository = checkRepository;
+        this.testCheckRepository = testCheckRepository;
         this.modelMapper = modelMapper;
         this.qrCodeService = qrCodeService;
     }
@@ -73,7 +73,6 @@ public class TestService {
         // Fetch PlannedTests by UUID
         List<PlannedTest> plannedTests = plannedTestRepository.findAllById(createTestDTO.getPlannedTestIds());
 
-
         Test finalTest = test;
 
         List<TestPlannedTest> testPlannedTests = plannedTests.stream()
@@ -83,8 +82,18 @@ public class TestService {
         // Save TestPlannedTests
         testPlannedTestRepository.saveAll(testPlannedTests);
 
+        List<Check> allChecks = checkRepository.findAll();
+
+        List<TestCheck> testChecks = allChecks.stream()
+                .map(check -> new TestCheck(finalTest, check))
+                .collect(Collectors.toList());
+
+        //Save all TestCheck associations
+        testCheckRepository.saveAll(testChecks);
+
         // Save the test again after setting QR code
         testRepository.save(test);
+
 
         // Map the Test entity to TestDTO and return
         return modelMapper.map(test, TestDTO.class);
@@ -105,12 +114,15 @@ public class TestService {
 
     @Transactional
     public Test getTestById(UUID id) {
-        Test test = testRepository.findByIdWithCheckList(id)
+        Test test = testRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Test not found"));
 
+
         // Force Hibernate to initialize the lazy collection
-        test.getCheckList().size();  // This triggers the loading of the lazy collection
         test.getPlannedTests().size();
+        test.getTestChecks().size();
+
+        System.out.println("LOOK: " + test.getTestChecks().size());
 
         return test;
     }

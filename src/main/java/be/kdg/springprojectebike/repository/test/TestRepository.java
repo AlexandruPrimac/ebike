@@ -13,8 +13,6 @@ import java.util.UUID;
 
 @Repository
 public interface TestRepository extends JpaRepository<Test, UUID> {
-    @Query("SELECT t FROM Test t LEFT JOIN FETCH t.checkList WHERE t.uuid = :id")
-    Optional<Test> findByIdWithCheckList(@Param("id") UUID id);
 
     List<Test> findTestByCustomerBike(CustomerBike customerBike);
 
