@@ -1,6 +1,10 @@
 package be.kdg.springprojectebike.webapi;
 
+import be.kdg.springprojectebike.domain.test.PlannedTest;
+import be.kdg.springprojectebike.domain.test.enums.TestType;
+import be.kdg.springprojectebike.service.test.PlannedTestService;
 import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
+import be.kdg.springprojectebike.webapi.dto.PlannedTestDTO;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
@@ -12,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,10 +26,12 @@ public class TestApiController {
 
     private final TestService testService;
     private final AuthComponent authComponent;
+    private final PlannedTestService plannedTestService;
 
-    public TestApiController(TestService testService, AuthComponent authComponent) {
+    public TestApiController(TestService testService, AuthComponent authComponent, PlannedTestService plannedTestService) {
         this.testService = testService;
         this.authComponent = authComponent;
+        this.plannedTestService = plannedTestService;
     }
 
     @GetMapping()
@@ -38,10 +45,16 @@ public class TestApiController {
         return ResponseEntity.ok(tests);
     }
 
+    @GetMapping("/test-types")
+    public ResponseEntity<List<PlannedTestDTO>> getAllPlannedTests() {
+        List<PlannedTestDTO> plannedTests = plannedTestService.getAllPlannedTests();
+        return ResponseEntity.ok(plannedTests);
+    }
+
     @PostMapping()
     @PreAuthorize("hasRole('TECHNICIAN')")
-    public ResponseEntity<TestDTO> createTest(@Valid @RequestBody CreateTestDTO dto) {
-        TestDTO createdTest = testService.createTest(dto.getTechnicianId(), dto.getBikeId());
+    public ResponseEntity<TestDTO> createTest(@Valid @RequestBody CreateTestDTO dto, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        TestDTO createdTest = testService.createTest(dto, userDetails.getId());
 
         return ResponseEntity.ok(createdTest);
     }

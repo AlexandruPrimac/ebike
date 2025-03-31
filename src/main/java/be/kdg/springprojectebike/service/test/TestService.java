@@ -1,7 +1,12 @@
 package be.kdg.springprojectebike.service.test;
 
+import be.kdg.springprojectebike.domain.test.PlannedTest;
+import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
+import be.kdg.springprojectebike.repository.test.PlannedTestRepository;
+import be.kdg.springprojectebike.repository.test.TestPlannedTestRepository;
 import be.kdg.springprojectebike.service.util.QRCodeService;
+import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.webapi.dto.mapper.TestMapper;
 import be.kdg.springprojectebike.domain.test.Test;
@@ -12,6 +17,8 @@ import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
 import org.modelmapper.ModelMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,40 +30,67 @@ import java.util.stream.Collectors;
 @Service
 public class TestService {
 
+    private final static Logger LOGGER = LoggerFactory.getLogger(TestService.class);
+
     private final TestRepository testRepository;
     private final TechnicianRepository technicianRepository;
     private final CustomerBikeRepository customerBikeRepository;
+    private final PlannedTestRepository plannedTestRepository;
+    private final TestPlannedTestRepository testPlannedTestRepository;
     private final ModelMapper modelMapper;
     private final QRCodeService qrCodeService;
 
-    public TestService(TestRepository testRepository, TechnicianRepository technicianRepository, CustomerBikeRepository customerBikeRepository, ModelMapper modelMapper, QRCodeService qrCodeService) {
+    public TestService(TestRepository testRepository, TechnicianRepository technicianRepository, CustomerBikeRepository customerBikeRepository, PlannedTestRepository plannedTestRepository, TestPlannedTestRepository testPlannedTestRepository, ModelMapper modelMapper, QRCodeService qrCodeService) {
         this.testRepository = testRepository;
         this.technicianRepository = technicianRepository;
         this.customerBikeRepository = customerBikeRepository;
+        this.plannedTestRepository = plannedTestRepository;
+        this.testPlannedTestRepository = testPlannedTestRepository;
         this.modelMapper = modelMapper;
         this.qrCodeService = qrCodeService;
     }
 
-    public TestDTO createTest(UUID technicianId, UUID bikeId) {
+    public TestDTO createTest(CreateTestDTO createTestDTO, UUID technicianId) {
+
+        // Fetch the technician and bike
         Technician technician = technicianRepository.findById(technicianId)
                 .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
-        CustomerBike bike = customerBikeRepository.findById(bikeId)
+        CustomerBike bike = customerBikeRepository.findById(createTestDTO.getBikeId())
                 .orElseThrow(() -> new IllegalArgumentException("Bike not found"));
 
+        // Create a new Test object
         Test test = new Test();
         test.setTechnician(technician);
         test.setCustomerBike(bike);
         test.setTestStatus(TestStatus.NOT_STARTED);
 
-        //Save here to generate UUID
-        testRepository.save(test);
+        // Save the main test to generate the UUID
+        test = testRepository.save(test);
 
+        // Generate the QR code for the test and save it
         test.setQrCodeFilePath(qrCodeService.saveQRCode(test.getUuid()));
 
+        // Fetch PlannedTests by UUID
+        List<PlannedTest> plannedTests = plannedTestRepository.findAllById(createTestDTO.getPlannedTestIds());
+
+
+        Test finalTest = test;
+
+        List<TestPlannedTest> testPlannedTests = plannedTests.stream()
+                .map(plannedTest -> new TestPlannedTest(finalTest, plannedTest))
+                .collect(Collectors.toList());
+
+        // Save TestPlannedTests
+        testPlannedTestRepository.saveAll(testPlannedTests);
+
+        // Save the test again after setting QR code
         testRepository.save(test);
 
+        // Map the Test entity to TestDTO and return
         return modelMapper.map(test, TestDTO.class);
     }
+
+
 
     public Optional<Test> findTestByUuid(UUID uuid) {
         return testRepository.findById(uuid);

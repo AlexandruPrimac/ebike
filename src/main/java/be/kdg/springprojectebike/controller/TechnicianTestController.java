@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.webapi.dto.CustomerBikeDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
@@ -38,9 +39,19 @@ public class TechnicianTestController {
         List<Customer> customers = customerService.getAllCustomers(); // Fetch customers
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
 
+        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("customers", customers);
         model.addAttribute("technician", technician);
-        return "tests/create-test";
+        return "tests/test-create";
+    }
+
+    @GetMapping("/{id}")
+    public String showCreateTestForm(@PathVariable UUID id,  @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+        Test test = testService.getTestById(id);
+
+        model.addAttribute("username", userDetails.getUsername());
+        model.addAttribute("test", test);
+        return "tests/test-technician";
     }
 
     @GetMapping("/{id}/bikes")

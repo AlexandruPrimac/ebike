@@ -6,10 +6,7 @@ import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.domain.util.BaseEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -20,6 +17,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
 public class Test extends BaseEntity {
 
     @Id
@@ -62,5 +60,5 @@ public class Test extends BaseEntity {
     private List<FunctionalOperation> functionalOperations;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<PlannedTest> plannedTests;
+    private List<TestPlannedTest> plannedTests;
 }

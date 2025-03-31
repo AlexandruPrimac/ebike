@@ -113,3 +113,12 @@ VALUES
      '660e8400-e29b-41d4-a716-446655440004',
      '550e8400-e29b-41d4-a716-446655440004',
      NOW(), NOW());
+
+-- Insert planned tests with randomly generated UUIDs and static test durations
+INSERT INTO planned_tests (uuid, test_name, test_duration) VALUES
+    ('fb3a49f0-18c6-4c28-b406-dfe99f321a0e', 'FULL_POWER', 'LONG'),
+    ('d9c77d1f-76e5-4c68-b3b1-5cd812742f6d', 'BATTERY_CAPACITY', 'MEDIUM'),
+    ('d6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', 'TIRE_QUALITY', 'LONG'),
+    ('456fa569-4c10-4f07-9d7b-b45e25c1f01b', 'BRAKE', 'SHORT'),
+    ('9f25d6f6-9a1d-4382-b50a-3a07d1b2b3b9', 'LIGHTING', 'MEDIUM'),
+    ('d90f5295-530d-4c38-bd42-df6bb48f7876', 'VIBRATION', 'SHORT');
