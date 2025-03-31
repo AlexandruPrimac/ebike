@@ -138,5 +138,35 @@ public class TestService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
+    public TestStatus nextStatus(UUID id) {
+        Test test = getTestById(id);
+
+        if (test == null) {
+            throw new IllegalArgumentException("Test not found with id: " + id);
+        }
+
+        switch (test.getTestStatus()) {
+            case NOT_STARTED:
+                test.setTestStatus(TestStatus.PRE_TEST);
+                break;
+            case PRE_TEST:
+                test.setTestStatus(TestStatus.TESTING);
+                break;
+            case TESTING:
+                test.setTestStatus(TestStatus.COMPLETED);
+                break;
+            case COMPLETED:
+                throw new IllegalStateException("Test already completed");
+            default:
+                throw new IllegalStateException("Unknown test status: " + test.getTestStatus());
+        }
+
+        testRepository.save(test);
+
+        return test.getTestStatus();
+    }
+
+
 
 }

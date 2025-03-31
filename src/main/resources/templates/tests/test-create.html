@@ -1,71 +1,109 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head >
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Test</title>
 
+  <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Custom CSS -->
   <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
   <link rel="stylesheet" th:href="@{/css/general/footer.css}">
   <link rel="stylesheet" th:href="@{/css/bikes/bike-details.css}">
 
+  <!-- JavaScript -->
   <script src="/js/components/footer.js" defer></script>
   <script src="/js/components/navbar.js" defer></script>
-
   <script src="/js/features/users/customer-search.js" defer></script>
   <script src="/js/features/customer-bikes/customer-bike-search.js" defer></script>
   <script src="/js/features/tests/test-fetch-types.js" defer></script>
   <script src="/js/features/tests/test-create.js" defer></script>
-  <title>Create Test</title>
 </head>
 <body>
 
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
+<br>
+<br>
+<br>
+<br>
 
-<div class="container mt-5">
-  <h2>Create a New Test</h2>
+<main class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0"><i class="fas fa-clipboard-check me-2"></i>Create a New Test</h2>
+        </div>
 
-  <form id="testForm">
-    <input type="hidden" name="technicianId" th:value="${technician.getUuid()}">
+        <div class="card-body">
+          <form id="testForm" class="needs-validation" novalidate>
+            <input type="hidden" name="technicianId" th:value="${technician.getUuid()}">
 
-    <!-- Select Customer -->
-    <div class="mb-3 position-relative">
-      <label for="customerSearch" class="form-label">Search Customer by Email:</label>
-      <input type="text" class="form-control" id="customerSearch" placeholder="Enter email..." autocomplete="off">
+            <!-- Customer Search Section -->
+            <div class="mb-4">
+              <h5 class="mb-3 text-muted"><i class="fas fa-user me-2"></i>Customer Information</h5>
+              <div class="position-relative">
+                <label for="customerSearch" class="form-label fw-bold">Search Customer by Email</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-search"></i></span>
+                  <input type="text" class="form-control" id="customerSearch" placeholder="Enter customer email..." autocomplete="off" required>
+                </div>
+                <div class="invalid-feedback">Please select a customer.</div>
+                <ul id="customerResults" class="dropdown-menu w-100 mt-1 shadow"></ul>
+                <input type="hidden" id="customerId" name="customerId">
+              </div>
+            </div>
 
-      <ul id="customerResults" class="dropdown-menu w-100"></ul>
+            <!-- Bike Search Section -->
+            <div class="mb-4">
+              <h5 class="mb-3 text-muted"><i class="fas fa-bicycle me-2"></i>Bike Information</h5>
+              <div class="position-relative">
+                <label for="bikeSearch" class="form-label fw-bold">Search Bike</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-search"></i></span>
+                  <input type="text" class="form-control" id="bikeSearch" placeholder="Enter bike name or model..." autocomplete="off" required>
+                </div>
+                <div class="invalid-feedback">Please select a bike.</div>
+                <ul id="bikeResults" class="dropdown-menu w-100 mt-1 shadow"></ul>
+                <input type="hidden" id="bikeId" name="bikeId">
+              </div>
+            </div>
 
-      <input type="hidden" id="customerId" name="customerId">
-    </div>
+            <!-- Test Types Section -->
+            <div class="mb-4">
+              <h5 class="mb-3 text-muted"><i class="fas fa-tasks me-2"></i>Test Configuration</h5>
+              <label class="form-label fw-bold">Select Test Types</label>
+              <div id="testTypesContainer" class="row g-3">
+                <!-- Placeholder for test types -->
+                <div class="col-12">
+                  <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>Please select a bike first to view available test types.
+                  </div>
+                </div>
+              </div>
+            </div>
 
-
-    <!-- Select Bike (Loaded based on Customer selection) -->
-    <div class="mb-3 position-relative">
-      <label for="bikeSearch" class="form-label">Search Bike:</label>
-      <input type="text" class="form-control" id="bikeSearch" placeholder="Enter bike name..." autocomplete="off">
-
-      <ul id="bikeResults" class="dropdown-menu w-100"></ul>
-
-      <input type="hidden" id="bikeId" name="bikeId">
-    </div>
-
-    <!-- Select Test Types -->
-    <div class="mb-3">
-      <label class="form-label">Select Test Types:</label>
-      <div id="testTypesContainer">
-        <!-- Dynamically loaded test types will appear here -->
+            <!-- Form Actions -->
+            <div class="d-flex justify-content-between mt-4">
+              <a href="/technician/dashboard" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+              </a>
+              <button id="createTestButton" type="submit" class="btn btn-success px-4">
+                <i class="fas fa-plus-circle me-2"></i>Create Test
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
-
-
-    <button id="createTestButton" type="submit" class="btn btn-success">Create Test</button>
-  </form>
-
-  <a href="/technician/dashboard" class="btn btn-secondary mt-3">Back to Dashboard</a>
-</div>
+  </div>
+</main>
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
+
 </body>
 </html>

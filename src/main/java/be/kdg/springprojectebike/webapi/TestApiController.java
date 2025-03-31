@@ -1,6 +1,8 @@
 package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.domain.test.PlannedTest;
+import be.kdg.springprojectebike.domain.test.Test;
+import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestType;
 import be.kdg.springprojectebike.service.test.PlannedTestService;
 import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -50,6 +53,22 @@ public class TestApiController {
         List<PlannedTestDTO> plannedTests = plannedTestService.getAllPlannedTests();
         return ResponseEntity.ok(plannedTests);
     }
+
+    @PatchMapping("/{testId}/start")
+    public ResponseEntity<TestStatus> startTest(@PathVariable UUID testId) {
+        try {
+            TestStatus testStatus = testService.nextStatus(testId);
+            return ResponseEntity.ok(testStatus);
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(null);
+        } catch (Exception e) {
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(null);
+        }
+    }
+
 
     @PostMapping()
     @PreAuthorize("hasRole('TECHNICIAN')")
