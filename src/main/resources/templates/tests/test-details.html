@@ -15,7 +15,9 @@
             QR Code
         </div>
         <div class="card-body">
-            <img th:src="${test.getQrCodeFilePath()}" alt="QR Code" class="img-fluid" />
+            <img th:src="@{'/api/tests/' + ${test.uuid} + '/qrcode'}"
+                 alt="QR Code"
+                 class="img-fluid" />
         </div>
     </div>
 
