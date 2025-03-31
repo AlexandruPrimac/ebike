@@ -28,6 +28,8 @@ public class TestPlannedTest {
     @JoinColumn(name = "planned_test_uuid")
     private PlannedTest plannedTest;
 
+    private boolean testCompleted = false;
+
     public TestPlannedTest(Test test, PlannedTest plannedTest) {
         this.test = test;
         this.plannedTest = plannedTest;

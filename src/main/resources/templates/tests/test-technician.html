@@ -19,10 +19,90 @@
 
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
+<br>
+<br>
+<br>
+<br>
 
-<div class="container mt-5">
-  <h2>Test Technician</h2>
+<div class="container mt-4">
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+      <h2 class="h4 mb-0">Test Details</h2>
+    </div>
+    <div class="card-body">
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <p class="mb-1"><strong>Test ID:</strong> <span class="badge bg-secondary" th:text="${test.uuid}"></span></p>
+          <p class="mb-1"><strong>Status:</strong>
+            <span class="badge"
+                  th:class="${test.testStatus == 'COMPLETED'} ? 'bg-success' :
+                            (${test.testStatus == 'IN_PROGRESS'} ? 'bg-warning' : 'bg-info')"
+                  th:text="${test.testStatus}">
+            </span>
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/technician/dashboard" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> Back to Dashboard
+          </a>
+        </div>
+      </div>
 
+      <div class="card mb-4">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Bike Information</h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              <p><strong>Brand:</strong> <span th:text="${test.customerBike.bike.brandName}"></span></p>
+              <p><strong>Model:</strong> <span th:text="${test.customerBike.bike.modelName}"></span></p>
+            </div>
+            <div class="col-md-4">
+              <p><strong>Frame Number:</strong> <span th:text="${test.customerBike.frameNumber}"></span></p>
+              <p><strong>Size:</strong> <span th:text="${test.customerBike.bikeSize}"></span></p>
+            </div>
+            <div class="col-md-4">
+              <p><strong>Drive Type:</strong> <span th:text="${test.customerBike.bike.driveType}"></span></p>
+              <p><strong>Odometer:</strong> <span th:text="${test.customerBike.odometerReading}"></span> km</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header bg-light">
+          <h3 class="h5 mb-0">Test Checklist</h3>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+              <tr>
+                <th width="50%">Test Name</th>
+                <th width="30%">Duration</th>
+                <th width="20%">Status</th>
+              </tr>
+              </thead>
+              <tbody>
+              <tr th:each="pTest : ${test.plannedTests}">
+                <td th:text="${pTest.plannedTest.testName}"></td>
+                <td th:text="${pTest.plannedTest.testDuration} + ' min'"></td>
+                <td>
+                    <span class="badge"
+                          th:class="${pTest.testCompleted} ? 'bg-success' : 'bg-warning'"
+                          th:text="${pTest.testCompleted} ? 'Completed' : 'Pending'">
+                    </span>
+                </td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
   <a href="/technician/dashboard" class="btn btn-secondary mt-3">Back to Dashboard</a>
 </div>

@@ -110,6 +110,7 @@ public class TestService {
 
         // Force Hibernate to initialize the lazy collection
         test.getCheckList().size();  // This triggers the loading of the lazy collection
+        test.getPlannedTests().size();
 
         return test;
     }
