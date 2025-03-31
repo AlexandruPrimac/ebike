@@ -90,7 +90,7 @@ VALUES
 -- Insert Tests with location and score
 INSERT INTO tests (uuid, test_status, customer_bike_uuid, technician_uuid, score_uuid, location_uuid, created_at, updated_at)
 VALUES
-    ('550e8400-e29b-41d4-a716-446655440000', 'NOT_STARTED',
+    ('550e8400-e29b-41d4-a716-446655440000', 'COMPLETED',
      '33333333-3333-3333-3333-333333333333', '22222222-2222-2222-2222-222222222222',
      '660e8400-e29b-41d4-a716-446655440001',
      '550e8400-e29b-41d4-a716-446655440001',

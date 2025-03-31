@@ -3,6 +3,7 @@ package be.kdg.springprojectebike.service.test;
 import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.test.*;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
@@ -127,13 +128,25 @@ public class TestService {
         return test;
     }
 
-    public List<TestDTO> getTestsByCustomerBikeId(UUID customerBikeId) {
+    public List<TestDTO> getTestsByCustomerBikeId(UUID customerBikeId, CustomUserDetails userDetails) {
+
+        String currentUserRole = userDetails.getAuthorities().iterator().next().getAuthority();
+
         CustomerBike customerBike = customerBikeRepository.findById(customerBikeId)
                 .orElseThrow(() -> new NotFoundException("CustomerBike not found with id: " + customerBikeId));
 
         List<Test> tests = testRepository.findTestByCustomerBike(customerBike);
 
-        return tests.stream()
+        List<Test> filteredTests = tests.stream()
+                .filter(test -> {
+                    if ("ROLE_CUSTOMER".equalsIgnoreCase(currentUserRole)) {
+                        return test.getTestStatus() == TestStatus.COMPLETED;
+                    }
+                    return true;
+                })
+                .toList();
+
+        return filteredTests.stream()
                 .map(test -> modelMapper.map(test, TestDTO.class))
                 .collect(Collectors.toList());
     }

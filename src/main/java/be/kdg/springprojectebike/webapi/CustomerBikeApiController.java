@@ -1,8 +1,10 @@
 package be.kdg.springprojectebike.webapi;
 
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,8 +24,8 @@ public class CustomerBikeApiController {
     }
 
     @GetMapping("/{bikeId}/tests")
-    public ResponseEntity<List<TestDTO>> getTestsFromCustomerBike(@PathVariable UUID bikeId) {
-        List<TestDTO> testDTOS = testService.getTestsByCustomerBikeId(bikeId);
+    public ResponseEntity<List<TestDTO>> getTestsFromCustomerBike(@PathVariable UUID bikeId, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        List<TestDTO> testDTOS = testService.getTestsByCustomerBikeId(bikeId, userDetails);
         return ResponseEntity.ok(testDTOS);
     }
 
