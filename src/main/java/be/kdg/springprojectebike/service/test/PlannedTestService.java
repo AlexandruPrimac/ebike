@@ -2,8 +2,8 @@ package be.kdg.springprojectebike.service.test;
 
 import be.kdg.springprojectebike.domain.test.PlannedTest;
 import be.kdg.springprojectebike.repository.test.PlannedTestRepository;
-import be.kdg.springprojectebike.webapi.dto.PlannedTestDTO;
-import org.modelmapper.ModelMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,18 +11,19 @@ import java.util.List;
 @Service
 public class PlannedTestService {
 
-    private final PlannedTestRepository plannedTestRepository;
-    private final ModelMapper modelMapper;
+    private final Logger LOGGER = LoggerFactory.getLogger(PlannedTestService.class);
 
-    public PlannedTestService(PlannedTestRepository plannedTestRepository, ModelMapper modelMapper) {
+    private final PlannedTestRepository plannedTestRepository;
+
+    public PlannedTestService(PlannedTestRepository plannedTestRepository) {
         this.plannedTestRepository = plannedTestRepository;
-        this.modelMapper = modelMapper;
     }
 
+    public List<PlannedTest> getAllPlannedTests() {
+        List<PlannedTest> plannedTests = plannedTestRepository.findAll();
 
-    public List<PlannedTestDTO> getAllPlannedTests() {
-        return plannedTestRepository.findAll().stream()
-                .map(plannedTest -> modelMapper.map(plannedTest, PlannedTestDTO.class))
-                .toList();
+        LOGGER.info("Successfully retrieved all PlannedTests with count: {}", plannedTests.size());
+
+        return plannedTests;
     }
 }

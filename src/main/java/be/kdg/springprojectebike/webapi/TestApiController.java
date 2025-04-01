@@ -1,17 +1,15 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.domain.test.PlannedTest;
-import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
-import be.kdg.springprojectebike.domain.test.enums.TestType;
 import be.kdg.springprojectebike.service.test.PlannedTestService;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
-import be.kdg.springprojectebike.webapi.dto.PlannedTestDTO;
 import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.webapi.dto.response.PlannedTestDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.PlannedTestMapper;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -21,25 +19,30 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
-import java.util.EnumSet;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/tests")
 public class TestApiController {
 
+    //Services
     private final TestService testService;
-    private final AuthComponent authComponent;
     private final PlannedTestService plannedTestService;
     private final QRCodeService qrCodeService;
 
-    public TestApiController(TestService testService, AuthComponent authComponent, PlannedTestService plannedTestService, QRCodeService qrCodeService) {
+    //Auth
+    private final AuthComponent authComponent;
+
+    //Mappers
+    private final PlannedTestMapper plannedTestMapper;
+
+    public TestApiController(TestService testService, AuthComponent authComponent, PlannedTestService plannedTestService, QRCodeService qrCodeService, PlannedTestMapper plannedTestMapper) {
         this.testService = testService;
         this.authComponent = authComponent;
         this.plannedTestService = plannedTestService;
         this.qrCodeService = qrCodeService;
+        this.plannedTestMapper = plannedTestMapper;
     }
 
     @GetMapping()
@@ -54,8 +57,9 @@ public class TestApiController {
     }
 
     @GetMapping("/test-types")
-    public ResponseEntity<List<PlannedTestDTO>> getAllPlannedTests() {
-        List<PlannedTestDTO> plannedTests = plannedTestService.getAllPlannedTests();
+    public ResponseEntity<List<PlannedTestDto>> getAllPlannedTests() {
+        List<PlannedTestDto> plannedTests = plannedTestService.getAllPlannedTests().stream()
+                .map(plannedTestMapper::toPlannedTestDto).toList();
         return ResponseEntity.ok(plannedTests);
     }
 
