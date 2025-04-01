@@ -8,7 +8,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-public class BikeDTO {
+public class BikeDTO_OLD {
 
     private UUID uuid;
     private String brandName;

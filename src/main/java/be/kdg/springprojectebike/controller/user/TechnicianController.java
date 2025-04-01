@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.controller.user;
 
-import be.kdg.springprojectebike.webapi.dto.BikeDTO;
+import be.kdg.springprojectebike.webapi.dto.BikeDTO_OLD;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.bike.BikeService;
@@ -72,9 +72,9 @@ public class TechnicianController {
     @GetMapping("bikes/{id}")
     public String addBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        BikeDTO bikeDTO = bikeService.findBikeById(id);
+        //BikeDTO_OLD bikeDTOOLD = bikeService.findBikeById(id);
 
-        model.addAttribute("bike", bikeDTO);
+        //model.addAttribute("bike", bikeDTOOLD);
         model.addAttribute("customerId", userDetails.getId());
         return "bike-model/bike-model-details";
     }
@@ -82,10 +82,10 @@ public class TechnicianController {
     @GetMapping("bikes/{id}/edit")
     public String editBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        BikeDTO bikeDTO = bikeService.findBikeById(id);
+        //BikeDTO_OLD bikeDTOOLD = bikeService.findBikeById(id);
 
         model.addAttribute("customerId", userDetails.getId());
-        model.addAttribute("bike", bikeDTO);
+        //model.addAttribute("bike", bikeDTOOLD);
 
         return "bike-model/bike-model-edit";
     }

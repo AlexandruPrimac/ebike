@@ -1,12 +1,15 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.webapi.dto.BikeDTO;
+import be.kdg.springprojectebike.domain.bike.Bike;
+import be.kdg.springprojectebike.webapi.dto.BikeDTO_OLD;
 import be.kdg.springprojectebike.webapi.dto.GearSystemDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.bike.GearSystemService;
 import be.kdg.springprojectebike.service.bike.MotorService;
+import be.kdg.springprojectebike.webapi.dto.response.BikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.MotorDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.BikeMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.MotorMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,35 +30,40 @@ public class BikeApiController {
     private final BikeService bikeService;
     private final MotorService motorService;
     private final GearSystemService gearSystemService;
-    private final MotorMapper motorMapper;
 
-    public BikeApiController(BikeService bikeService, MotorService motorService, GearSystemService gearSystemService, MotorMapper motorMapper) {
+    //Mappers
+    private final MotorMapper motorMapper;
+    private final BikeMapper bikeMapper;
+
+    public BikeApiController(BikeService bikeService, MotorService motorService, GearSystemService gearSystemService, MotorMapper motorMapper, BikeMapper bikeMapper) {
         this.bikeService = bikeService;
         this.motorService = motorService;
         this.gearSystemService = gearSystemService;
         this.motorMapper = motorMapper;
+        this.bikeMapper = bikeMapper;
     }
 
     @GetMapping
-    public ResponseEntity<List<BikeDTO>> getAllBikes() {
+    public ResponseEntity<List<BikeDTO_OLD>> getAllBikes() {
         return ResponseEntity.ok(bikeService.findAll());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<BikeDTO> getBikeById(@PathVariable("id") UUID id) {
-        BikeDTO bikeDTO = bikeService.findBikeById(id);
-        return ResponseEntity.ok(bikeDTO);
+    public ResponseEntity<BikeDto> getBikeById(@PathVariable("id") UUID id) {
+        Bike bike = bikeService.findBikeById(id);
+        BikeDto bikeDto = bikeMapper.toBikeDto(bike);
+        return ResponseEntity.ok(bikeDto);
     }
 
     @PostMapping
-    public ResponseEntity<BikeDTO> createBike(@RequestBody BikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        BikeDTO createdBike = bikeService.addBikeModel(userDetails.getId(), bikeDTO);
+    public ResponseEntity<BikeDTO_OLD> createBike(@RequestBody BikeDTO_OLD bikeDTOOLD, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        BikeDTO_OLD createdBike = bikeService.addBikeModel(userDetails.getId(), bikeDTOOLD);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdBike);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<BikeDTO> updateBike(@PathVariable UUID id, @RequestBody BikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        BikeDTO updatedBike = bikeService.updateBike(id, userDetails.getId(), bikeDTO);
+    public ResponseEntity<BikeDTO_OLD> updateBike(@PathVariable UUID id, @RequestBody BikeDTO_OLD bikeDTOOLD, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        BikeDTO_OLD updatedBike = bikeService.updateBike(id, userDetails.getId(), bikeDTOOLD);
         return ResponseEntity.ok(updatedBike);
     }
 
