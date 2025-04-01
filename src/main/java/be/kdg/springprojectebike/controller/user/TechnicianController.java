@@ -1,10 +1,12 @@
 package be.kdg.springprojectebike.controller.user;
 
-import be.kdg.springprojectebike.webapi.dto.BikeDTO_OLD;
+import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
+import be.kdg.springprojectebike.webapi.dto.response.BikeDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.BikeMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -27,10 +29,13 @@ public class TechnicianController {
     private final TechnicianService technicianService;
     private final BikeService bikeService;
 
+    //Temp
+    private final BikeMapper bikeMapper;
 
-    public TechnicianController(TechnicianService technicianService, BikeService bikeService) {
+    public TechnicianController(TechnicianService technicianService, BikeService bikeService, BikeMapper bikeMapper) {
         this.technicianService = technicianService;
         this.bikeService = bikeService;
+        this.bikeMapper = bikeMapper;
     }
 
     @GetMapping("/dashboard")
@@ -72,20 +77,23 @@ public class TechnicianController {
     @GetMapping("bikes/{id}")
     public String addBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        //BikeDTO_OLD bikeDTOOLD = bikeService.findBikeById(id);
+        //TEMP
+        BikeDto bike = bikeMapper.toBikeDto(bikeService.findBikeById(id));
+        model.addAttribute("bike", bike);
 
-        //model.addAttribute("bike", bikeDTOOLD);
         model.addAttribute("customerId", userDetails.getId());
+
         return "bike-model/bike-model-details";
     }
 
     @GetMapping("bikes/{id}/edit")
     public String editBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        //BikeDTO_OLD bikeDTOOLD = bikeService.findBikeById(id);
+        //TEMP
+        BikeDto bike = bikeMapper.toBikeDto(bikeService.findBikeById(id));
+        model.addAttribute("bike", bike);
 
         model.addAttribute("customerId", userDetails.getId());
-        //model.addAttribute("bike", bikeDTOOLD);
 
         return "bike-model/bike-model-edit";
     }

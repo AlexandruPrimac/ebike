@@ -1,13 +1,12 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.domain.bike.Bike;
-import be.kdg.springprojectebike.webapi.dto.BikeDTO_OLD;
 import be.kdg.springprojectebike.webapi.dto.GearSystemDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.bike.GearSystemService;
 import be.kdg.springprojectebike.service.bike.MotorService;
 import be.kdg.springprojectebike.webapi.dto.request.AddBikeDto;
+import be.kdg.springprojectebike.webapi.dto.request.PatchBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.BikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.MotorDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.BikeMapper;
@@ -55,8 +54,7 @@ public class BikeApiController {
 
     @GetMapping("/{id}")
     public ResponseEntity<BikeDto> getBikeById(@PathVariable("id") UUID id) {
-        Bike bike = bikeService.findBikeById(id);
-        BikeDto bikeDto = bikeMapper.toBikeDto(bike);
+        final BikeDto bikeDto = bikeMapper.toBikeDto(bikeService.findBikeById(id));
         return ResponseEntity.ok(bikeDto);
     }
 
@@ -67,9 +65,9 @@ public class BikeApiController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdBike);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<BikeDTO_OLD> updateBike(@PathVariable UUID id, @RequestBody BikeDTO_OLD bikeDTOOLD, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        BikeDTO_OLD updatedBike = bikeService.updateBike(id, userDetails.getId(), bikeDTOOLD);
+    @PatchMapping("/{id}")
+    public ResponseEntity<BikeDto> updateBike(@PathVariable UUID id, @RequestBody PatchBikeDto patchBikeDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final BikeDto updatedBike = bikeMapper.toBikeDto(bikeService.updateBike(id, userDetails.getId(), patchBikeDto));
         return ResponseEntity.ok(updatedBike);
     }
 
