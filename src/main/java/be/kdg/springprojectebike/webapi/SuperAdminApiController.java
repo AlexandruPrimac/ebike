@@ -4,6 +4,7 @@ import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.SuperAdminService;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +18,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/super-admins")
+@RequiredArgsConstructor
 public class SuperAdminApiController {
 
     private final static Logger logger = LoggerFactory.getLogger(SuperAdminApiController.class);
@@ -26,11 +28,6 @@ public class SuperAdminApiController {
 
     //Mappers
     private final UserDtoMapper userDtoMapper;
-
-    public SuperAdminApiController(SuperAdminService superAdminService, UserDtoMapper userDtoMapper) {
-        this.superAdminService = superAdminService;
-        this.userDtoMapper = userDtoMapper;
-    }
 
     @GetMapping()
     public ResponseEntity<List<UserDto>> getAllSuperAdmins(

@@ -9,6 +9,7 @@ import be.kdg.springprojectebike.webapi.dto.response.TechnicianDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.TechnicianMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -19,6 +20,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/technicians")
+@RequiredArgsConstructor
 public class TechnicianApiController {
 
     private final TechnicianService technicianService;
@@ -26,12 +28,6 @@ public class TechnicianApiController {
     //Mappers
     private final TechnicianMapper technicianMapper;
     private final UserDtoMapper userDtoMapper;
-
-    public TechnicianApiController(TechnicianService technicianService, TechnicianMapper technicianMapper, UserDtoMapper userDtoMapper) {
-        this.technicianService = technicianService;
-        this.technicianMapper = technicianMapper;
-        this.userDtoMapper = userDtoMapper;
-    }
 
     @GetMapping
     public ResponseEntity<List<UserDto>> getAllTechnicians(

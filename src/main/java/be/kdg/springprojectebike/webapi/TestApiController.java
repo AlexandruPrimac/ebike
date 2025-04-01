@@ -11,6 +11,7 @@ import be.kdg.springprojectebike.util.AuthComponent;
 import be.kdg.springprojectebike.webapi.dto.response.PlannedTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.PlannedTestMapper;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -24,6 +25,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/tests")
+@RequiredArgsConstructor
 public class TestApiController {
 
     //Services
@@ -36,14 +38,6 @@ public class TestApiController {
 
     //Mappers
     private final PlannedTestMapper plannedTestMapper;
-
-    public TestApiController(TestService testService, AuthComponent authComponent, PlannedTestService plannedTestService, QRCodeService qrCodeService, PlannedTestMapper plannedTestMapper) {
-        this.testService = testService;
-        this.authComponent = authComponent;
-        this.plannedTestService = plannedTestService;
-        this.qrCodeService = qrCodeService;
-        this.plannedTestMapper = plannedTestMapper;
-    }
 
     @GetMapping()
     public ResponseEntity<List<TestDTO>> getAllTests(@AuthenticationPrincipal CustomUserDetails userDetails) {

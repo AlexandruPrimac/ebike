@@ -4,6 +4,7 @@ package be.kdg.springprojectebike.webapi;
 import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,13 +16,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
+@RequiredArgsConstructor
 public class UserApiController {
 
     private final UserService userService;
-
-    public UserApiController(UserService userService) {
-        this.userService = userService;
-    }
 
     @GetMapping()
     public ResponseEntity<List<UserDto>> getAllUsers(

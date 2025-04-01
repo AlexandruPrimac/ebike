@@ -18,6 +18,7 @@ import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerBikeMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -32,6 +33,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/customers")
+@RequiredArgsConstructor
 public class CustomerApiController {
 
     private static final Logger logger = LoggerFactory.getLogger(CustomerApiController.class);
@@ -47,15 +49,6 @@ public class CustomerApiController {
     private final CustomerMapper customerMapper;
     private final CustomerBikeMapper customerBikeMapper;
     private final UserDtoMapper userDtoMapper;
-
-    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper, CustomerBikeMapper customerBikeMapper, UserDtoMapper userDtoMapper) {
-        this.customerService = customerService;
-        this.customerBikeService = customerBikeService;
-        this.authComponent = authComponent;
-        this.customerMapper = customerMapper;
-        this.customerBikeMapper = customerBikeMapper;
-        this.userDtoMapper = userDtoMapper;
-    }
 
     @GetMapping()
     public ResponseEntity<List<UserDto>> getAllCustomers(
