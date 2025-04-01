@@ -1,9 +1,7 @@
 package be.kdg.springprojectebike.service.bike;
 
-import be.kdg.springprojectebike.webapi.dto.MotorDTO;
 import be.kdg.springprojectebike.domain.bike.Motor;
 import be.kdg.springprojectebike.repository.bike.MotorRepository;
-import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -14,13 +12,10 @@ import java.util.List;
 public class MotorService {
 
     private final static Logger logger = LoggerFactory.getLogger(MotorService.class);
-
     private final MotorRepository motorRepository;
-    private final ModelMapper modelMapper;
 
-    public MotorService(MotorRepository motorRepository, ModelMapper modelMapper) {
+    public MotorService(MotorRepository motorRepository) {
         this.motorRepository = motorRepository;
-        this.modelMapper = modelMapper;
     }
 
     /**
@@ -28,13 +23,10 @@ public class MotorService {
      *
      * @return A list of all Motor objects.
      */
-    public List<MotorDTO> findAll() {
-        List<Motor> motors = motorRepository.findAll();
-
+    public List<Motor> findAll() {
+        final List<Motor> motors = motorRepository.findAll();
         logger.info("Successfully retrieved all Motors with count: {}", motors.size());
 
-        return motors.stream()
-                .map(motor -> modelMapper.map(motor, MotorDTO.class))
-                .toList();
+        return motors;
     }
 }
