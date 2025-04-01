@@ -1,6 +1,5 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.webapi.dto.GearSystemDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.bike.GearSystemService;
@@ -8,9 +7,12 @@ import be.kdg.springprojectebike.service.bike.MotorService;
 import be.kdg.springprojectebike.webapi.dto.request.AddBikeDto;
 import be.kdg.springprojectebike.webapi.dto.request.PatchBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.BikeDto;
+import be.kdg.springprojectebike.webapi.dto.response.GearSystemDto;
 import be.kdg.springprojectebike.webapi.dto.response.MotorDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.BikeMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.GearSystemMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.MotorMapper;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -23,10 +25,12 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/bikes")
+@RequiredArgsConstructor
 public class BikeApiController {
 
-    private final static Logger logger = LoggerFactory.getLogger(BikeApiController.class);
+    private final static Logger LOGGER = LoggerFactory.getLogger(BikeApiController.class);
 
+    //Services
     private final BikeService bikeService;
     private final MotorService motorService;
     private final GearSystemService gearSystemService;
@@ -34,14 +38,7 @@ public class BikeApiController {
     //Mappers
     private final MotorMapper motorMapper;
     private final BikeMapper bikeMapper;
-
-    public BikeApiController(BikeService bikeService, MotorService motorService, GearSystemService gearSystemService, MotorMapper motorMapper, BikeMapper bikeMapper) {
-        this.bikeService = bikeService;
-        this.motorService = motorService;
-        this.gearSystemService = gearSystemService;
-        this.motorMapper = motorMapper;
-        this.bikeMapper = bikeMapper;
-    }
+    private final GearSystemMapper gearSystemMapper;
 
     @GetMapping
     public ResponseEntity<List<BikeDto>> getAllBikes() {
@@ -81,8 +78,11 @@ public class BikeApiController {
     }
 
     @GetMapping("/gear-systems")
-    public ResponseEntity<List<GearSystemDTO>> getAllGearSystems() {
-        return ResponseEntity.ok(gearSystemService.findAll());
+    public ResponseEntity<List<GearSystemDto>> getAllGearSystems() {
+        final List<GearSystemDto> gearSystemDtos = gearSystemService.findAll().stream()
+                .map(gearSystemMapper::toGearSystemDto).toList();
+
+        return ResponseEntity.ok(gearSystemDtos);
     }
 
 
