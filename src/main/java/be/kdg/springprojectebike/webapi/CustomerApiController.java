@@ -8,9 +8,13 @@ import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.webapi.dto.request.AddCustomerBikeDto;
 import be.kdg.springprojectebike.webapi.dto.request.AddCustomerDto;
 import be.kdg.springprojectebike.webapi.dto.request.PatchCustomerDto;
+import be.kdg.springprojectebike.webapi.dto.request.PutCustomerBikeDto;
+import be.kdg.springprojectebike.webapi.dto.response.CustomerBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.CustomerDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerBikeMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerMapper;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -31,16 +35,23 @@ public class CustomerApiController {
 
     private static final Logger logger = LoggerFactory.getLogger(CustomerApiController.class);
 
+    //Services
     private final CustomerService customerService;
     private final CustomerBikeService customerBikeService;
-    private final AuthComponent authComponent;
-    private final CustomerMapper customerMapper;
 
-    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper) {
+    //Auth
+    private final AuthComponent authComponent;
+
+    //Mappers
+    private final CustomerMapper customerMapper;
+    private final CustomerBikeMapper customerBikeMapper;
+
+    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper, CustomerBikeMapper customerBikeMapper) {
         this.customerService = customerService;
         this.customerBikeService = customerBikeService;
         this.authComponent = authComponent;
         this.customerMapper = customerMapper;
+        this.customerBikeMapper = customerBikeMapper;
     }
 
     @GetMapping()
@@ -68,7 +79,7 @@ public class CustomerApiController {
     }
 
     @GetMapping("/{id}/bikes")
-    public ResponseEntity<List<CustomerBikeDTO>> getBikesByCustomerId(
+    public ResponseEntity<List<CustomerBikeDto>> getBikesByCustomerId(
             @PathVariable UUID id,
             @RequestParam(required = false, defaultValue = "") String q,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
@@ -77,13 +88,13 @@ public class CustomerApiController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        // Fetch all bikes for the customer
-        List<CustomerBikeDTO> customerBikes = customerBikeService.getBikesByCustomerId(id);
+        List<CustomerBikeDto> customerBikes = customerBikeService.getBikesByCustomerId(id).stream()
+                .map(customerBikeMapper::toCustomerBikeDto).toList();
 
         // Filter bikes based on the search query (case-insensitive)
         if (!q.isEmpty()) {
             customerBikes = customerBikes.stream()
-                    .filter(bike -> bike.getBikeName().toLowerCase().contains(q.toLowerCase()))
+                    .filter(bike -> bike.bikeName().toLowerCase().contains(q.toLowerCase()))
                     .collect(Collectors.toList());
         }
 
@@ -92,22 +103,23 @@ public class CustomerApiController {
 
 
     @PostMapping("/{id}/bikes")
-    public ResponseEntity<CustomerBikeDTO> addBikeToCustomer(@PathVariable UUID id, @RequestBody CreateCustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<CustomerBikeDto> addBikeToCustomer(@PathVariable UUID id, @RequestBody AddCustomerBikeDto addCustomerBikeDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
         if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        CustomerBikeDTO savedBike = customerBikeService.addBikeToCustomer(id, bikeDTO);
+        CustomerBikeDto savedBike = customerBikeMapper.toCustomerBikeDto( customerBikeService.addBikeToCustomer(id, addCustomerBikeDto));
         return ResponseEntity.status(HttpStatus.CREATED).body(savedBike);
     }
 
     @PutMapping("/{id}/bikes/{bikeId}")
-    public ResponseEntity<CustomerBikeDTO> updateBikeForCustomer(@PathVariable UUID id, @PathVariable UUID bikeId, @RequestBody CustomerBikeDTO bikeDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<CustomerBikeDto> updateBikeForCustomer(@PathVariable UUID id, @PathVariable UUID bikeId, @RequestBody PutCustomerBikeDto putCustomerBikeDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
         if (!authComponent.hasPermissionWithTechnician(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        CustomerBikeDTO updatedBike = customerBikeService.updateCustomerBike(id, bikeId, bikeDTO);
+        CustomerBikeDto updatedBike = customerBikeMapper.toCustomerBikeDto( customerBikeService.updateCustomerBike(id,bikeId,putCustomerBikeDto));
+
         return ResponseEntity.status(HttpStatus.OK).body(updatedBike);
     }
 
