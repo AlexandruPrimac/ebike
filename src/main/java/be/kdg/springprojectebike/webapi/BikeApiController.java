@@ -7,6 +7,7 @@ import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.bike.GearSystemService;
 import be.kdg.springprojectebike.service.bike.MotorService;
+import be.kdg.springprojectebike.webapi.dto.request.AddBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.BikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.MotorDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.BikeMapper;
@@ -44,8 +45,12 @@ public class BikeApiController {
     }
 
     @GetMapping
-    public ResponseEntity<List<BikeDTO_OLD>> getAllBikes() {
-        return ResponseEntity.ok(bikeService.findAll());
+    public ResponseEntity<List<BikeDto>> getAllBikes() {
+        final List<BikeDto> bikeDtos = bikeService.findAll().stream()
+                .map(bikeMapper::toBikeDto)
+                .toList();
+
+        return ResponseEntity.ok(bikeDtos);
     }
 
     @GetMapping("/{id}")
@@ -56,8 +61,9 @@ public class BikeApiController {
     }
 
     @PostMapping
-    public ResponseEntity<BikeDTO_OLD> createBike(@RequestBody BikeDTO_OLD bikeDTOOLD, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        BikeDTO_OLD createdBike = bikeService.addBikeModel(userDetails.getId(), bikeDTOOLD);
+    public ResponseEntity<BikeDto> createBike(@RequestBody AddBikeDto addBikeDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final BikeDto createdBike = bikeMapper.toBikeDto(bikeService.addBikeModel(userDetails.getId(), addBikeDto));
+
         return ResponseEntity.status(HttpStatus.CREATED).body(createdBike);
     }
 
