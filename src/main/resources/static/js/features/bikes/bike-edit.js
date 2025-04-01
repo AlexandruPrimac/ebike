@@ -22,7 +22,7 @@ function handleBikeFormSubmission() {
 
         try {
             const response = await fetch(`/api/bikes/${bikeId}`, {
-                method: "PUT",
+                method: "PATCH",
                 headers: {
                     "Content-Type": "application/json",
                 },
