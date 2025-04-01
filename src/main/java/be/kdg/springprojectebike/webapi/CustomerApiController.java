@@ -1,15 +1,17 @@
 package be.kdg.springprojectebike.webapi;
 
 
-import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.webapi.dto.*;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
-import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.webapi.dto.request.AddCustomerDto;
+import be.kdg.springprojectebike.webapi.dto.request.PatchCustomerDto;
+import be.kdg.springprojectebike.webapi.dto.response.CustomerDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerMapper;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -54,14 +56,15 @@ public class CustomerApiController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN') or hasRole('SUPER_ADMIN')")
-    public ResponseEntity<CustomerDTO> updateCustomer(@PathVariable UUID id, @RequestBody CustomerDTO customerDTO, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<CustomerDto> updateCustomer(@PathVariable UUID id, @RequestBody PatchCustomerDto patchCustomerDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         if (!authComponent.hasPermission(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        CustomerDTO updatedCustomerDTO = customerService.updateCustomer(id, customerDTO);
-        return ResponseEntity.ok(updatedCustomerDTO);
+        CustomerDto customerDto = customerMapper.toCustomerDto(customerService.updateCustomer(id, patchCustomerDto));
+
+        return ResponseEntity.ok(customerDto);
     }
 
     @GetMapping("/{id}/bikes")
@@ -124,9 +127,9 @@ public class CustomerApiController {
     }
 
     @PostMapping
-    public ResponseEntity<CustomerDTO> addUser(@Valid @RequestBody final AddCustomerDto userDto) {
+    public ResponseEntity<CustomerDto> addUser(@Valid @RequestBody final AddCustomerDto userDto) {
         final Customer user = customerService.add(userDto.username(), userDto.firstName(), userDto.lastName(), userDto.email(), userDto.password());
-        return ResponseEntity.status(HttpStatus.CREATED).body(customerMapper.toDto(user));
+        return ResponseEntity.status(HttpStatus.CREATED).body(customerMapper.toCustomerDto(user));
     }
 
 }
