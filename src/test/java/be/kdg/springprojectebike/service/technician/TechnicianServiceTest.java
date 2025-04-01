@@ -43,10 +43,10 @@ class TechnicianServiceTest {
         existingTechnician.setPassword("oldPassword");
 
         PutTechnicianDto putTechnicianDto = new PutTechnicianDto(
-                "NewName",
+                "newName",
                 "",
                 "",
-                "",
+                "new@example.com",
                 ""
                 );
 
@@ -55,7 +55,7 @@ class TechnicianServiceTest {
 
         Technician updatedTechnician = technicianService.updateTechnician(id, putTechnicianDto);
 
-        assertEquals("NewName", updatedTechnician.getUsername());
+        assertEquals("newName", updatedTechnician.getUsername());
         assertEquals("new@example.com", updatedTechnician.getEmail());
         verify(technicianRepository, times(1)).save(existingTechnician);
     }
