@@ -1,7 +1,6 @@
 package be.kdg.springprojectebike.webapi;
 
 
-import be.kdg.springprojectebike.webapi.dto.*;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
@@ -14,8 +13,10 @@ import be.kdg.springprojectebike.webapi.dto.request.PatchCustomerDto;
 import be.kdg.springprojectebike.webapi.dto.request.PutCustomerBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.CustomerBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.CustomerDto;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerBikeMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -45,23 +46,26 @@ public class CustomerApiController {
     //Mappers
     private final CustomerMapper customerMapper;
     private final CustomerBikeMapper customerBikeMapper;
+    private final UserDtoMapper userDtoMapper;
 
-    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper, CustomerBikeMapper customerBikeMapper) {
+    public CustomerApiController(CustomerService customerService, CustomerBikeService customerBikeService, AuthComponent authComponent, CustomerMapper customerMapper, CustomerBikeMapper customerBikeMapper, UserDtoMapper userDtoMapper) {
         this.customerService = customerService;
         this.customerBikeService = customerBikeService;
         this.authComponent = authComponent;
         this.customerMapper = customerMapper;
         this.customerBikeMapper = customerBikeMapper;
+        this.userDtoMapper = userDtoMapper;
     }
 
     @GetMapping()
-    public ResponseEntity<List<UserDTO>> getAllCustomers(
+    public ResponseEntity<List<UserDto>> getAllCustomers(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "email", required = false) String email) {
 
 
-        List<UserDTO> users = customerService.findAllCustomers(name, email);
+        List<UserDto> users = customerService.findAllCustomers(name, email).stream()
+                .map(userDtoMapper::toUserDto).toList();
         return ResponseEntity.ok(users);
     }
 
@@ -139,8 +143,8 @@ public class CustomerApiController {
     }
 
     @PostMapping
-    public ResponseEntity<CustomerDto> addUser(@Valid @RequestBody final AddCustomerDto userDto) {
-        final Customer user = customerService.add(userDto.username(), userDto.firstName(), userDto.lastName(), userDto.email(), userDto.password());
+    public ResponseEntity<CustomerDto> addUser(@Valid @RequestBody final AddCustomerDto addCustomerDto) {
+        final Customer user = customerService.add(addCustomerDto.username(), addCustomerDto.firstName(), addCustomerDto.lastName(), addCustomerDto.email(), addCustomerDto.password());
         return ResponseEntity.status(HttpStatus.CREATED).body(customerMapper.toCustomerDto(user));
     }
 

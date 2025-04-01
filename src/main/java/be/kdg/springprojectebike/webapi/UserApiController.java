@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.webapi;
 
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.UserService;
 import org.springframework.http.ResponseEntity;
@@ -24,12 +24,12 @@ public class UserApiController {
     }
 
     @GetMapping()
-    public ResponseEntity<List<UserDTO>> getAllUsers(
+    public ResponseEntity<List<UserDto>> getAllUsers(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "email", required = false) String email) {
 
-        List<UserDTO> users = userService.findAllUsersForDashboard(name, email, userDetails);
+        List<UserDto> users = userService.findAllUsersForDashboard(name, email, userDetails);
         return ResponseEntity.ok(users);
     }
 }

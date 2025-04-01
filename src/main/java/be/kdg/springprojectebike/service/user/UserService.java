@@ -1,9 +1,10 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.repository.user.UserRepository;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,12 +22,14 @@ public class UserService {
 
     private final static Logger logger = LoggerFactory.getLogger(UserService.class);
 
-    private final ModelMapper modelMapper;
     private final UserRepository userRepository;
 
-    public UserService(ModelMapper modelMapper, UserRepository userRepository) {
-        this.modelMapper = modelMapper;
+    //Mappers
+    private final UserDtoMapper userDtoMapper;
+
+    public UserService(UserRepository userRepository, UserDtoMapper userDtoMapper) {
         this.userRepository = userRepository;
+        this.userDtoMapper = userDtoMapper;
     }
 
     /**
@@ -34,12 +37,12 @@ public class UserService {
      * The method filters the users according to the permissions of the currently authenticated user.
      *
      * @param userDetails The details of the currently authenticated user, including their role and authorities.
-     * @return A list of {@link UserDTO} objects representing the users that the current user is authorized to view.
-     *         Each {@link UserDTO} contains the user's details and role.
+     * @return A list of {@link UserDto} objects representing the users that the current user is authorized to view.
+     *         Each {@link UserDto} contains the user's details and role.
      * @see CustomUserDetails
-     * @see UserDTO
+     * @see UserDto
      */
-    public List<UserDTO> findAllUsersForDashboard(String name, String email, CustomUserDetails userDetails) {
+    public List<UserDto> findAllUsersForDashboard(String name, String email, CustomUserDetails userDetails) {
 
         String currentUserRole = userDetails.getAuthorities().iterator().next().getAuthority();
         logger.info("Current user role: {}", currentUserRole);
@@ -61,11 +64,7 @@ public class UserService {
 
         return users.stream()
                 .filter(user -> canViewUser(currentUserRole, user.getRole()))
-                .map(user -> {
-                    UserDTO userDTO = modelMapper.map(user, UserDTO.class);
-                    userDTO.setRole(user.getRole());
-                    return userDTO;
-                })
+                .map(userDtoMapper::toUserDto)
                 .collect(Collectors.toList());
     }
 

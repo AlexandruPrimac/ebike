@@ -1,6 +1,5 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
@@ -69,7 +68,7 @@ public class CustomerService {
      *
      * @return A list of all Customer objects.
      */
-    public List<UserDTO> findAllCustomers(String name, String email) {
+    public List<Customer> findAllCustomers(String name, String email) {
         List<Customer> customers;
 
         if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
@@ -84,9 +83,7 @@ public class CustomerService {
 
         logger.info("Successfully retrieved all Customers with count: {}", customers.size());
 
-        return customers.stream()
-                .map(customer -> modelMapper.map(customer, UserDTO.class))
-                .toList();
+        return customers;
     }
 
     /**

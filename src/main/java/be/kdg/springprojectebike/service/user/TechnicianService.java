@@ -1,13 +1,11 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import be.kdg.springprojectebike.webapi.dto.request.AddTechnicianDto;
 import be.kdg.springprojectebike.webapi.dto.request.PutTechnicianDto;
-import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,17 +24,14 @@ public class TechnicianService {
 
     private static final Logger logger = LoggerFactory.getLogger(TechnicianService.class.getName());
 
-    private final ModelMapper modelMapper;
     private final TechnicianRepository technicianRepository;
     private final PasswordEncoder passwordEncoder;
 
 
-    public TechnicianService(ModelMapper modelMapper, TechnicianRepository technicianRepository, PasswordEncoder passwordEncoder) {
-        this.modelMapper = modelMapper;
+    public TechnicianService(TechnicianRepository technicianRepository, PasswordEncoder passwordEncoder) {
         this.technicianRepository = technicianRepository;
         this.passwordEncoder = passwordEncoder;
     }
-
 
     /**
      * Finds a technician by their unique UUID.
@@ -61,7 +56,7 @@ public class TechnicianService {
      *
      * @return A list of all Technician objects.
      */
-    public List<UserDTO> findAllTechnicians(String name, String email) {
+    public List<Technician> findAllTechnicians(String name, String email) {
         List<Technician> technicians;
 
         if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
@@ -74,9 +69,7 @@ public class TechnicianService {
             technicians = technicianRepository.findAll();
         }
         logger.info("Successfully retrieved all Technicians with count: {}", technicians.size());
-        return technicians.stream()
-                .map(customer -> modelMapper.map(customer, UserDTO.class))
-                .toList();
+        return technicians;
     }
 
     /**
