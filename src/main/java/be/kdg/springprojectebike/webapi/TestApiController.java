@@ -6,7 +6,7 @@ import be.kdg.springprojectebike.service.test.PlannedTestService;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.util.AuthComponent;
-import be.kdg.springprojectebike.webapi.dto.request.AddTestDto;
+import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.PlannedTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.TestDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.PlannedTestMapper;

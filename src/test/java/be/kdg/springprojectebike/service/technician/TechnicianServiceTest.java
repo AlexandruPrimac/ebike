@@ -4,7 +4,7 @@ import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.service.user.TechnicianService;
-import be.kdg.springprojectebike.webapi.dto.request.PutTechnicianDto;
+import be.kdg.springprojectebike.webapi.dto.request.put.PutTechnicianDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.TechnicianMapper;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
