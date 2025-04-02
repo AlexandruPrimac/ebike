@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.controller;
 
-import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.util.SecurityUtils;
@@ -16,6 +16,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.UUID;
 
@@ -39,57 +40,58 @@ public class TechnicianController {
     }
 
     @GetMapping("/dashboard")
-    public String technicianDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView technicianDashboard(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("dashboards/dashboard-technician");
 
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
-        model.addAttribute("profileEntity", technician);
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("profileEntity", technician);
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
 
-        return "dashboards/dashboard-technician";
+        return modelAndView;
     }
 
     @GetMapping("/bikes")
-    public String bikesPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView bikesPage(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-all");
 
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
-
-        return "bike-model/bike-model-all";
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+        return modelAndView;
     }
 
     @GetMapping("/bikes/add")
-    public String addBikeModel(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView addBikeModel(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-add");
 
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
-
-        return "bike-model/bike-model-add";
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+        return modelAndView;
     }
 
-    @GetMapping("bikes/{id}")
-    public String addBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    @GetMapping("/bikes/{id}")
+    public ModelAndView showBikeDetails(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-details");
 
         //TEMP
         BikeDto bike = bikeMapper.toBikeDto(bikeService.findBikeById(id));
-        model.addAttribute("bike", bike);
+        modelAndView.addObject("bike", bike);
 
-        model.addAttribute("customerId", userDetails.getId());
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
-
-        return "bike-model/bike-model-details";
+        return modelAndView;
     }
 
-    @GetMapping("bikes/{id}/edit")
-    public String editBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    @GetMapping("/bikes/{id}/edit")
+    public ModelAndView editBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-edit");
 
         //TEMP
         BikeDto bike = bikeMapper.toBikeDto(bikeService.findBikeById(id));
-        model.addAttribute("bike", bike);
+        modelAndView.addObject("bike", bike);
 
-        model.addAttribute("customerId", userDetails.getId());
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
-
-        return "bike-model/bike-model-edit";
+        return modelAndView;
     }
 }

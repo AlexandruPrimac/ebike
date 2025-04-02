@@ -31,8 +31,8 @@ public class CustomerController {
     public ModelAndView customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         final ModelAndView modelAndView = new ModelAndView("dashboards/dashboard-customer");
 
-        model.addAttribute("profileEntity", CustomerViewModel.from(customerService.findCustomerById(userDetails.getId())));
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("profileEntity", CustomerViewModel.from(customerService.findCustomerById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;
     }
@@ -41,8 +41,8 @@ public class CustomerController {
     public ModelAndView customerAddBike(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         final ModelAndView modelAndView = new ModelAndView("customer-bikes/customer-bike-add");
 
-        model.addAttribute("customer", CustomerViewModel.from(customerService.findCustomerById(userDetails.getId())));
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("customer", CustomerViewModel.from(customerService.findCustomerById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;
     }

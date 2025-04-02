@@ -10,6 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequestMapping("/super-admin")
@@ -23,13 +24,13 @@ public class SuperAdminController {
     }
 
     @GetMapping("/dashboard")
-    public String customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("dashboards/dashboard-super-admin");
 
-        model.addAttribute("profileEntity", SuperAdminViewModel.from(superAdminService.findSuperAdminById(userDetails.getId())));
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("profileEntity", SuperAdminViewModel.from(superAdminService.findSuperAdminById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
-
-        return "dashboards/dashboard-super-admin";
+        return modelAndView;
     }
 
 }

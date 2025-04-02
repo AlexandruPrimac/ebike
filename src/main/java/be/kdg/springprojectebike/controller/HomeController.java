@@ -6,20 +6,22 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class HomeController {
 
     @GetMapping("/")
-    public String showHomePage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView showHomePage(@AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("index");
 
         if (userDetails != null) {
-            SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+            SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
         } else {
-            model.addAttribute("username", "Guest");
-            model.addAttribute("roles", "None");
+            modelAndView.addObject("username", "Guest");
+            modelAndView.addObject("roles", "None");
         }
 
-        return "index";
+        return modelAndView;
     }
 }

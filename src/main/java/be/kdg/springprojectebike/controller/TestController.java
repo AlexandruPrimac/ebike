@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.UUID;
 
@@ -27,12 +28,13 @@ public class TestController {
     }
 
     @GetMapping("/tests/{id}")
-    public String getTestDetails(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView getTestDetails(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("tests/test-details");
+
         Test test = testService.getTestById(id);
+        modelAndView.addObject("test", test);
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
-        model.addAttribute("test", test);
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
-
-        return "tests/test-details";
+        return modelAndView;
     }
 }

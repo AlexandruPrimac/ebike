@@ -13,6 +13,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequestMapping("/admin")
@@ -28,12 +29,14 @@ public class AdminController {
     }
 
     @GetMapping("/dashboard")
-    public String adminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView adminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        model.addAttribute("profileEntity", AdminViewModel.from(adminService.findAdminById(userDetails.getId())));
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        final ModelAndView modelAndView = new ModelAndView("dashboards/dashboard-admin");
 
-        return "dashboards/dashboard-admin";
+        modelAndView.addObject("profileEntity", AdminViewModel.from(adminService.findAdminById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
     }
 
 }

@@ -13,6 +13,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.util.UUID;
 
@@ -31,35 +32,40 @@ public class CustomerBikeController {
     }
 
     @GetMapping("/{id}")
-    public String customerBikePageById(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView customerBikePageById(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+
+        final ModelAndView modelAndView = new ModelAndView("customer-bikes/customer-bike-details");
 
         CustomerBike customerBike = customerBikeService.findById(id);
 
         if (!authComponent.hasPermission(userDetails, customerBike.getCustomer().getUuid())) {
-            return "error/access-denied";
+            modelAndView.setViewName("error/access-denied");
+            return modelAndView;
         }
 
-        model.addAttribute("bike", customerBike);
-        model.addAttribute("customerId", userDetails.getId());
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("bike", customerBike);
+        modelAndView.addObject("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
-        return "customer-bikes/customer-bike-details";
+        return modelAndView;
     }
 
     @GetMapping("/{id}/edit")
-    public String customerEditBike(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView customerEditBike(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("customer-bikes/customer-bike-edit");
 
         CustomerBike customerBike = customerBikeService.findById(id);
 
         if (!authComponent.hasPermission(userDetails, customerBike.getCustomer().getUuid())) {
-            return "error/access-denied";
+            modelAndView.setViewName("error/access-denied");
+            return modelAndView;
         }
 
-        model.addAttribute("customerId", userDetails.getId());
-        model.addAttribute("bike", customerBike);
-        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+        modelAndView.addObject("customerId", userDetails.getId());
+        modelAndView.addObject("bike", customerBike);
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
 
-        return "customer-bikes/customer-bike-edit";
+        return modelAndView;
     }
 }
