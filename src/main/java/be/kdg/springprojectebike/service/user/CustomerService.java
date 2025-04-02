@@ -4,9 +4,7 @@ import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
-import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
-import be.kdg.springprojectebike.webapi.dto.request.PatchCustomerDto;
-import org.modelmapper.ModelMapper;
+import be.kdg.springprojectebike.webapi.dto.request.patch.PatchCustomerDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,12 +21,10 @@ public class CustomerService {
 
     private static final Logger logger = LoggerFactory.getLogger(CustomerService.class);
 
-    private final ModelMapper modelMapper;
     private final CustomerRepository customerRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public CustomerService(ModelMapper modelMapper, CustomerRepository customerRepository, PasswordEncoder passwordEncoder) {
-        this.modelMapper = modelMapper;
+    public CustomerService(CustomerRepository customerRepository, PasswordEncoder passwordEncoder) {
         this.customerRepository = customerRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -49,18 +45,6 @@ public class CustomerService {
 
         logger.info("Customer with id {} found", id);
         return customer;
-    }
-
-    /**
-     * Finds a customer by UUID and converts it to a CustomerViewModel.
-     *
-     * @param id The UUID of the customer.
-     * @return The CustomerViewModel.
-     * @throws NotFoundException If no customer with the given UUID is found.
-     */
-    public CustomerViewModel findCustomerViewModelById(UUID id) {
-        Customer customer = findCustomerById(id);
-        return modelMapper.map(customer, CustomerViewModel.class);
     }
 
     /**

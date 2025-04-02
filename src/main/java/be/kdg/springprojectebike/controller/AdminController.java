@@ -1,8 +1,10 @@
-package be.kdg.springprojectebike.controller.user;
+package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.AdminViewModel;
 import be.kdg.springprojectebike.domain.user.Admin;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.AdminService;
+import be.kdg.springprojectebike.util.SecurityUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -11,13 +13,14 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequestMapping("/admin")
 @PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
 
-    private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(AdminController.class);
 
     private final AdminService adminService;
 
@@ -26,15 +29,14 @@ public class AdminController {
     }
 
     @GetMapping("/dashboard")
-    public String adminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-        String role = userDetails.getAuthorities().iterator().next().getAuthority();
-        Admin admin = adminService.findAdminById(userDetails.getId());
+    public ModelAndView adminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        model.addAttribute("username", admin.getUsername());
-        model.addAttribute("profileEntity", admin);
-        model.addAttribute("role", role);
+        final ModelAndView modelAndView = new ModelAndView("dashboards/dashboard-admin");
 
-        return "dashboards/dashboard-admin";
+        modelAndView.addObject("profileEntity", AdminViewModel.from(adminService.findAdminById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
     }
 
 }
