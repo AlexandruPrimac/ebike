@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.domain.user.SuperAdmin;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.SuperAdminRepository;
@@ -48,7 +48,7 @@ public class SuperAdminService {
      *
      * @return A list of all SuperAdmin objects.
      */
-    public List<UserDTO> findAllSuperAdmins(String name, String email) {
+    public List<SuperAdmin> findAllSuperAdmins(String name, String email) {
         List<SuperAdmin> superAdmins;
 
         if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
@@ -62,10 +62,7 @@ public class SuperAdminService {
         }
 
         logger.info("Successfully retrieved all SuperAdmins with count: {}", superAdmins.size());
-
-        return superAdmins.stream()
-                .map(customer -> modelMapper.map(customer, UserDTO.class))
-                .toList();
+        return superAdmins;
     }
 
 }
