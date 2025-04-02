@@ -3,6 +3,7 @@ package be.kdg.springprojectebike.controller;
 import be.kdg.springprojectebike.domain.user.Admin;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.AdminService;
+import be.kdg.springprojectebike.util.SecurityUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -27,12 +28,10 @@ public class AdminController {
 
     @GetMapping("/dashboard")
     public String adminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-        String role = userDetails.getAuthorities().iterator().next().getAuthority();
         Admin admin = adminService.findAdminById(userDetails.getId());
 
-        model.addAttribute("username", admin.getUsername());
         model.addAttribute("profileEntity", admin);
-        model.addAttribute("role", role);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
         return "dashboards/dashboard-admin";
     }

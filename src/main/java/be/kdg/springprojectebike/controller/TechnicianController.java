@@ -4,6 +4,7 @@ import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.bike.BikeService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
+import be.kdg.springprojectebike.util.SecurityUtils;
 import be.kdg.springprojectebike.webapi.dto.response.BikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.BikeMapper;
 import org.slf4j.Logger;
@@ -41,11 +42,9 @@ public class TechnicianController {
     public String technicianDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
-        model.addAttribute("username", technician.getUsername());
         model.addAttribute("profileEntity", technician);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
-        String role = userDetails.getAuthorities().iterator().next().getAuthority();
-        model.addAttribute("role", role);
 
         return "dashboards/dashboard-technician";
     }
@@ -53,22 +52,15 @@ public class TechnicianController {
     @GetMapping("/bikes")
     public String bikesPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
 
-        Technician technician = technicianService.findTechnicianById(userDetails.getId());
-        model.addAttribute("username", technician.getUsername());
-
-        String role = userDetails.getAuthorities().iterator().next().getAuthority();
-        model.addAttribute("role", role);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
         return "bike-model/bike-model-all";
     }
 
     @GetMapping("/bikes/add")
     public String addBikeModel(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-        Technician technician = technicianService.findTechnicianById(userDetails.getId());
-        model.addAttribute("username", technician.getUsername());
 
-        String role = userDetails.getAuthorities().iterator().next().getAuthority();
-        model.addAttribute("role", role);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
         return "bike-model/bike-model-add";
     }
@@ -81,6 +73,8 @@ public class TechnicianController {
         model.addAttribute("bike", bike);
 
         model.addAttribute("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+
 
         return "bike-model/bike-model-details";
     }
@@ -93,6 +87,8 @@ public class TechnicianController {
         model.addAttribute("bike", bike);
 
         model.addAttribute("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+
 
         return "bike-model/bike-model-edit";
     }

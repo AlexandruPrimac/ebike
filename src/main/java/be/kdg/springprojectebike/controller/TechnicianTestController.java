@@ -9,6 +9,7 @@ import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.util.SecurityUtils;
 import be.kdg.springprojectebike.webapi.dto.response.CustomerBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerBikeMapper;
 import lombok.RequiredArgsConstructor;
@@ -42,8 +43,9 @@ public class TechnicianTestController {
     @GetMapping
     public String technicianTests(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         List<Test> tests = testService.findAllTests();
-        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("tests", tests);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+
         return "tests/test-all";
     }
 
@@ -53,9 +55,10 @@ public class TechnicianTestController {
         List<Customer> customers = customerService.getAllCustomers(); // Fetch customers
         Technician technician = technicianService.findTechnicianById(userDetails.getId());
 
-        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("customers", customers);
         model.addAttribute("technician", technician);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+
         return "tests/test-create";
     }
 
@@ -63,19 +66,22 @@ public class TechnicianTestController {
     public String showCreateTestForm(@PathVariable UUID id,  @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         Test test = testService.getTestById(id);
 
-        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("test", test);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+
         return "tests/test-technician";
     }
 
     @GetMapping("/{id}/bikes")
-    public ResponseEntity<List<CustomerBikeDto>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<List<CustomerBikeDto>> getBikesByCustomerId(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         if (!authComponent.hasPermission(userDetails, id)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
         List<CustomerBikeDto> customerBikes = customerBikeService.getBikesByCustomerId(id).stream()
                 .map(customerBikeMapper::toCustomerBikeDto).toList();
+
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
         return ResponseEntity.ok(customerBikes);
     }

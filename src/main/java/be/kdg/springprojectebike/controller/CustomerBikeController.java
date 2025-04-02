@@ -4,6 +4,7 @@ import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.util.SecurityUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -38,9 +39,10 @@ public class CustomerBikeController {
             return "error/access-denied";
         }
 
-        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("bike", customerBike);
         model.addAttribute("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+
         return "customer-bikes/customer-bike-details";
     }
 
@@ -53,9 +55,11 @@ public class CustomerBikeController {
             return "error/access-denied";
         }
 
-        model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("customerId", userDetails.getId());
         model.addAttribute("bike", customerBike);
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
+
+
         return "customer-bikes/customer-bike-edit";
     }
 }
