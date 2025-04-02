@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.AdminViewModel;
 import be.kdg.springprojectebike.domain.user.Admin;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.AdminService;
@@ -18,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @PreAuthorize("hasRole('ADMIN')")
 public class AdminController {
 
-    private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(AdminController.class);
 
     private final AdminService adminService;
 
@@ -28,9 +29,8 @@ public class AdminController {
 
     @GetMapping("/dashboard")
     public String adminDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-        Admin admin = adminService.findAdminById(userDetails.getId());
 
-        model.addAttribute("profileEntity", admin);
+        model.addAttribute("profileEntity", AdminViewModel.from(adminService.findAdminById(userDetails.getId())));
         SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
         return "dashboards/dashboard-admin";
