@@ -1,12 +1,8 @@
 package be.kdg.springprojectebike.controller;
 
 import be.kdg.springprojectebike.domain.test.Test;
-import be.kdg.springprojectebike.domain.user.Customer;
-import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.security.CustomUserDetails;
-import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.test.TestService;
-import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.util.SecurityUtils;
 import lombok.RequiredArgsConstructor;
@@ -28,8 +24,6 @@ public class TechnicianTestController {
     //Services
     private final TestService testService;
     private final TechnicianService technicianService;
-    private final CustomerService customerService;
-
 
     @GetMapping
     public ModelAndView technicianTests(@AuthenticationPrincipal CustomUserDetails userDetails) {
@@ -48,11 +42,7 @@ public class TechnicianTestController {
     public ModelAndView showCreateTestForm(@AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("tests/test-create");
 
-        List<Customer> customers = customerService.getAllCustomers(); // Fetch customers
-        Technician technician = technicianService.findTechnicianById(userDetails.getId());
-
-        modelAndView.addObject("customers", customers);
-        modelAndView.addObject("technician", technician);
+        modelAndView.addObject("technician", technicianService.findTechnicianById(userDetails.getId()));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;

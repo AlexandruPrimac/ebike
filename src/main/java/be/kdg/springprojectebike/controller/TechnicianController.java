@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.TechnicianViewModel;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
@@ -43,10 +44,8 @@ public class TechnicianController {
     public ModelAndView technicianDashboard(@AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("dashboards/dashboard-technician");
 
-        Technician technician = technicianService.findTechnicianById(userDetails.getId());
-        modelAndView.addObject("profileEntity", technician);
+        modelAndView.addObject("profileEntity", TechnicianViewModel.from(technicianService.findTechnicianById(userDetails.getId())));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
-
 
         return modelAndView;
     }
