@@ -1,6 +1,5 @@
-package be.kdg.springprojectebike.controller.user;
+package be.kdg.springprojectebike.controller;
 
-import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.bike.BikeService;
