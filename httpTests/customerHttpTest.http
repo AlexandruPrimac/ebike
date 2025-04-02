@@ -18,3 +18,9 @@ Cookie: JSESSIONID=1EA5FE2ED0099D78E4B725229530814D
   "lastName": "updated_sponge_2",
   "email": "updatedCustomer@example.com"
 }
+
+
+### Search By Email
+GET {{base_url}}/customers?email=customer2
+Content-Type: application/json
+Cookie: JSESSIONID=7DE668D42DD4473F63FB5B4E3C928FB7

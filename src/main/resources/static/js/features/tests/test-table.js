@@ -1,0 +1,26 @@
+document.addEventListener("DOMContentLoaded", function () {
+    const bikeTableBody = document.querySelector("#bikeTable tbody");
+
+    fetch('/api/tests')
+        .then(response => response.json())
+        .then(data => {
+            data.forEach(test => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${test.uuid}</td>
+                    <td>${test.testStatus}</td>
+                    <td>${test.createdAt}</td>
+                    <td>
+                        <a href="/technician/tests/${test.uuid}" class="btn btn-warning">View</a>
+                    </td>
+                `;
+
+                bikeTableBody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            console.error("Error fetching bike models:", error);
+            alert("Failed to load bike models.");
+        });
+});

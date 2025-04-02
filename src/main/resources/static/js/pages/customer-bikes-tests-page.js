@@ -17,7 +17,7 @@ if (!bikeId) {
                 const row = document.createElement('tr');
                 row.innerHTML = `
                     <td><a href="/tests/${test.uuid}" class="text-primary">${test.uuid}</a></td>
-                    <td>${test.testStatus}</td>
+                    <td>${test.updatedAt}</td>
                 `;
                 tableBody.appendChild(row);
             });

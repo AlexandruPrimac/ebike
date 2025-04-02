@@ -1,0 +1,13 @@
+@base_url = http://localhost/api
+@id = 757fb5d0-da1e-4603-af6c-62e04848a6f2
+@id-test = 7fe53628-b1e1-401d-8bf1-7deef2575920
+
+### Update a Test Check
+PATCH {{base_url}}/test-checks/{{id}}/complete
+Content-Type: application/json
+Cookie: JSESSIONID=7DE668D42DD4473F63FB5B4E3C928FB7
+
+###
+PATCH {{base_url}}/tests/{{id-test}}/start
+Content-Type: application/json
+Cookie: JSESSIONID=7DE668D42DD4473F63FB5B4E3C928FB7
