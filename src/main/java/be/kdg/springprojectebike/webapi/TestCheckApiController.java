@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.service.test.TestCheckService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,13 +12,10 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/test-checks")
+@RequiredArgsConstructor
 public class TestCheckApiController {
 
     private final TestCheckService testCheckService;
-
-    public TestCheckApiController(TestCheckService testCheckService) {
-        this.testCheckService = testCheckService;
-    }
 
     @PatchMapping("/{id}/complete")
     public ResponseEntity<Void> markTestCheckAsCompleted(@PathVariable UUID id) {

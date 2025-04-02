@@ -1,6 +1,6 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.domain.user.Admin;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.AdminRepository;
@@ -51,7 +51,7 @@ public class AdminService {
      *
      * @return A list of all Admin objects.
      */
-    public List<UserDTO> findAllAdmins(String name, String email) {
+    public List<Admin> findAllAdmins(String name, String email) {
         List<Admin> admins;
 
         if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
@@ -65,9 +65,7 @@ public class AdminService {
         }
 
         logger.info("Successfully retrieved all Admin with count: {}", admins.size());
-        return admins.stream()
-                .map(admin -> modelMapper.map(admin, UserDTO.class))
-                .toList();
+        return admins;
     }
 
 }

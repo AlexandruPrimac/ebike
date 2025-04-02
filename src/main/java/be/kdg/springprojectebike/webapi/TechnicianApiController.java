@@ -1,10 +1,13 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
-import be.kdg.springprojectebike.webapi.dto.TechnicianDTO;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
-import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.service.user.TechnicianService;
+import be.kdg.springprojectebike.webapi.dto.request.AddTechnicianDto;
+import be.kdg.springprojectebike.webapi.dto.request.PutTechnicianDto;
+import be.kdg.springprojectebike.webapi.dto.response.TechnicianDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.TechnicianMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,27 +25,32 @@ public class TechnicianApiController {
 
     private final TechnicianService technicianService;
 
+    //Mappers
+    private final TechnicianMapper technicianMapper;
+    private final UserMapper userMapper;
+
     @GetMapping
-    public ResponseEntity<List<UserDTO>> getAllTechnicians(
+    public ResponseEntity<List<UserDto>> getAllTechnicians(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "email", required = false) String email) {
-        List<UserDTO> users = technicianService.findAllTechnicians(name, email);
+        List<UserDto> users = technicianService.findAllTechnicians(name, email).stream()
+                .map(userMapper::toUserDto).toList();
         return ResponseEntity.ok(users);
     }
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Technician> createTechnician(@Valid @RequestBody TechnicianDTO technicianDTO) {
-        Technician technician = technicianService.createTechnician(technicianDTO);
-        return ResponseEntity.ok(technician);
+    public ResponseEntity<TechnicianDto> createTechnician(@Valid @RequestBody AddTechnicianDto addTechnicianDto) {
+        TechnicianDto technicianDto = technicianMapper.toTechnicianDto(technicianService.createTechnician(addTechnicianDto));
+        return ResponseEntity.ok(technicianDto);
     }
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Technician> updateTechnician(@PathVariable UUID id, @Valid @RequestBody TechnicianDTO technicianDTO) {
-        Technician updatedTechnician = technicianService.updateTechnician(id, technicianDTO);
-        return ResponseEntity.ok(updatedTechnician);
+    public ResponseEntity<TechnicianDto> updateTechnician(@PathVariable UUID id, @Valid @RequestBody PutTechnicianDto putTechnicianDto) {
+        TechnicianDto technicianDto = technicianMapper.toTechnicianDto(technicianService.updateTechnician(id, putTechnicianDto));
+        return ResponseEntity.ok(technicianDto);
     }
 
 

@@ -1,12 +1,11 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.TechnicianDTO;
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
-import org.modelmapper.ModelMapper;
+import be.kdg.springprojectebike.webapi.dto.request.AddTechnicianDto;
+import be.kdg.springprojectebike.webapi.dto.request.PutTechnicianDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,17 +24,14 @@ public class TechnicianService {
 
     private static final Logger logger = LoggerFactory.getLogger(TechnicianService.class.getName());
 
-    private final ModelMapper modelMapper;
     private final TechnicianRepository technicianRepository;
     private final PasswordEncoder passwordEncoder;
 
 
-    public TechnicianService(ModelMapper modelMapper, TechnicianRepository technicianRepository, PasswordEncoder passwordEncoder) {
-        this.modelMapper = modelMapper;
+    public TechnicianService(TechnicianRepository technicianRepository, PasswordEncoder passwordEncoder) {
         this.technicianRepository = technicianRepository;
         this.passwordEncoder = passwordEncoder;
     }
-
 
     /**
      * Finds a technician by their unique UUID.
@@ -60,7 +56,7 @@ public class TechnicianService {
      *
      * @return A list of all Technician objects.
      */
-    public List<UserDTO> findAllTechnicians(String name, String email) {
+    public List<Technician> findAllTechnicians(String name, String email) {
         List<Technician> technicians;
 
         if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
@@ -73,21 +69,21 @@ public class TechnicianService {
             technicians = technicianRepository.findAll();
         }
         logger.info("Successfully retrieved all Technicians with count: {}", technicians.size());
-        return technicians.stream()
-                .map(customer -> modelMapper.map(customer, UserDTO.class))
-                .toList();
+        return technicians;
     }
 
     /**
      * creates a technician
-     * @param technicianDTO
+     * @param addTechnicianDto
      * @return
      */
-    public Technician createTechnician(TechnicianDTO technicianDTO) {
+    public Technician createTechnician(AddTechnicianDto addTechnicianDto) {
         Technician technician = new Technician();
-        technician.setUsername(technicianDTO.getUsername());
-        technician.setEmail(technicianDTO.getEmail());
-        technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
+        technician.setUsername(addTechnicianDto.username());
+        technician.setFirstName(addTechnicianDto.firstName());
+        technician.setLastName(addTechnicianDto.lastName());
+        technician.setEmail(addTechnicianDto.email());
+        technician.setPassword(passwordEncoder.encode(addTechnicianDto.password()));
 
         return technicianRepository.save(technician);
     }
@@ -95,20 +91,22 @@ public class TechnicianService {
     /**
      * Updates a technician's details.
      * @param id Technician UUID
-     * @param technicianDTO Updated fields
+     * @param putTechnicianDto Updated fields
      * @return Updated Technician
      * @throws NotFoundException If technician is not found
      */
-    public Technician updateTechnician(UUID id, TechnicianDTO technicianDTO) {
+    public Technician updateTechnician(UUID id, PutTechnicianDto putTechnicianDto) {
         Technician technician = technicianRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Technician not found with ID: " + id));
 
 
-        FieldUpdateUtil.updateFieldIfNotNull(technicianDTO.getUsername(), technician::setUsername);
-        FieldUpdateUtil.updateFieldIfNotNull(technicianDTO.getEmail(), technician::setEmail);
+        FieldUpdateUtil.updateFieldIfNotNull(putTechnicianDto.username(), technician::setUsername);
+        FieldUpdateUtil.updateFieldIfNotNull(putTechnicianDto.email(), technician::setEmail);
 
-        if (StringUtils.hasText(technicianDTO.getPassword())) {
-            technician.setPassword(passwordEncoder.encode(technicianDTO.getPassword()));
+        String password = putTechnicianDto.password();
+
+        if (StringUtils.hasText(password)) {
+            technician.setPassword(passwordEncoder.encode(password));
         }
 
 
