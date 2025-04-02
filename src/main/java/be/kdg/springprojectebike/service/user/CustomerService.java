@@ -5,7 +5,7 @@ import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
-import be.kdg.springprojectebike.webapi.dto.request.PatchCustomerDto;
+import be.kdg.springprojectebike.webapi.dto.request.patch.PatchCustomerDto;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

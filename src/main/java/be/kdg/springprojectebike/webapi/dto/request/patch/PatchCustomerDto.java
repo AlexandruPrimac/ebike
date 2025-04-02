@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.webapi.dto.request;
+package be.kdg.springprojectebike.webapi.dto.request.patch;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
