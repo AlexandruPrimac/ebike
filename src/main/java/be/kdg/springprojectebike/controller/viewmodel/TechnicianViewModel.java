@@ -15,6 +15,10 @@ public record TechnicianViewModel(
         Instant updatedAt
 ) {
     public static TechnicianViewModel from(Technician technician) {
+        if (technician == null) {
+            return null;
+        }
+
         return new TechnicianViewModel(
                 technician.getUuid(),
                 technician.getUsername(),

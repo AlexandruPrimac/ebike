@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.*;
 import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
@@ -29,9 +30,7 @@ public class TechnicianTestController {
     public ModelAndView technicianTests(@AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("tests/test-all");
 
-        List<Test> tests = testService.findAllTests();
-        modelAndView.addObject("tests", tests);
-
+        modelAndView.addObject("tests", TestViewModel.fromList(testService.findAllTests()));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;
@@ -53,8 +52,11 @@ public class TechnicianTestController {
         final ModelAndView modelAndView = new ModelAndView("tests/test-technician");
 
         Test test = testService.getTestById(id);
-
-        modelAndView.addObject("test", test);
+        modelAndView.addObject("test", TestViewModel.from(test));
+        modelAndView.addObject("customerBike", CustomerBikeViewModel.from(test.getCustomerBike()));
+        modelAndView.addObject("bike", BikeViewModel.from(test.getCustomerBike().getBike()));
+        modelAndView.addObject("testChecks", TestCheckViewModel.fromList(test.getTestChecks()));
+        modelAndView.addObject("plannedTests", TestPlannedTestViewModel.fromList(test.getPlannedTests()));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;
