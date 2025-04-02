@@ -1,5 +1,9 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.BikeViewModel;
+import be.kdg.springprojectebike.controller.viewmodel.CustomerBikeViewModel;
+import be.kdg.springprojectebike.controller.viewmodel.GearSystemViewModel;
+import be.kdg.springprojectebike.controller.viewmodel.MotorViewModel;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
@@ -38,12 +42,16 @@ public class CustomerBikeController {
 
         CustomerBike customerBike = customerBikeService.findById(id);
 
+
         if (!authComponent.hasPermission(userDetails, customerBike.getCustomer().getUuid())) {
             modelAndView.setViewName("error/access-denied");
             return modelAndView;
         }
 
-        modelAndView.addObject("bike", customerBike);
+        modelAndView.addObject("customerBike", CustomerBikeViewModel.from(customerBike));
+        modelAndView.addObject("bike", BikeViewModel.from(customerBike.getBike()));
+        modelAndView.addObject("motor", MotorViewModel.from(customerBike.getBike().getMotor()));
+        modelAndView.addObject("gearSystem", GearSystemViewModel.from(customerBike.getBike().getGearSystem()));
         modelAndView.addObject("customerId", userDetails.getId());
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
@@ -61,8 +69,9 @@ public class CustomerBikeController {
             return modelAndView;
         }
 
+        modelAndView.addObject("customerBike", CustomerBikeViewModel.from(customerBike));
+        modelAndView.addObject("bikeId", customerBike.getBike().getUuid());
         modelAndView.addObject("customerId", userDetails.getId());
-        modelAndView.addObject("bike", customerBike);
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
 
