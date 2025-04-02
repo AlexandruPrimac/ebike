@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.SuperAdminViewModel;
 import be.kdg.springprojectebike.security.CustomUserDetails;
-import be.kdg.springprojectebike.domain.user.SuperAdmin;
 import be.kdg.springprojectebike.service.user.SuperAdminService;
 import be.kdg.springprojectebike.util.SecurityUtils;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,9 +24,8 @@ public class SuperAdminController {
 
     @GetMapping("/dashboard")
     public String customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-        SuperAdmin superadmin = superAdminService.findSuperAdminById(userDetails.getId());
 
-        model.addAttribute("profileEntity", superadmin);
+        model.addAttribute("profileEntity", SuperAdminViewModel.from(superAdminService.findSuperAdminById(userDetails.getId())));
         SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
 
