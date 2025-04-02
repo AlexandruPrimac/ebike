@@ -1,6 +1,10 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.BikeViewModel;
+import be.kdg.springprojectebike.controller.viewmodel.GearSystemViewModel;
+import be.kdg.springprojectebike.controller.viewmodel.MotorViewModel;
 import be.kdg.springprojectebike.controller.viewmodel.TechnicianViewModel;
+import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.BikeService;
@@ -70,9 +74,12 @@ public class TechnicianController {
     public ModelAndView showBikeDetails(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-details");
 
-        //TEMP
-        BikeDto bike = bikeMapper.toBikeDto(bikeService.findBikeById(id));
-        modelAndView.addObject("bike", bike);
+        Bike bike = bikeService.findBikeById(id);
+        modelAndView.addObject("bike", BikeViewModel.from(bike));
+        modelAndView.addObject("motor", MotorViewModel.from(bike.getMotor()));
+        modelAndView.addObject("gearSystem", GearSystemViewModel.from(bike.getGearSystem()));
+        modelAndView.addObject("technician", TechnicianViewModel.from((Technician) bike.getCreatedBy()));
+
 
         modelAndView.addObject("customerId", userDetails.getId());
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
@@ -84,10 +91,8 @@ public class TechnicianController {
     public ModelAndView editBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-edit");
 
-        //TEMP
-        BikeDto bike = bikeMapper.toBikeDto(bikeService.findBikeById(id));
-        modelAndView.addObject("bike", bike);
-
+        Bike bike = bikeService.findBikeById(id);
+        modelAndView.addObject("bike", BikeViewModel.from(bike));
         modelAndView.addObject("customerId", userDetails.getId());
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
