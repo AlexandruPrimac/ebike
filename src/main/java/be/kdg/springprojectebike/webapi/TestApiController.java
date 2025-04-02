@@ -1,15 +1,16 @@
 package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
-import be.kdg.springprojectebike.service.test.PlannedTestService;
-import be.kdg.springprojectebike.service.util.QRCodeService;
-import be.kdg.springprojectebike.webapi.dto.CreateTestDTO;
-import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.security.CustomUserDetails;
+import be.kdg.springprojectebike.service.test.PlannedTestService;
 import be.kdg.springprojectebike.service.test.TestService;
+import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.webapi.dto.request.AddTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.PlannedTestDto;
+import be.kdg.springprojectebike.webapi.dto.response.TestDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.PlannedTestMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.TestMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -38,14 +39,16 @@ public class TestApiController {
 
     //Mappers
     private final PlannedTestMapper plannedTestMapper;
+    private final TestMapper testMapper;
 
     @GetMapping()
-    public ResponseEntity<List<TestDTO>> getAllTests(@AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ResponseEntity<List<TestDto>> getAllTests(@AuthenticationPrincipal CustomUserDetails userDetails) {
         if (!authComponent.hasPermissionTechnician(userDetails)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        List<TestDTO> tests = testService.findAllTests();
+        List<TestDto> tests = testService.findAllTests().stream()
+                .map(testMapper::toTestDto).toList();
 
         return ResponseEntity.ok(tests);
     }
@@ -74,8 +77,8 @@ public class TestApiController {
 
     @PostMapping()
     @PreAuthorize("hasRole('TECHNICIAN')")
-    public ResponseEntity<TestDTO> createTest(@Valid @RequestBody CreateTestDTO dto, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        TestDTO createdTest = testService.createTest(dto, userDetails.getId());
+    public ResponseEntity<TestDto> createTest(@Valid @RequestBody AddTestDto addTestDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        TestDto createdTest = testMapper.toTestDto(testService.createTest(addTestDto, userDetails.getId()));
 
         return ResponseEntity.ok(createdTest);
     }

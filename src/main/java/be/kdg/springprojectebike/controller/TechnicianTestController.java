@@ -9,7 +9,6 @@ import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
 import be.kdg.springprojectebike.util.AuthComponent;
-import be.kdg.springprojectebike.webapi.dto.TestDTO;
 import be.kdg.springprojectebike.webapi.dto.response.CustomerBikeDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerBikeMapper;
 import lombok.RequiredArgsConstructor;
@@ -42,7 +41,7 @@ public class TechnicianTestController {
 
     @GetMapping
     public String technicianTests(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-        List<TestDTO> tests = testService.findAllTests();
+        List<Test> tests = testService.findAllTests();
         model.addAttribute("username", userDetails.getUsername());
         model.addAttribute("tests", tests);
         return "tests/test-all";

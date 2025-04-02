@@ -3,7 +3,7 @@ package be.kdg.springprojectebike.webapi;
 import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.SuperAdminService;
-import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,7 +27,7 @@ public class SuperAdminApiController {
     private final SuperAdminService superAdminService;
 
     //Mappers
-    private final UserDtoMapper userDtoMapper;
+    private final UserMapper userMapper;
 
     @GetMapping()
     public ResponseEntity<List<UserDto>> getAllSuperAdmins(
@@ -36,7 +36,7 @@ public class SuperAdminApiController {
             @RequestParam(value = "email", required = false) String email) {
 
         List<UserDto> users = superAdminService.findAllSuperAdmins(name, email).stream()
-                .map(userDtoMapper::toUserDto).toList();
+                .map(userMapper::toUserDto).toList();
         return ResponseEntity.ok(users);
     }
 

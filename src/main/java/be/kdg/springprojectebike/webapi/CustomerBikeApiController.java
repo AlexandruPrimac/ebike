@@ -2,7 +2,8 @@ package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
-import be.kdg.springprojectebike.webapi.dto.TestDTO;
+import be.kdg.springprojectebike.webapi.dto.response.TestDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.TestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -19,12 +20,18 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class CustomerBikeApiController {
 
+    //Services
     private final TestService testService;
 
+    //Mappers
+    private final TestMapper testMapper;
+
     @GetMapping("/{bikeId}/tests")
-    public ResponseEntity<List<TestDTO>> getTestsFromCustomerBike(@PathVariable UUID bikeId, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        List<TestDTO> testDTOS = testService.getTestsByCustomerBikeId(bikeId, userDetails);
-        return ResponseEntity.ok(testDTOS);
+    public ResponseEntity<List<TestDto>> getTestsFromCustomerBike(@PathVariable UUID bikeId, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        List<TestDto> testDTOOLDS = testService.getTestsByCustomerBikeId(bikeId, userDetails).stream()
+                .map(testMapper::toTestDto).toList();
+
+        return ResponseEntity.ok(testDTOOLDS);
     }
 
 }

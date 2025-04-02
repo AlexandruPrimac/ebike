@@ -16,7 +16,7 @@ import be.kdg.springprojectebike.webapi.dto.response.CustomerDto;
 import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerBikeMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerMapper;
-import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -48,7 +48,7 @@ public class CustomerApiController {
     //Mappers
     private final CustomerMapper customerMapper;
     private final CustomerBikeMapper customerBikeMapper;
-    private final UserDtoMapper userDtoMapper;
+    private final UserMapper userMapper;
 
     @GetMapping()
     public ResponseEntity<List<UserDto>> getAllCustomers(
@@ -58,7 +58,7 @@ public class CustomerApiController {
 
 
         List<UserDto> users = customerService.findAllCustomers(name, email).stream()
-                .map(userDtoMapper::toUserDto).toList();
+                .map(userMapper::toUserDto).toList();
         return ResponseEntity.ok(users);
     }
 

@@ -4,8 +4,7 @@ import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.repository.user.UserRepository;
-import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
-import org.modelmapper.ModelMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -25,11 +24,11 @@ public class UserService {
     private final UserRepository userRepository;
 
     //Mappers
-    private final UserDtoMapper userDtoMapper;
+    private final UserMapper userMapper;
 
-    public UserService(UserRepository userRepository, UserDtoMapper userDtoMapper) {
+    public UserService(UserRepository userRepository, UserMapper userMapper) {
         this.userRepository = userRepository;
-        this.userDtoMapper = userDtoMapper;
+        this.userMapper = userMapper;
     }
 
     /**
@@ -64,7 +63,7 @@ public class UserService {
 
         return users.stream()
                 .filter(user -> canViewUser(currentUserRole, user.getRole()))
-                .map(userDtoMapper::toUserDto)
+                .map(userMapper::toUserDto)
                 .collect(Collectors.toList());
     }
 

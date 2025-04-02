@@ -7,7 +7,7 @@ import be.kdg.springprojectebike.webapi.dto.request.AddTechnicianDto;
 import be.kdg.springprojectebike.webapi.dto.request.PutTechnicianDto;
 import be.kdg.springprojectebike.webapi.dto.response.TechnicianDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.TechnicianMapper;
-import be.kdg.springprojectebike.webapi.dto.response.mapper.UserDtoMapper;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +27,7 @@ public class TechnicianApiController {
 
     //Mappers
     private final TechnicianMapper technicianMapper;
-    private final UserDtoMapper userDtoMapper;
+    private final UserMapper userMapper;
 
     @GetMapping
     public ResponseEntity<List<UserDto>> getAllTechnicians(
@@ -35,7 +35,7 @@ public class TechnicianApiController {
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "email", required = false) String email) {
         List<UserDto> users = technicianService.findAllTechnicians(name, email).stream()
-                .map(userDtoMapper::toUserDto).toList();
+                .map(userMapper::toUserDto).toList();
         return ResponseEntity.ok(users);
     }
 
