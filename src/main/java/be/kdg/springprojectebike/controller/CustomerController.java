@@ -3,6 +3,7 @@ package be.kdg.springprojectebike.controller;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.controller.viewmodel.CustomerViewModel;
+import be.kdg.springprojectebike.util.SecurityUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -30,13 +31,8 @@ public class CustomerController {
     public ModelAndView customerDashboard(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         final ModelAndView modelAndView = new ModelAndView("dashboards/dashboard-customer");
 
-        CustomerViewModel customerViewModel = CustomerViewModel.from(customerService.findCustomerById(userDetails.getId()));
-
-        model.addAttribute("username", customerViewModel.username());
-        model.addAttribute("profileEntity", customerViewModel);
-
-        String role = userDetails.getAuthorities().iterator().next().getAuthority();
-        model.addAttribute("role", role);
+        model.addAttribute("profileEntity", CustomerViewModel.from(customerService.findCustomerById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
         return modelAndView;
     }
@@ -45,14 +41,8 @@ public class CustomerController {
     public ModelAndView customerAddBike(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         final ModelAndView modelAndView = new ModelAndView("customer-bikes/customer-bike-add");
 
-
-        CustomerViewModel customerViewModel = CustomerViewModel.from(customerService.findCustomerById(userDetails.getId()));
-
-        model.addAttribute("username", customerViewModel.username());
-        model.addAttribute("customer", customerViewModel);
-
-        String role = userDetails.getAuthorities().iterator().next().getAuthority();
-        model.addAttribute("role", role);
+        model.addAttribute("customer", CustomerViewModel.from(customerService.findCustomerById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, model, "role", "username");
 
         return modelAndView;
     }
