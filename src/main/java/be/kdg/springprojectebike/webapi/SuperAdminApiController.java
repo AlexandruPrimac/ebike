@@ -1,8 +1,10 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.SuperAdminService;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -16,23 +18,25 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/super-admins")
+@RequiredArgsConstructor
 public class SuperAdminApiController {
 
     private final static Logger logger = LoggerFactory.getLogger(SuperAdminApiController.class);
 
+    //Services
     private final SuperAdminService superAdminService;
 
-    public SuperAdminApiController(SuperAdminService superAdminService) {
-        this.superAdminService = superAdminService;
-    }
+    //Mappers
+    private final UserMapper userMapper;
 
     @GetMapping()
-    public ResponseEntity<List<UserDTO>> getAllSuperAdmins(
+    public ResponseEntity<List<UserDto>> getAllSuperAdmins(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @RequestParam(value = "name", required = false) String name,
             @RequestParam(value = "email", required = false) String email) {
 
-        List<UserDTO> users = superAdminService.findAllSuperAdmins(name, email);
+        List<UserDto> users = superAdminService.findAllSuperAdmins(name, email).stream()
+                .map(userMapper::toUserDto).toList();
         return ResponseEntity.ok(users);
     }
 

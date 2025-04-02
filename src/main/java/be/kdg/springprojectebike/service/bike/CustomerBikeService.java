@@ -1,7 +1,5 @@
 package be.kdg.springprojectebike.service.bike;
 
-import be.kdg.springprojectebike.webapi.dto.CreateCustomerBikeDTO;
-import be.kdg.springprojectebike.webapi.dto.CustomerBikeDTO;
 import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.user.Customer;
@@ -10,6 +8,8 @@ import be.kdg.springprojectebike.repository.bike.BikeRepository;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
+import be.kdg.springprojectebike.webapi.dto.request.AddCustomerBikeDto;
+import be.kdg.springprojectebike.webapi.dto.request.PutCustomerBikeDto;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Service
 public class CustomerBikeService {
@@ -57,44 +56,45 @@ public class CustomerBikeService {
      * @param id the UUID of the customer
      * @return a list of CustomerBikeDTOs
      */
-    public List<CustomerBikeDTO> getBikesByCustomerId(UUID id) {
+    public List<CustomerBike> getBikesByCustomerId(UUID id) {
         List<CustomerBike> customerBikes = customerBikeRepository.findByCustomerUuid(id);
-        return customerBikes.stream()
-                .map(customerBike -> modelMapper.map(customerBike, CustomerBikeDTO.class))
-                .collect(Collectors.toList());
+        logger.info("Successfully retrieved all Customer {} Bikes with count: {}", id, customerBikes.size());
+
+        return customerBikes;
     }
 
     /**
      * Adds a new bike to a customer.
      *
      * @param id      the UUID of the customer
-     * @param bikeDTO the bike details to be added
+     * @param addCustomerBikeDto the bike details to be added
      * @return the created CustomerBikeDTO
      * @throws NotFoundException if the customer or bike is not found
      */
-    public CustomerBikeDTO addBikeToCustomer(UUID id, CreateCustomerBikeDTO bikeDTO) {
+    public CustomerBike addBikeToCustomer(UUID id, AddCustomerBikeDto addCustomerBikeDto) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> {
                     logger.error("Customer with id {} not found", id);
                     return new NotFoundException("Customer with id " + id + " not found");
                 });
 
-        Bike bike = bikeRepository.findById(bikeDTO.getBikeId())
+        Bike bike = bikeRepository.findById(addCustomerBikeDto.bikeId())
                 .orElseThrow(() -> {
-                    logger.error("Bike with id {} not found", bikeDTO.getBikeId());
-                    return new NotFoundException("Bike with id " + bikeDTO.getBikeId() + " not found");
+                    logger.error("Bike with id {} not found", addCustomerBikeDto.bikeId());
+                    return new NotFoundException("Bike with id " + addCustomerBikeDto.bikeId() + " not found");
                 });
 
         CustomerBike customerBike = CustomerBike.builder()
                 .customer(customer)
-                .bikeName(bikeDTO.getBikeName())
-                .frameNumber(bikeDTO.getFrameNumber())
-                .bikeSize(bikeDTO.getBikeSize())
+                .bikeName(addCustomerBikeDto.bikeName())
+                .frameNumber(addCustomerBikeDto.frameNumber())
+                .bikeSize(addCustomerBikeDto.bikeSize())
                 .bike(bike)
                 .build();
 
-        CustomerBike savedBike = customerBikeRepository.save(customerBike);
-        return modelMapper.map(savedBike, CustomerBikeDTO.class);
+        customerBikeRepository.save(customerBike);
+
+        return customerBike;
     }
 
     /**
@@ -102,21 +102,21 @@ public class CustomerBikeService {
      *
      * @param id      the UUID of the customer
      * @param bikeId  the UUID of the customer bike
-     * @param bikeDTO the updated bike details
+     * @param putCustomerBikeDto the updated bike details
      * @return the updated CustomerBikeDTO
      * @throws NotFoundException if the bike is not found
      */
-    public CustomerBikeDTO updateCustomerBike(UUID id, UUID bikeId, CustomerBikeDTO bikeDTO) {
+    public CustomerBike updateCustomerBike(UUID id, UUID bikeId, PutCustomerBikeDto putCustomerBikeDto) {
         CustomerBike customerBike = findById(bikeId);
 
-        FieldUpdateUtil.updateFieldIfNotNull(bikeDTO.getBikeName(), customerBike::setBikeName);
-        FieldUpdateUtil.updateFieldIfNotNull(bikeDTO.getFrameNumber(), customerBike::setFrameNumber);
-        FieldUpdateUtil.updateFieldIfNotNull(bikeDTO.getBikeSize(), customerBike::setBikeSize);
+        FieldUpdateUtil.updateFieldIfNotNull(putCustomerBikeDto.bikeName(), customerBike::setBikeName);
+        FieldUpdateUtil.updateFieldIfNotNull(putCustomerBikeDto.frameNumber(), customerBike::setFrameNumber);
+        FieldUpdateUtil.updateFieldIfNotNull(putCustomerBikeDto.bikeSize(), customerBike::setBikeSize);
 
         logger.info("Customer Bike with id {} updated successfully for customer with id {}", bikeId,  id);
         customerBikeRepository.save(customerBike);
 
-        return modelMapper.map(customerBike, CustomerBikeDTO.class);
+        return customerBike;
     }
 
     /**

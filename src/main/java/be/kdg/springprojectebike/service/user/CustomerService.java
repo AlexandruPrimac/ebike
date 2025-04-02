@@ -1,12 +1,11 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.CustomerDTO;
-import be.kdg.springprojectebike.webapi.dto.UserDTO;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
 import be.kdg.springprojectebike.util.FieldUpdateUtil;
 import be.kdg.springprojectebike.viewmodel.user.CustomerViewModel;
+import be.kdg.springprojectebike.webapi.dto.request.PatchCustomerDto;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -69,7 +68,7 @@ public class CustomerService {
      *
      * @return A list of all Customer objects.
      */
-    public List<UserDTO> findAllCustomers(String name, String email) {
+    public List<Customer> findAllCustomers(String name, String email) {
         List<Customer> customers;
 
         if (name != null && !name.isEmpty() && email != null && !email.isEmpty()) {
@@ -84,31 +83,29 @@ public class CustomerService {
 
         logger.info("Successfully retrieved all Customers with count: {}", customers.size());
 
-        return customers.stream()
-                .map(customer -> modelMapper.map(customer, UserDTO.class))
-                .toList();
+        return customers;
     }
 
     /**
      * Updates an existing customer with the provided customer details.
      *
      * @param id          the unique identifier of the customer to be updated
-     * @param customerDTO the data transfer object containing the customer details to update
+     * @param patchCustomerDto the data transfer object containing the customer details to update
      * @return the updated customer DTO after saving it to the repository
      */
-    public CustomerDTO updateCustomer(UUID id, CustomerDTO customerDTO) {
+    public Customer updateCustomer(UUID id, PatchCustomerDto patchCustomerDto) {
         Customer customer = findCustomerById(id);
 
-        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getUsername(), customer::setUsername);
-        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getFirstName(), customer::setFirstName);
-        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getLastName(), customer::setLastName);
-        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getEmail(), customer::setEmail);
-        FieldUpdateUtil.updateFieldIfNotNull(customerDTO.getPassword(), customer::setPassword);
+        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.username(), customer::setUsername);
+        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.firstName(), customer::setFirstName);
+        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.lastName(), customer::setLastName);
+        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.email(), customer::setEmail);
+        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.password(), customer::setPassword);
 
         logger.info("Successfully updated Customer with id: {} ", id);
         customerRepository.save(customer);
 
-        return modelMapper.map(customer, CustomerDTO.class);
+        return customer;
     }
 
     public Customer add(String username, String firstName, String lastName, String email, String password) {

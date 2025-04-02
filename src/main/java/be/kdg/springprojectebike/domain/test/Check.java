@@ -1,11 +1,9 @@
 package be.kdg.springprojectebike.domain.test;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -14,17 +12,18 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
 public class Check {
-
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
+    @Column(nullable = false, unique = true)
     private String name;
 
-    private Boolean isDone;
+    private String description;
 
-    @ManyToOne
-    @JoinColumn(name = "test_uuid", nullable = false)
-    private Test test;
+    @OneToMany(mappedBy = "check")
+    private List<TestCheck> testChecks;
+
 }
