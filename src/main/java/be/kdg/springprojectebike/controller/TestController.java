@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.*;
 import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
@@ -32,7 +33,15 @@ public class TestController {
         final ModelAndView modelAndView = new ModelAndView("tests/test-details");
 
         Test test = testService.getTestById(id);
-        modelAndView.addObject("test", test);
+        modelAndView.addObject("test", TestViewModel.from(test));
+        modelAndView.addObject("technician", TechnicianViewModel.from(test.getTechnician()));
+        modelAndView.addObject("customerBike", CustomerBikeViewModel.from(test.getCustomerBike()));
+        modelAndView.addObject("bike", BikeViewModel.from(test.getCustomerBike().getBike()));
+        modelAndView.addObject("motor", MotorViewModel.from(test.getCustomerBike().getBike().getMotor()));
+        modelAndView.addObject("gearSystem", GearSystemViewModel.from(test.getCustomerBike().getBike().getGearSystem()));
+        modelAndView.addObject("battery", BatteryViewModel.from(test.getCustomerBike().getBattery()));
+        modelAndView.addObject("location", LocationViewModel.from(test.getLocation()));
+        modelAndView.addObject("score", ScoreViewModel.from(test.getScore()));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;
