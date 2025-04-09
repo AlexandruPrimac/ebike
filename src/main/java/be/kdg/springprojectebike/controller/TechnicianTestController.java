@@ -9,12 +9,14 @@ import be.kdg.springprojectebike.util.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Controller
@@ -48,7 +50,7 @@ public class TechnicianTestController {
     }
 
     @GetMapping("/{id}")
-    public ModelAndView showCreateTestForm(@PathVariable UUID id,  @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ModelAndView showTest(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         final ModelAndView modelAndView = new ModelAndView("tests/test-technician");
 
         Test test = testService.getTestById(id);
@@ -57,6 +59,11 @@ public class TechnicianTestController {
         modelAndView.addObject("bike", BikeViewModel.from(test.getCustomerBike().getBike()));
         modelAndView.addObject("testChecks", TestCheckViewModel.fromList(test.getTestChecks()));
         modelAndView.addObject("plannedTests", TestPlannedTestViewModel.fromList(test.getPlannedTests()));
+        modelAndView.addObject("technician",
+                Optional.ofNullable(test.getTechnician())
+                        .map(TechnicianViewModel::from)
+                        .orElseGet(TechnicianViewModel::empty));
+
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;

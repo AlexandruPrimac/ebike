@@ -16,7 +16,7 @@ public record TechnicianViewModel(
 ) {
     public static TechnicianViewModel from(Technician technician) {
         if (technician == null) {
-            return null;
+            return empty();
         }
 
         return new TechnicianViewModel(
@@ -27,6 +27,18 @@ public record TechnicianViewModel(
                 technician.getLastName(),
                 technician.getCreatedAt(),
                 technician.getUpdatedAt()
+        );
+    }
+
+    public static TechnicianViewModel empty() {
+        return new TechnicianViewModel(
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
         );
     }
 

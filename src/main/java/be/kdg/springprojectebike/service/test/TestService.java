@@ -46,19 +46,16 @@ public class TestService {
         this.qrCodeService = qrCodeService;
     }
 
-    public Test createTest(AddTestDto AddTestDto, UUID technicianId) {
+    public Test createTest(AddTestDto AddTestDto) {
 
         // Fetch the technician and bike
-        Technician technician = technicianRepository.findById(technicianId)
-                .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
         CustomerBike bike = customerBikeRepository.findById(AddTestDto.bikeId())
                 .orElseThrow(() -> new IllegalArgumentException("Bike not found"));
 
         // Create a new Test object
         Test test = new Test();
-        test.setTechnician(technician);
         test.setCustomerBike(bike);
-        test.setTestStatus(TestStatus.NOT_STARTED);
+        test.setTestStatus(TestStatus.NOT_ASSIGNED);
 
         // Save the main test to generate the UUID
         test = testRepository.save(test);
@@ -88,6 +85,34 @@ public class TestService {
         testCheckRepository.saveAll(testChecks);
 
         // Save the test again after setting QR code
+        testRepository.save(test);
+
+        return test;
+    }
+
+    /**
+     * Method to assign a technician to a test
+     *
+     * @param testId the UUID of the test
+     * @param technicianId the UUID of the technician
+     * @return the updated Test
+     */
+    @Transactional
+    public Test assignTechnicianToTest(UUID testId, UUID technicianId) {
+
+        //Fetch Technician & Test
+        Technician technician = technicianRepository.findById(technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
+
+        Test test = getTestById(testId);
+
+        //Set Technician
+        test.setTechnician(technician);
+
+        //Update Status to NOT_STARTED
+        test.setTestStatus(TestStatus.NOT_STARTED);
+
+        //Save Test after updating technician
         testRepository.save(test);
 
         return test;

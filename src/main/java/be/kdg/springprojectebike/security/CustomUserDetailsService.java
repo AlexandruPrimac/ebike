@@ -53,6 +53,8 @@ public class CustomUserDetailsService implements UserDetailsService {
         return new CustomUserDetails(
                 user.getUuid(),
                 user.getUsername(),
+                user.getFirstName(),
+                user.getLastName(),
                 user.getPassword(),
                 "", //add Picture Later
                 List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole()))

@@ -17,6 +17,7 @@
 
   <script src="/js/features/tests/test-check-mark-complete.js" defer></script>
   <script src="/js/features/tests/test-start-test.js" defer></script>
+  <script src="/js/features/tests/test-assign-technician.js" defer></script>
 </head>
 <body>
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
@@ -52,6 +53,28 @@
           <p class="mb-1"><strong>Test ID:</strong> <span class="badge bg-secondary" th:text="${test.uuid()}"></span></p>
           <p class="mb-1"><strong>Status:</strong>
             <span class="badge status-badge bg-info" th:text="${test.testStatus()}">
+            </span>
+          </p>
+          <p class="mb-1">
+            <strong>Technician:</strong>
+            <span class="badge-container">
+              <!-- Show technician name if assigned -->
+              <span th:if="${technician.uuid() != null}"
+                    class="badge bg-success"
+                    th:text="${technician.getFullName()}"></span>
+
+              <!-- Show "Not assigned" + button if no technician -->
+              <span th:if="${technician.uuid() == null}" class="d-inline-flex align-items-center">
+                  <span class="badge bg-danger me-2">Not assigned</span>
+                  <button class="btn btn-primary btn-sm assign-btn"
+                          th:onclick="'testAssignTechnician(event)'"
+                          th:data-test-id="${test.uuid()}"
+                          th:data-technician-id="${#authentication.principal.id}"
+                          th:data-technician-first-name="${#authentication.principal.firstName}"
+                          th:data-technician-last-name="${#authentication.principal.lastName}">
+                    Assign to me
+                </button>
+              </span>
             </span>
           </p>
         </div>
