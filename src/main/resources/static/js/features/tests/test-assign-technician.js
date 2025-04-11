@@ -1,5 +1,5 @@
 function testAssignTechnician(event) {
-    const button = event.currentTarget; // Use currentTarget instead of target
+    const button = event.currentTarget;
     const testId = button.getAttribute("data-test-id");
     const technicianId = button.getAttribute("data-technician-id");
     const technicianFirstName = button.getAttribute("data-technician-first-name");
@@ -15,15 +15,15 @@ function testAssignTechnician(event) {
             'Content-Type': 'application/json',
         },
     })
-        .then(response => {
+        .then(async response => {
             if (response.ok) {
-                // Get the container that holds both the badge and button
+                const data = await response.json();
                 const container = button.closest('.badge-container');
 
-                // Completely replace the content with the success state
                 container.innerHTML = `
-                <span class="badge bg-success">${technicianFirstName + " " + technicianLastName}</span>
-            `;
+                <span class="badge bg-success">${technicianFirstName + " " + technicianLastName}</span>`;
+
+                console.log(data.testStatus)
             } else {
                 throw new Error('Assignment failed');
             }
@@ -35,3 +35,5 @@ function testAssignTechnician(event) {
             alert('Failed to assign test. Please try again.');
         });
 }
+
+window.testAssignTechnician = testAssignTechnician;

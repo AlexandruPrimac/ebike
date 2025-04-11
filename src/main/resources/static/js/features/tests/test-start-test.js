@@ -1,7 +1,6 @@
 function startTest() {
     const testId = document.getElementById('testId').value;
 
-    // Using template literals correctly for the URL
     const url = `/api/tests/${testId}/start`;
 
     fetch(url, {

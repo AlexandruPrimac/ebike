@@ -108,6 +108,12 @@ VALUES
      '550e8400-e29b-41d4-a716-446655440003',
      NOW(), NOW()),
 
+    ('9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_ASSIGNED',
+     '44444444-4444-4444-4444-444444444444', null,
+     '660e8400-e29b-41d4-a716-446655440003',
+     '550e8400-e29b-41d4-a716-446655440003',
+     NOW(), NOW()),
+
     ('17277e3a-3bb2-4f39-a164-02ed3558eca9', 'TESTING',
      '55555555-5555-5555-5555-555555555555', '22222222-2222-2222-2222-222222222222',
      '660e8400-e29b-41d4-a716-446655440004',
@@ -130,3 +136,21 @@ INSERT INTO checks (uuid, name, description) VALUES
     ('550e8400-e29b-41d4-a716-446655440002', 'Data network', 'Bike''s data network connection is working'),
     ('550e8400-e29b-41d4-a716-446655440003', 'Wheels secured', 'Wheels are secured'),
     ('550e8400-e29b-41d4-a716-446655440004', 'Tire pressure', 'Tire pressure is optimal');
+
+-- Insert into test checks table with fixed UUIDs
+INSERT INTO test_checks (uuid, check_id, test_id, is_done, notes) VALUES
+    ('95c99ceb-ebd3-4eae-b8a7-6aab87d0b6f9', '550e8400-e29b-41d4-a716-446655440000', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('05b60373-8741-4b8d-86d2-d06139c15881', '550e8400-e29b-41d4-a716-446655440001', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('5096039f-40fa-4552-a5d9-f813438fc64e', '550e8400-e29b-41d4-a716-446655440002', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('c9265f8d-f55e-4564-8b9e-f3a6c4bff5ad', '550e8400-e29b-41d4-a716-446655440003', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('1b89be27-a24b-49d2-9938-f39aab56a46b', '550e8400-e29b-41d4-a716-446655440004', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null);
+
+
+-- Insert into test planned tests table with fixed UUIDs
+INSERT INTO test_planned_tests (uuid, planned_test_uuid, test_uuid, test_completed) VALUES
+    ('7fb1f316-83ee-4aea-8f24-71ca9916d8e8', 'fb3a49f0-18c6-4c28-b406-dfe99f321a0e', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
+    ('f0e0ea79-7514-45d4-899e-a1d583159c2c', 'd9c77d1f-76e5-4c68-b3b1-5cd812742f6d', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
+    ('f149cabf-ecbb-485b-85b8-eb7b1ae76b71', 'd6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
+    ('8be06525-2d91-41d7-b3df-ee4df6ddf58c', '456fa569-4c10-4f07-9d7b-b45e25c1f01b', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
+    ('7766b3dd-7042-407a-9327-83bc699548f6', '9f25d6f6-9a1d-4382-b50a-3a07d1b2b3b9', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
+    ('dd7fea20-96fc-49c8-8bcf-e175de976440', 'd90f5295-530d-4c38-bd42-df6bb48f7876', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false);

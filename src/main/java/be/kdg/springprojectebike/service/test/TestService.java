@@ -174,6 +174,8 @@ public class TestService {
         }
 
         switch (test.getTestStatus()) {
+            case NOT_ASSIGNED:
+                test.setTestStatus(TestStatus.NOT_STARTED);
             case NOT_STARTED:
                 test.setTestStatus(TestStatus.PRE_TEST);
                 break;

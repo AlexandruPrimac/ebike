@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.domain.test.enums;
 
+import be.kdg.springprojectebike.domain.test.Test;
 import lombok.Getter;
 
 @Getter
@@ -14,5 +15,10 @@ public enum TestStatus {
 
     TestStatus(String displayName) {
         this.displayName = displayName;
+    }
+
+    public static boolean canStartTest(Test currentTest) {
+        return currentTest.getTestStatus() == NOT_ASSIGNED
+                && currentTest.getTechnician() != null;
     }
 }
