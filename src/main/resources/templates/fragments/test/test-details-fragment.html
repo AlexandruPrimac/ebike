@@ -1,0 +1,40 @@
+<th:block th:fragment="test-details">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <p class="mb-1"><strong>Test ID:</strong> <span class="badge bg-secondary" th:text="${test.uuid()}"></span></p>
+            <div id="status-handler">
+                <p class="mb-1"><strong>Status:</strong>
+                    <span th:if="${#strings.trim(test.testStatus) == 'NOT_ASSIGNED'}" class="badge bg-secondary" th:text="${test.testStatus()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'NOT_STARTED'}" class="badge bg-light text-dark" th:text="${test.testStatus()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'PRE_TEST'}" class="badge bg-info" th:text="${test.testStatus()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'TESTING'}" class="badge bg-primary" th:text="${test.testStatus()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'COMPLETED'}" class="badge bg-success" th:text="${test.testStatus()}"></span>
+                </p>
+            </div>
+            <p class="mb-1">
+                <strong>Technician:</strong>
+                <span class="badge-container">
+                    <span th:if="${technician.uuid() != null}"
+                          class="badge bg-success"
+                          th:text="${technician.getFullName()}"></span>
+                    <span th:if="${technician.uuid() == null}" class="d-inline-flex align-items-center">
+                        <span class="badge bg-danger me-2">Not assigned</span>
+                        <button class="btn btn-primary btn-sm assign-btn"
+                                th:onclick="'testAssignTechnician(event)'"
+                                th:data-test-id="${test.uuid()}"
+                                th:data-technician-id="${#authentication.principal.id}"
+                                th:data-technician-first-name="${#authentication.principal.firstName}"
+                                th:data-technician-last-name="${#authentication.principal.lastName}">
+                            Assign to me
+                        </button>
+                    </span>
+                </span>
+            </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+            <a href="/technician/tests" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Back to Tests
+            </a>
+        </div>
+    </div>
+</th:block>

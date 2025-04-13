@@ -12,20 +12,11 @@ function startTest() {
         .then(response => response.json())
         .then(data => {
             if (data) {
-                document.getElementById('startTestBtn').style.display = 'none';
-
-                const statusBadge = document.querySelector('.status-badge');
-
-                statusBadge.textContent = data;
-                statusBadge.classList.remove('bg-info', 'bg-success', 'bg-warning');
-
-                if (data === 'PRE_TEST') {
-                    statusBadge.classList.add('bg-warning');
-                } else if (data === 'COMPLETED') {
-                    statusBadge.classList.add('bg-success');
-                } else {
-                    statusBadge.classList.add('bg-info');
-                }
+                fetch(`/technician/tests/${testId}/reload`)
+                    .then(response => response.text())
+                    .then(html => {
+                        document.getElementById('page-reload').innerHTML = html;
+                    });
             } else {
                 alert('Failed to start test.');
             }

@@ -23,7 +23,11 @@ function testAssignTechnician(event) {
                 container.innerHTML = `
                 <span class="badge bg-success">${technicianFirstName + " " + technicianLastName}</span>`;
 
-                console.log(data.testStatus)
+                fetch(`/technician/tests/${testId}/reload`)
+                    .then(response => response.text())
+                    .then(html => {
+                        document.getElementById('page-reload').innerHTML = html;
+                    });
             } else {
                 throw new Error('Assignment failed');
             }
