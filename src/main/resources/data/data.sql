@@ -147,10 +147,10 @@ INSERT INTO test_checks (uuid, check_id, test_id, is_done, notes) VALUES
 
 
 -- Insert into test planned tests table with fixed UUIDs
-INSERT INTO test_planned_tests (uuid, planned_test_uuid, test_uuid, test_completed) VALUES
-    ('7fb1f316-83ee-4aea-8f24-71ca9916d8e8', 'fb3a49f0-18c6-4c28-b406-dfe99f321a0e', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
-    ('f0e0ea79-7514-45d4-899e-a1d583159c2c', 'd9c77d1f-76e5-4c68-b3b1-5cd812742f6d', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
-    ('f149cabf-ecbb-485b-85b8-eb7b1ae76b71', 'd6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
-    ('8be06525-2d91-41d7-b3df-ee4df6ddf58c', '456fa569-4c10-4f07-9d7b-b45e25c1f01b', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
-    ('7766b3dd-7042-407a-9327-83bc699548f6', '9f25d6f6-9a1d-4382-b50a-3a07d1b2b3b9', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false),
-    ('dd7fea20-96fc-49c8-8bcf-e175de976440', 'd90f5295-530d-4c38-bd42-df6bb48f7876', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false);
+INSERT INTO test_planned_tests (uuid, planned_test_uuid, test_uuid, status) VALUES
+    ('7fb1f316-83ee-4aea-8f24-71ca9916d8e8', 'fb3a49f0-18c6-4c28-b406-dfe99f321a0e', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('f0e0ea79-7514-45d4-899e-a1d583159c2c', 'd9c77d1f-76e5-4c68-b3b1-5cd812742f6d', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('f149cabf-ecbb-485b-85b8-eb7b1ae76b71', 'd6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('8be06525-2d91-41d7-b3df-ee4df6ddf58c', '456fa569-4c10-4f07-9d7b-b45e25c1f01b', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('7766b3dd-7042-407a-9327-83bc699548f6', '9f25d6f6-9a1d-4382-b50a-3a07d1b2b3b9', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('dd7fea20-96fc-49c8-8bcf-e175de976440', 'd90f5295-530d-4c38-bd42-df6bb48f7876', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED');

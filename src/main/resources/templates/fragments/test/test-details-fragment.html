@@ -4,11 +4,11 @@
             <p class="mb-1"><strong>Test ID:</strong> <span class="badge bg-secondary" th:text="${test.uuid()}"></span></p>
             <div id="status-handler">
                 <p class="mb-1"><strong>Status:</strong>
-                    <span th:if="${#strings.trim(test.testStatus) == 'NOT_ASSIGNED'}" class="badge bg-secondary" th:text="${test.testStatus()}"></span>
-                    <span th:if="${#strings.trim(test.testStatus) == 'NOT_STARTED'}" class="badge bg-light text-dark" th:text="${test.testStatus()}"></span>
-                    <span th:if="${#strings.trim(test.testStatus) == 'PRE_TEST'}" class="badge bg-info" th:text="${test.testStatus()}"></span>
-                    <span th:if="${#strings.trim(test.testStatus) == 'TESTING'}" class="badge bg-primary" th:text="${test.testStatus()}"></span>
-                    <span th:if="${#strings.trim(test.testStatus) == 'COMPLETED'}" class="badge bg-success" th:text="${test.testStatus()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'NOT_ASSIGNED'}" class="badge bg-secondary" th:text="${test.testStatus().getDisplayName()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'NOT_STARTED'}" class="badge bg-light text-dark" th:text="${test.testStatus().getDisplayName()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'PRE_TEST'}" class="badge bg-info" th:text="${test.testStatus().getDisplayName()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'TESTING'}" class="badge bg-primary" th:text="${test.testStatus().getDisplayName()}"></span>
+                    <span th:if="${#strings.trim(test.testStatus) == 'COMPLETED'}" class="badge bg-success" th:text="${test.testStatus().getDisplayName()}"></span>
                 </p>
             </div>
             <p class="mb-1">

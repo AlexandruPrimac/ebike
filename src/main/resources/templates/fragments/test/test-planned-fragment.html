@@ -19,11 +19,24 @@
                         <td th:text="${pTest.testName()}"></td>
                         <td th:text="${pTest.testDuration()}"></td>
                         <td>
-                                            <span th:class="${pTest.testCompleted()} ? 'badge bg-success' : 'badge bg-warning'"
-                                                  th:text="${pTest.testCompleted()} ? 'Completed' : 'Pending'"></span>
+                            <span th:if="${#strings.trim(pTest.testStatus) == 'NOT_STARTED'}"
+                                  class="badge bg-secondary"
+                                  th:text="${pTest.testStatus.getDisplayName()}"></span>
+
+                            <span th:if="${#strings.trim(pTest.testStatus) == 'TESTING'}"
+                                  class="badge bg-primary"
+                                  th:text="${pTest.testStatus.getDisplayName()}"></span>
+
+                            <span th:if="${#strings.trim(pTest.testStatus) == 'RESULTS'}"
+                                  class="badge bg-info"
+                                  th:text="${pTest.testStatus.getDisplayName()}"></span>
+
+                            <span th:if="${#strings.trim(pTest.testStatus) == 'COMPLETED'}"
+                                  class="badge bg-success"
+                                  th:text="${pTest.testStatus.getDisplayName()}"></span>
                         </td>
                         <td>
-                            <button class="btn btn-sm btn-primary" th:if="${!pTest.testCompleted() and #strings.trim(test.testStatus) == 'TESTING'}">
+                            <button class="btn btn-sm btn-primary" th:if="${#strings.trim(pTest.testStatus) == 'NOT_STARTED' and #strings.trim(test.testStatus) == 'TESTING'}">
                                 Start Test
                             </button>
                         </td>
