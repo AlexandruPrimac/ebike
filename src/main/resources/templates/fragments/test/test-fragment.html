@@ -52,40 +52,8 @@
                 </div>
 
                 <!-- Planned Tests -->
-                <div class="card">
-                    <div class="card-header bg-light">
-                        <h3 class="h5 mb-0">Planned Tests</h3>
-                    </div>
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table mb-0"> <!-- Removed table-hover class -->
-                                <thead class="table-light">
-                                <tr>
-                                    <th width="50%">Test Name</th>
-                                    <th width="20%">Duration</th>
-                                    <th width="20%">Status</th>
-                                    <th width="10%">Action</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr th:each="pTest : ${plannedTests}">
-                                    <td th:text="${pTest.testName()}"></td>
-                                    <td th:text="${pTest.testDuration()}"></td>
-                                    <td>
-                                            <span th:class="${pTest.testCompleted()} ? 'badge bg-success' : 'badge bg-warning'"
-                                                  th:text="${pTest.testCompleted()} ? 'Completed' : 'Pending'"></span>
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-sm btn-primary" th:if="${!pTest.testCompleted()}">
-                                            Start Test
-                                        </button>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <button class="btn btn-sm btn-primary"> Tests Done</button>
-                    </div>
+                <div id="test-planned-reload">
+                    <div th:replace="~{fragments/test/test-planned-fragment :: test-planned}"></div>
                 </div>
             </div>
         </div>
