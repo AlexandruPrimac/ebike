@@ -24,12 +24,12 @@
 <div th:replace="~{fragments/profile-card-fragment :: profileCard}"></div>
 
 <!-- Technician-Specific Features -->
-<div class="container mt-5">
-    <h2 class="text-center" th:text="#{technician.tools.technician_tools}">Technician Tools</h2>
+<div class="container mt-5 text-center">
+    <h2 class="mb-4" th:text="#{technician.tools.technician_tools}">Technician Tools</h2>
 
-    <div class="container mt-5">
-        <a th:href="@{/technician/bikes}" class="btn btn-primary">View Bike Models</a>
-        <a th:href="@{/technician/tests}" class="btn btn-primary">View Test</a>
+    <div class="d-flex justify-content-center gap-4 flex-wrap mb-5">
+        <a th:href="@{/technician/bikes}" class="btn btn-primary px-4 py-2">View Bike Models</a>
+        <a th:href="@{/technician/tests}" class="btn btn-primary px-4 py-2">View Test</a>
     </div>
 
     <br>

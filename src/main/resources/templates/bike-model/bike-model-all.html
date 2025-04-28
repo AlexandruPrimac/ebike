@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,10 +25,20 @@
 
 <body>
 <div class="container mt-5">
-    <h2 class="text-center">Bike Models</h2>
+    <h1 class="mb-4">Bike Models</h1>
 
-    <a th:href="@{/technician/dashboard}" class="btn btn-primary">Back to Dashboard</a>
-    <a th:href="@{/technician/bikes/add}" class="btn btn-primary">Add Bike Model</a>
+    <div class="mb-3">
+        <!-- Technician dashboard links -->
+        <div sec:authorize="hasRole('TECHNICIAN')">
+            <a th:href="@{/technician/dashboard}" class="btn btn-primary">Back to Dashboard</a>
+            <a th:href="@{/technician/bikes/add}" class="btn btn-primary">Add Bike Model</a>
+        </div>
+
+        <!-- Admin dashboard links -->
+        <div sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin/dashboard}" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
 
     <div class="table-responsive">
         <table id="bikeTable" class="table table-striped table-bordered">
@@ -43,6 +53,10 @@
             <tbody></tbody>
         </table>
     </div>
+</div>
+
+<div id="bikeBaseUrl"
+     th:data-url="${#authorization.expression('hasRole(''ADMIN'')') ? '/admin/bikes' : '/technician/bikes'}">
 </div>
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>

@@ -14,5 +14,7 @@ public interface TestMapper {
     @Mapping(source = "technician.uuid", target = "technicianId")
     @Mapping(source = "score.uuid", target = "scoreId")
     @Mapping(source = "location.uuid", target = "locationId")
+
+
     TestDto toTestDto(Test test);
 }

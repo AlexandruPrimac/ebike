@@ -17,20 +17,33 @@
 </head>
 <body>
 
-<!-- NAV BAR-->
+<!-- NAV BAR -->
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <!-- PROFILE CARD -->
 <div th:replace="~{fragments/profile-card-fragment :: profileCard}"></div>
 
-<!-- Admin-Specific Features -->
-<div class="container mt-5">
-    <h2 class="text-center" th:text="#{admin.tools.admin_tools}">Admin Tools</h2>
+<!-- Admin Dashboard Section -->
+<div class="container mt-5 text-center">
 
-    <!-- User Table Fragment -->
-    <div th:replace="fragments/user-table-fragment :: userTable"></div>
+    <!-- Admin Tools Heading -->
+    <h2 class="mb-4" th:text="#{admin.tools.admin_tools}">Admin Tools</h2>
+
+    <!-- Admin Tool Buttons -->
+    <div class="d-flex justify-content-center gap-4 flex-wrap mb-5">
+        <a th:href="@{/admin/bikes}" class="btn btn-primary px-4 py-2">View Bike Models</a>
+        <a th:href="@{/admin/tests}" class="btn btn-primary px-4 py-2">View Test</a>
+    </div>
+
+    <!-- User Table Section -->
+    <div class="mt-4">
+        <div th:replace="fragments/user-table-fragment :: userTable"></div>
+    </div>
+
 </div>
 
+<!-- FOOTER -->
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
+
 </body>
 </html>
