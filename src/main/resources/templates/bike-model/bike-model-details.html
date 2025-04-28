@@ -17,9 +17,11 @@
 </head>
 <body>
 
+<!-- Navbar -->
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-4">
+    <!-- Page header -->
     <h1 class="mb-4" th:text="#{bike.details.title}">Bike Details</h1>
 
     <div class="row g-4">
@@ -28,12 +30,22 @@
             <div class="card shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title">
-                        <i class="fas fa-bicycle"></i> Bike Details
+                        <i class="fas fa-bicycle"></i>
+                        <span th:text="#{bike.details.card.bike_details}">Bike Details</span>
                     </h5>
                     <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><strong>Brand:</strong> Trek</li>
-                        <li class="list-group-item"><strong>Model:</strong> Domane SL 5</li>
-                        <li class="list-group-item"><strong>Drive Type:</strong> Shimano 105</li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.brand}">Brand:</strong>
+                            <span th:text="${bike.brandName()}">Trek</span>
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.model}">Model:</strong>
+                            <span th:text="${bike.modelName()}">Domane SL 5</span>
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.drive_type}">Drive Type:</strong>
+                            <span th:text="${bike.driveType()}">CHAIN</span>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -44,13 +56,26 @@
             <div class="card shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title">
-                        <i class="fas fa-cogs"></i> Gear System
+                        <i class="fas fa-cogs"></i>
+                        <span th:text="#{bike.details.card.gear_system}">Gear System</span>
                     </h5>
                     <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><strong>Type:</strong> Derailleur</li>
-                        <li class="list-group-item"><strong>Front Gears:</strong> 2</li>
-                        <li class="list-group-item"><strong>Rear Gears:</strong> 11</li>
-                        <li class="list-group-item"><strong>Total Gears:</strong> 22</li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.type}">Type:</strong>
+                            <span th:text="${gearSystem.gearType()}">Derailleur</span>
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.front_gears}">Front Gears:</strong>
+                            <span th:text="${gearSystem.frontGears()}">2</span>
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.rear_gears}">Rear Gears:</strong>
+                            <span th:text="${gearSystem.backGears()}">11</span>
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.total_gears}">Total Gears:</strong>
+                            <span th:text="${gearSystem.totalGears()}">22</span>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -61,12 +86,22 @@
             <div class="card shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title">
-                        <i class="fas fa-bolt"></i> Motor Specifications
+                        <i class="fas fa-bolt"></i>
+                        <span th:text="#{bike.details.card.motor_specifications}">Motor Specifications</span>
                     </h5>
                     <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><strong>Type:</strong> Mid-drive</li>
-                        <li class="list-group-item"><strong>Max Power:</strong> 250 W</li>
-                        <li class="list-group-item"><strong>Torque:</strong> 50 Nm</li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.type}">Type:</strong>
+                            <span th:text="${motor.motorType()}">Mid-drive</span>
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.max_power}">Max Power:</strong>
+                            <span th:text="${motor.maxMotorPower()}">250</span> W
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.torque}">Torque:</strong>
+                            <span th:text="${motor.motorTorque()}">50</span> Nm
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -78,10 +113,19 @@
         <div class="col-md-12">
             <div class="card shadow-sm">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="fas fa-user-cog"></i> Created By Technician</h5>
+                    <h5 class="card-title">
+                        <i class="fas fa-user-cog"></i>
+                        <span th:text="#{bike.details.card.created_by_technician}">Created By Technician</span>
+                    </h5>
                     <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><strong>Name:</strong> <span th:text="${technician.getFullName()}">John Doe</span></li>
-                        <li class="list-group-item"><strong>Email:</strong> <span th:text="${technician.email()}">john@example.com</span></li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.name}">Name:</strong>
+                            <span th:text="${technician.getFullName()}">John Doe</span>
+                        </li>
+                        <li class="list-group-item">
+                            <strong th:text="#{bike.details.email}">Email:</strong>
+                            <span th:text="${technician.email()}">john@example.com</span>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -90,11 +134,13 @@
 
     <!-- Action Buttons -->
     <div class="d-flex gap-2 mt-4">
-        <a th:href="@{/technician/bikes/{uuid}/edit(uuid=${bike.uuid()})}" class="btn btn-primary">Edit</a>
+        <a th:href="@{/technician/bikes/{uuid}/edit(uuid=${bike.uuid()})}"
+           class="btn btn-primary"
+           th:text="#{bike.details.button.edit}">Edit</a>
     </div>
-
 </div>
 
+<!-- Footer -->
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
 
 </body>
