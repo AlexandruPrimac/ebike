@@ -150,4 +150,4 @@ INSERT INTO test_planned_tests (uuid, planned_test_uuid, test_uuid, status) VALU
     ('f0e0ea79-7514-45d4-899e-a1d583159c2c', 'd9c77d1f-76e5-4c68-b3b1-5cd812742f6d', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
     ('f149cabf-ecbb-485b-85b8-eb7b1ae76b71', 'd6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
     ('8be06525-2d91-41d7-b3df-ee4df6ddf58c', '456fa569-4c10-4f07-9d7b-b45e25c1f01b', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
-    ('28ff43d5-886b-4259-a515-a555af2f7652', 'fb3a49f0-18c6-4c28-b406-dfe99f321a0e', '17277e3a-3bb2-4f39-a164-02ed3558eca9', 'NOT_STARTED');
+    ('28ff43d5-886b-4259-a515-a555af2f7652', '456fa569-4c10-4f07-9d7b-b45e25c1f01b', '17277e3a-3bb2-4f39-a164-02ed3558eca9', 'NOT_STARTED');

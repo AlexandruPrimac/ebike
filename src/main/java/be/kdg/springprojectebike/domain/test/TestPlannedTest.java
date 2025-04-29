@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -33,6 +34,9 @@ public class TestPlannedTest {
 
     @Enumerated(EnumType.STRING)
     private PlannedTestStatus status;
+
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "testPlannedTest")
+    private List<DataFrame> dataFrames;
 
     public TestPlannedTest(Test test, PlannedTest plannedTest, PlannedTestStatus status) {
         this.test = test;
