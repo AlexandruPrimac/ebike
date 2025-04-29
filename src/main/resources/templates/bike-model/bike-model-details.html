@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -88,11 +88,12 @@
         </div>
     </div>
 
-    <!-- Action Buttons -->
-    <div class="d-flex gap-2 mt-4">
-        <a th:href="@{/technician/bikes/{uuid}/edit(uuid=${bike.uuid()})}" class="btn btn-primary">Edit</a>
+    <!-- Action Buttons - Technician Only -->
+    <div class="d-flex gap-2 mt-4" sec:authorize="hasRole('TECHNICIAN')">
+        <a th:href="@{/technician/bikes/{uuid}/edit(uuid=${bike.uuid()})}" class="btn btn-primary">
+            <i class="fas fa-edit"></i> Edit
+        </a>
     </div>
-
 </div>
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>

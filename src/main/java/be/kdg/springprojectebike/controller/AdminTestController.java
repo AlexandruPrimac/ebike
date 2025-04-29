@@ -23,13 +23,15 @@ public class AdminTestController {
 
     //Services
     private final TestService testService;
-    private final AdminService adminService0;
+    private final AdminService adminService;
 
     @GetMapping
     public ModelAndView adminTests(@AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("tests/test-all");
 
         modelAndView.addObject("tests", TestViewModel.fromList(testService.findAllTests()));
+
+        modelAndView.addObject("profileEntity", AdminViewModel.from(adminService.findAdminById(userDetails.getId())));
 
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
