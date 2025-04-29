@@ -25,7 +25,8 @@
                                   th:text="${pTest.testStatus.getDisplayName()}"></span>
 
                             <span th:if="${#strings.trim(pTest.testStatus) == 'STARTED'}"
-                                  class="badge bg-primary"
+                                  class="badge bg-primary test-status"
+                                  th:attr="data-status=${pTest.testStatus.name()}"
                                   th:text="${pTest.testStatus.getDisplayName()}"></span>
 
                             <span th:if="${#strings.trim(pTest.testStatus) == 'COMPLETED'}"
@@ -36,6 +37,10 @@
                             <button th:id="'startbtn-' + ${pTest.uuid}" class="btn btn-sm btn-primary" th:if="${#strings.trim(pTest.testStatus) == 'NOT_STARTED'}">
                                 Start Test
                             </button>
+                        </td>
+                        <td style="display:none;">
+                            <input type="hidden" class="test-uuid" th:value="${pTest.uuid}" />
+                            <div th:id="'test-row-' + ${pTest.uuid}"></div>
                         </td>
                     </tr>
                     </tbody>

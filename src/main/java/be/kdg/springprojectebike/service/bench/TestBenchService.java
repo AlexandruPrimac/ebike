@@ -52,6 +52,10 @@ public class TestBenchService {
         TestPlannedTest testPlannedTest = testPlannedTestRepository.findById(plannedTestUuid)
                 .orElseThrow(() -> new IllegalArgumentException("Test Planned Test not found"));
 
+        if(testPlannedTest.getStatus() == PlannedTestStatus.NOT_STARTED || testPlannedTest.getStatus() == PlannedTestStatus.COMPLETED){
+            return testPlannedTest;
+        }
+
         UUID apiTestUuid = testPlannedTest.getApiTestUuid();
 
         String response = webClient.get()

@@ -1,45 +1,55 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
+    const POLL_INTERVAL = 5000;
     const testId = document.getElementById('testId').value;
 
-    const POLL_INTERVAL = 5000;
-    const STARTED_STATUS = 'STARTED';
+    const pollingMap = new Map();
 
-    // Function to refresh the status of a single test
-    async function refreshTestStatus(testUuid) {
-        try {
-            const response = await fetch(`/api/tests/${testUuid}`);
-            if (!response.ok) throw new Error('Network response was not ok');
+    function startPollingForStartedTests() {
+        const testUuids = document.querySelectorAll('.test-uuid');
 
-            const data = await response.json();
-            console.log('Test status:', data.state);
+        testUuids.forEach((uuidInput) => {
+            const testUuid = uuidInput.value;
 
-            if (data.state === "COMPLETED") {
-                fetch(`/technician/tests/${testId}/reload`)
-                    .then(response => response.text())
-                    .then(html => {
-                        document.getElementById('page-reload').innerHTML = html;
-                    });
+            if (pollingMap.has(testUuid)) return;
+
+            const badge = uuidInput.closest('tr').querySelector('.test-status');
+
+            if (!badge || badge.dataset.status !== "STARTED") {
+                return;
             }
-        } catch (error) {
-            console.error('Error refreshing test status:', error);
-        }
-    }
 
-    // Find all started tests and set up polling
-    function pollStartedTests() {
-        const startedTests = document.querySelectorAll('span.badge.bg-primary');
+            const intervalId = setInterval(async () => {
+                try {
+                    console.log('Checking Status for: ', testUuid);
 
+                    const response = await fetch(`/api/test-bench/${testUuid}`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
 
-        startedTests.forEach(badge => {
-            const row = badge.closest('tr');
-            const testUuid = row.querySelector('td:first-child').textContent.trim();
+                    const data = await response.json();
+                    console.log(`Test ${testUuid} status:`, data.status);
 
-            // Set up interval for each started test
-            setInterval(() => refreshTestStatus(testUuid), POLL_INTERVAL);
-            console.log("Test with id: " + testUuid + " started!")
+                    if (data.status === "COMPLETED") {
+                        console.log("Test Completed!");
+                        const html = await (await fetch(`/technician/tests/${testId}/reload`)).text();
+                        document.getElementById('page-reload').innerHTML = html;
+
+                        clearInterval(intervalId);
+                        pollingMap.delete(testUuid);
+                    }
+                } catch (error) {
+                    console.error(`Error checking status for ${testUuid}:`, error);
+                }
+            }, POLL_INTERVAL);
+
+            pollingMap.set(testUuid, intervalId);
         });
     }
 
-    // Initial setup
-    pollStartedTests();
+    startPollingForStartedTests();
+
+    setInterval(startPollingForStartedTests, POLL_INTERVAL);
 });
