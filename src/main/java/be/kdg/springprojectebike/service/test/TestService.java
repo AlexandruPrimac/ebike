@@ -2,6 +2,7 @@ package be.kdg.springprojectebike.service.test;
 
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.test.*;
+import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
@@ -69,7 +70,7 @@ public class TestService {
         Test finalTest = test;
 
         List<TestPlannedTest> testPlannedTests = plannedTests.stream()
-                .map(plannedTest -> new TestPlannedTest(finalTest, plannedTest))
+                .map(plannedTest -> new TestPlannedTest(finalTest, plannedTest, PlannedTestStatus.NOT_STARTED))
                 .collect(Collectors.toList());
 
         // Save TestPlannedTests

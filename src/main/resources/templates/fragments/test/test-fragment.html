@@ -46,6 +46,29 @@
                     </div>
                 </div>
 
+                <!-- Motor Information -->
+                <div class="card mb-4">
+                    <div class="card-header bg-light">
+                        <h3 class="h5 mb-0">Motor Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong>Motor Type:</strong> <span id="motor-type" th:text="${motor.motorType()}"></span></p>
+                                <p><strong>Max Assistance:</strong> <span id="max-assistance" th:text="${motor.maxAssistance()}"></span></p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Max Power:</strong> <span id="max-power" th:text="${motor.maxMotorPower()}"></span> W</p>
+                                <p><strong>Nominal Power:</strong> <span id="nominal-power" th:text="${motor.nominalMotorPower()}"></span> W</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Torque:</strong> <span id="motor-torque" th:text="${motor.motorTorque()}"></span> Nm</p>
+                                <p><strong>Max Support:</strong> <span id="max-support" th:text="${motor.maxSupport()}"></span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Test Checks -->
                 <div id="test-check-reload">
                     <div th:replace="~{fragments/test/test-check-fragment :: test-check}"></div>

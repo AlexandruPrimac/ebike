@@ -34,8 +34,9 @@ public class TestPlannedTest {
     @Enumerated(EnumType.STRING)
     private PlannedTestStatus status;
 
-    public TestPlannedTest(Test test, PlannedTest plannedTest) {
+    public TestPlannedTest(Test test, PlannedTest plannedTest, PlannedTestStatus status) {
         this.test = test;
         this.plannedTest = plannedTest;
+        this.status = status;
     }
 }

@@ -5,8 +5,7 @@ import lombok.Getter;
 @Getter
 public enum PlannedTestStatus {
     NOT_STARTED("Not Started"),
-    TESTING("Testing"),
-    RESULTS("Results"),
+    STARTED("Started"),
     COMPLETED("Completed");
 
     private final String displayName;

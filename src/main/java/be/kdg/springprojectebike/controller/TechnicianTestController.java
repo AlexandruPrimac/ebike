@@ -55,6 +55,8 @@ public class TechnicianTestController {
         modelAndView.addObject("test", TestViewModel.from(test));
         modelAndView.addObject("customerBike", CustomerBikeViewModel.from(test.getCustomerBike()));
         modelAndView.addObject("bike", BikeViewModel.from(test.getCustomerBike().getBike()));
+        modelAndView.addObject("motor", MotorViewModel.from(test.getCustomerBike().getBike().getMotor()));
+        modelAndView.addObject("battery", BatteryViewModel.from(test.getCustomerBike().getBattery()));
         modelAndView.addObject("testChecks", TestCheckViewModel.fromList(test.getTestChecks()));
         modelAndView.addObject("plannedTests", TestPlannedTestViewModel.fromList(test.getPlannedTests()));
         modelAndView.addObject("technician",
@@ -75,6 +77,8 @@ public class TechnicianTestController {
         modelAndView.addObject("test", TestViewModel.from(test));
         modelAndView.addObject("customerBike", CustomerBikeViewModel.from(test.getCustomerBike()));
         modelAndView.addObject("bike", BikeViewModel.from(test.getCustomerBike().getBike()));
+        modelAndView.addObject("motor", MotorViewModel.from(test.getCustomerBike().getBike().getMotor()));
+        modelAndView.addObject("battery", BatteryViewModel.from(test.getCustomerBike().getBattery()));
         modelAndView.addObject("testChecks", TestCheckViewModel.fromList(test.getTestChecks()));
         modelAndView.addObject("plannedTests", TestPlannedTestViewModel.fromList(test.getPlannedTests()));
         modelAndView.addObject("technician",

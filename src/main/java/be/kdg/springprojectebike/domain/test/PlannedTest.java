@@ -1,7 +1,6 @@
 package be.kdg.springprojectebike.domain.test;
 
 import be.kdg.springprojectebike.domain.test.enums.TestDuration;
-import be.kdg.springprojectebike.domain.test.enums.TestType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
