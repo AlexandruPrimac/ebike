@@ -12,13 +12,17 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 public class ErrorLog {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String category; // Example: Hardware, Software, Network
-    private String severity; // Example: Critical, Warning, Info
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private ErrorCategory category;
+
+    @Enumerated(EnumType.STRING)
+    private Severity severity;
+
     private String errorCode;
     private String description;
     private String troubleshootingSteps;

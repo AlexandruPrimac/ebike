@@ -2,19 +2,19 @@ package be.kdg.springprojectebike.controller;
 
 import be.kdg.springprojectebike.domain.errorlog.ErrorLog;
 import be.kdg.springprojectebike.service.errorlog.ErrorLogService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("/errorlog")
+@RequiredArgsConstructor
+@Slf4j
 public class ErrorLogController {
 
     private final ErrorLogService errorLogService;
-
-    public ErrorLogController(ErrorLogService errorLogService) {
-        this.errorLogService = errorLogService;
-    }
 
     @GetMapping("/list")
     public String listErrorLogs(Model model) {
