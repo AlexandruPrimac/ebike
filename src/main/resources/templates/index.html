@@ -24,16 +24,16 @@
 <!-- Hero Section -->
 <section id="hero">
     <div class="logo-container">
-        <div class="logo-circle">H</div>
-        <span class="logo-text">EVAL E-BIKE</span>
+        <div class="logo-circle" th:text="#{landingPage.logoCircle}">H</div>
+        <span class="logo-text" th:text="#{landingPage.logoText}">EVAL E-BIKE</span>
     </div>
     <h1 th:text="#{hero.title}">DIGITAL REPORTS</h1>
-    <p th:text="#{hero.description}">Team 1 ACS 201 <br> Integration 4</p>
+    <p th:utext="#{hero.description}">Team 1 ACS 201<br/>Integration 4</p>
 </section>
 
 <!-- About Section -->
 <section id="about">
-    <div class="logo-big">H</div>
+    <div class="logo-big" th:text="#{landingPage.logoCircle}">H</div>
     <h2 th:text="#{about.title}">ABOUT US</h2>
     <p th:text="#{about.description}">
         At the Research Center for Sustainable Industry, we are driven by innovation and excellence...
@@ -73,13 +73,19 @@
 <!-- Contact Section -->
 <section id="contact">
     <h2 th:text="#{contact.title}">Verify a bike or view the stats.</h2>
-    <p><strong th:text="#{contact.phone}">PHONE:</strong> (123) 456-7890</p>
-    <p><strong th:text="#{contact.email}">EMAIL:</strong> hello@reallygreatsite.com</p>
+    <p>
+        <strong th:text="#{contact.phoneLabel}">PHONE:</strong>
+        <span th:text="#{contact.phoneValue}">(123) 456-7890</span>
+    </p>
+    <p>
+        <strong th:text="#{contact.emailLabel}">EMAIL:</strong>
+        <span th:text="#{contact.emailValue}">hello@reallygreatsite.com</span>
+    </p>
     <div class="social-icons">
-        <a href="#">📷</a>
-        <a href="#">🌐</a>
-        <a href="#">📍</a>
-        <a href="#">📘</a>
+        <a href="#" th:text="#{contact.social.instagram}">📷</a>
+        <a href="#" th:text="#{contact.social.website}">🌐</a>
+        <a href="#" th:text="#{contact.social.location}">📍</a>
+        <a href="#" th:text="#{contact.social.facebook}">📘</a>
     </div>
 </section>
 

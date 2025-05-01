@@ -1,48 +1,71 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- page title -->
     <title th:text="#{addBike.title}">Add New Bike</title>
 
+    <!-- CSS -->
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" th:href="@{/css/bikes/bike-add.css}">
     <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/general/footer.css}">
 
+    <!-- JS -->
     <script src="/js/components/footer.js" defer></script>
     <script src="/js/components/navbar.js" defer></script>
-    <script src="/js/features/bikes/bike-selection.js" type="module" defer></script>
+    <script src="/js/features/bikes/bike-selection.js"  type="module" defer></script>
     <script src="/js/features/customer-bikes/customer-bike-add.js" type="module" defer></script>
 </head>
+
 <body th:attr="data-customer-id=${customer.uuid}">
-
+<!-- ─────────────────────  NAVBAR  ───────────────────── -->
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
-<div>
-    <h2 class="mb-4" th:text="#{addBike.title}">Add a Bike</h2>
-    <form id="bikeForm" class="mb-4">
 
+<!-- ─────────────────────  PAGE CONTENT  ───────────────────── -->
+<div class="container my-5">
+    <h2 class="mb-4" th:text="#{addBike.title}">Add a Bike</h2>
+
+    <form id="bikeForm" class="mb-4">
+        <!-- Bike-model selector -->
         <div class="mb-3">
             <label for="bikeModel" class="form-label" th:text="#{addBike.bikeModel}">Bike Model:</label>
             <select id="bikeModel" name="bikeModel" class="form-select" required>
-                <option value="">Select a model</option>
+                <!-- placeholder option -->
+                <option value="" th:text="#{bikeAdd.form.select.bike_model.placeholder}">Select a model</option>
             </select>
         </div>
 
+        <!-- Bike name -->
         <div class="mb-3">
             <label for="bikeName" class="form-label" th:text="#{addBike.bikeName}">Bike Name:</label>
-            <input type="text" id="bikeName" name="bikeName" class="form-control" required>
+            <input type="text"
+                   id="bikeName"
+                   name="bikeName"
+                   class="form-control"
+                   th:placeholder="#{addBike.bikeName}"
+                   required>
         </div>
 
+        <!-- Frame number -->
         <div class="mb-3">
             <label for="frameNumber" class="form-label" th:text="#{addBike.frameNumber}">Frame Number:</label>
-            <input type="text" id="frameNumber" name="frameNumber" class="form-control" required>
+            <input type="text"
+                   id="frameNumber"
+                   name="frameNumber"
+                   class="form-control"
+                   th:placeholder="#{addBike.frameNumber}"
+                   required>
         </div>
 
+        <!-- Bike size -->
         <div class="mb-3">
             <label for="bikeSize" class="form-label" th:text="#{addBike.bikeSize}">Bike Size:</label>
             <select id="bikeSize" name="bikeSize" class="form-select" required>
+                <!-- Abbreviations are language-independent -->
                 <option value="XS">XS</option>
                 <option value="S">S</option>
                 <option value="M">M</option>
@@ -52,10 +75,16 @@
             </select>
         </div>
 
-        <button type="submit" class="btn btn-primary" th:text="#{addBike.addBike}">Add Bike</button>
+        <!-- Submit -->
+        <button type="submit"
+                class="btn btn-primary"
+                th:text="#{bikeAdd.form.button.add_bike_model}">
+            Add Bike
+        </button>
     </form>
 </div>
 
+<!-- ─────────────────────  FOOTER  ───────────────────── -->
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>
 </html>
