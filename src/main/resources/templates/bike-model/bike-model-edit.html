@@ -46,14 +46,14 @@
 
         <div class="mb-3">
             <label for="motorModel" class="form-label">Motor:</label>
-            <select id="motorModel" name="motorModel" class="form-select" th:attr="data-motor-id=${bike.motorUuid()}" required>
+            <select id="motorModel" name="motorModel" class="form-select" th:attr="data-motor-id=${bike.motorId()}" required>
                 <option value="">Select a Motor</option>
             </select>
         </div>
 
         <div class="mb-3">
             <label for="gearSystem" class="form-label">Gear System:</label>
-            <select id="gearSystem" name="gearSystem" class="form-select" th:attr="data-selected-gear-system-id=${bike.gearSystemUuid()}" required>
+            <select id="gearSystem" name="gearSystem" class="form-select" th:attr="data-selected-gear-system-id=${bike.gearSystemId()}" required>
                 <option value="">Select a Gear System</option>
             </select>
         </div>

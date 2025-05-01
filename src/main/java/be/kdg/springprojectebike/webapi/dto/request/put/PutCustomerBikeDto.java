@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.webapi.dto.request;
+package be.kdg.springprojectebike.webapi.dto.request.put;
 
 import be.kdg.springprojectebike.domain.bike.enums.BikeSize;
 

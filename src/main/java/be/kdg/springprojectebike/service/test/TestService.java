@@ -10,7 +10,7 @@ import be.kdg.springprojectebike.repository.test.*;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.util.QRCodeService;
-import be.kdg.springprojectebike.webapi.dto.request.AddTestDto;
+import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;

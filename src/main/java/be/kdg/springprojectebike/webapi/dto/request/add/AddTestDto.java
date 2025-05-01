@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.webapi.dto.request;
+package be.kdg.springprojectebike.webapi.dto.request.add;
 
 import java.util.List;
 import java.util.UUID;
