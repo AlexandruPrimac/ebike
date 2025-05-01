@@ -1,26 +1,34 @@
+let testId;
+
 document.addEventListener('DOMContentLoaded', function() {
-    const testId = document.getElementById('testId').value;
+    testId = document.getElementById('testId')?.value;
 
-
-    document.querySelectorAll('[id^="startbtn-"]').forEach(button => {
-
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            const planedTestId = this.id.replace('startbtn-', '');
-            const testName = this.closest('tr').querySelector('td:first-child').textContent.trim();
-
-            if (confirm(`Are you sure you want to start the test: ${testName}?`)) {
-                startPlannedTest(this, planedTestId, testId);
-            }
-        });
-    });
+    setupEventDelegation();
 });
 
-async function startPlannedTest(button, planedTestId, testId) {
-    try {
-        console.log('Starting test with UUID:', planedTestId);
+function setupEventDelegation() {
+    document.addEventListener('click', function(e) {
+        const button = e.target.closest('[id^="startbtn-"]');
 
-        const response = await fetch(`/api/test-bench/${planedTestId}`, {
+        if (button) {
+            e.preventDefault();
+            const plannedTestId = button.id.replace('startbtn-', '');
+            const testName = button.closest('tr').querySelector('td:first-child').textContent.trim();
+
+            console.log("Clicked Button with ID:", plannedTestId);
+
+            if (confirm(`Are you sure you want to start the test: ${testName}?`)) {
+                startPlannedTest(button, plannedTestId, testId);
+            }
+        }
+    });
+}
+
+async function startPlannedTest(button, plannedTestId, testId) {
+    try {
+        console.log('Starting test with UUID:', plannedTestId);
+
+        const response = await fetch(`/api/test-bench/${plannedTestId}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -37,6 +45,7 @@ async function startPlannedTest(button, planedTestId, testId) {
 
         const result = await response.json();
         console.log('Test started successfully:', result);
+
         fetch(`/technician/tests/${testId}/reload`)
             .then(response => response.text())
             .then(html => {
@@ -47,9 +56,7 @@ async function startPlannedTest(button, planedTestId, testId) {
 
     } catch (error) {
         console.error('Test Error:', error);
-
         alert(`Failed to start test: ${error.message}`);
-
         throw error;
     }
 }

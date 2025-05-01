@@ -9,31 +9,67 @@ import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.util.UnitMapper;
 import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvException;
-import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.awt.*;
 import java.io.IOException;
 import java.io.StringReader;
 import java.time.Instant;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
+
+/**
+ * Service class for handling test operations including completion checks and CSV data processing.
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class DataCollectionService {
     private final DataFrameRepository dataFrameRepository;
     private final TestPlannedTestRepository testPlannedTestRepository;
+    private final TestRepository testRepository;
 
+
+    /**
+     * Checks if all planned tests for a given test UUID are completed and updates the test status accordingly.
+     *
+     * @param testUuid The UUID of the test to check
+     * @throws IllegalArgumentException if the test is not found
+     */
+    @Transactional
+    public void checkCompleteTest(UUID testUuid) {
+        Test test = testRepository.findById(testUuid)
+                .orElseThrow(() -> new IllegalArgumentException("Test not found"));
+
+        log.info("Check complete test with uuid {}", testUuid);
+
+        List<TestPlannedTest> testPlannedTests = testPlannedTestRepository.findTestPlannedTestsByTest(test);
+
+        if(allPlannedTestCompleted(testPlannedTests)){
+            log.info("All planned tests completed");
+            test.setTestStatus(TestStatus.COMPLETED);
+            testRepository.save(test);
+        }
+    }
+
+    /**
+     * Processes CSV data for a planned test and creates corresponding data frames and data points.
+     *
+     * @param csvContent The CSV content as a string
+     * @param plannedTestUuid The UUID of the planned test
+     * @param testUuid The UUID of the parent test
+     * @throws IOException if there's an error reading the CSV
+     * @throws CsvException if there's an error parsing the CSV
+     * @throws IllegalArgumentException if the planned test is not found or data is invalid
+     */
     public void processCSVData(String csvContent, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException {
         TestPlannedTest testPlannedTest = testPlannedTestRepository.findById(plannedTestUuid)
-                .orElseThrow(() -> new IllegalArgumentException("Test not found"));
+                .orElseThrow(() -> new IllegalArgumentException("TestPlannedTest not found"));
 
         CSVReader reader = new CSVReader(new StringReader(csvContent));
         List<String[]> rows = reader.readAll();
@@ -57,8 +93,20 @@ public class DataCollectionService {
 
         dataFrameRepository.saveAll(savedFrames);
 
+        //Complete Tests
+        checkCompleteTest(testUuid);
+
     }
 
+    /**
+     * Creates a DataFrame from a CSV row with associated data points.
+     *
+     * @param headers The column headers from the CSV
+     * @param values The row values from the CSV
+     * @param testPlannedTest The associated planned test
+     * @return The created DataFrame
+     * @throws IllegalArgumentException if headers/values length mismatch or invalid data
+     */
     private DataFrame createDataFrameFromCSVRow(String[] headers, String[] values, TestPlannedTest testPlannedTest) {
         if (headers.length != values.length) {
             throw new IllegalArgumentException("Headers and values must have the same length");
@@ -83,6 +131,14 @@ public class DataCollectionService {
         return dataFrame;
     }
 
+    /**
+     * Creates a DataPoint from a header-value pair.
+     *
+     * @param header The data point name/header
+     * @param value The data point value as string
+     * @return The created DataPoint
+     * @throws IllegalArgumentException if value is neither boolean nor numeric
+     */
     private DataPoint createDataPoint(String header, String value) {
         DataPoint dataPoint = new DataPoint();
         dataPoint.setName(header);
@@ -91,8 +147,7 @@ public class DataCollectionService {
         if (value.equalsIgnoreCase("true") || value.equalsIgnoreCase("false")) {
             dataPoint.setBoolValue(Boolean.parseBoolean(value));
             dataPoint.setValue(null);
-        }
-        else {
+        } else {
             try {
                 dataPoint.setValue(Double.parseDouble(value));
                 dataPoint.setBoolValue(null);
@@ -105,4 +160,25 @@ public class DataCollectionService {
 
         return dataPoint;
     }
+
+    /**
+     * Checks if all planned tests in the list are completed.
+     *
+     * @param testPlannedTests List of planned tests to check
+     * @return true if all tests are completed, false otherwise
+     */
+    private boolean allPlannedTestCompleted(List<TestPlannedTest> testPlannedTests) {
+        if (testPlannedTests.isEmpty()) {
+            log.debug("No planned tests found.");
+            return false;
+        }
+
+        boolean allCompleted = testPlannedTests.stream()
+                .allMatch(test -> test.getStatus() == PlannedTestStatus.COMPLETED);
+
+        log.debug("Checked {} planned tests: all completed = {}", testPlannedTests.size(), allCompleted);
+
+        return allCompleted;
+    }
+
 }

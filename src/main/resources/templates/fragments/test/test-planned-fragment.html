@@ -34,12 +34,14 @@
                                   th:text="${pTest.testStatus.getDisplayName()}"></span>
                         </td>
                         <td>
-                            <button th:id="'startbtn-' + ${pTest.uuid}" class="btn btn-sm btn-primary" th:if="${#strings.trim(pTest.testStatus) == 'NOT_STARTED'}">
+                            <button th:id="'startbtn-' + ${pTest.uuid}"
+                                    class="btn btn-sm btn-primary"
+                                    th:attr="hidden=${not (#strings.trim(pTest.testStatus) == 'NOT_STARTED' and #strings.trim(test.testStatus) == 'TESTING')}">
                                 Start Test
                             </button>
                         </td>
                         <td style="display:none;">
-                            <input type="hidden" class="test-uuid" th:value="${pTest.uuid}" />
+                            <input type="hidden" class="test-uuid" th:value="${pTest.uuid}"/>
                             <div th:id="'test-row-' + ${pTest.uuid}"></div>
                         </td>
                     </tr>

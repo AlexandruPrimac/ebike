@@ -19,6 +19,10 @@ import org.springframework.web.reactive.function.client.WebClient;
 import java.io.IOException;
 import java.util.UUID;
 
+/**
+ * Service for managing interactions with the test bench system.
+ * Handles test initialization, status monitoring, and data collection.
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -29,13 +33,20 @@ public class TestBenchService {
     private final TestPlannedTestRepository testPlannedTestRepository;
     private final DataCollectionService dataCollectionService;
 
+    /**
+     * Sends a POST request to initiate a test on the test bench system.
+     *
+     * @param plannedTestUuid UUID of the planned test to execute
+     * @return The updated TestPlannedTest entity
+     * @throws IllegalArgumentException if the planned test is not found
+     */
     public TestPlannedTest sendPostRequest(UUID plannedTestUuid) {
         TestPlannedTest testPlannedTest = testPlannedTestRepository.findById(plannedTestUuid)
                 .orElseThrow(() -> new IllegalArgumentException("Test Planned Test not found"));
 
         TestBenchDto dto = testBenchMapper.toDto(testPlannedTest);
 
-        log.error(dto.toString());
+        log.debug(dto.toString());
 
         String response = webClient.post()
                 .uri("/api/test")
@@ -44,13 +55,19 @@ public class TestBenchService {
                 .bodyToMono(String.class)
                 .block();
 
-        log.info("API Response: {}", response);
+        log.debug("API Response: {}", response);
         updateTestPlannedTestFromResponse(testPlannedTest, response);
 
         return testPlannedTest;
     }
 
-
+    /**
+     * Retrieves the current status of a test from the test bench system.
+     *
+     * @param plannedTestUuid UUID of the planned test to check
+     * @return The updated TestPlannedTest entity
+     * @throws IllegalArgumentException if the planned test is not found
+     */
     public TestPlannedTest getTestStatus(UUID plannedTestUuid) {
         TestPlannedTest testPlannedTest = testPlannedTestRepository.findById(plannedTestUuid)
                 .orElseThrow(() -> new IllegalArgumentException("Test Planned Test not found"));
@@ -67,13 +84,20 @@ public class TestBenchService {
                 .bodyToMono(String.class)
                 .block();
 
-        log.info("API Response: {}", response);
+        log.debug("API Response: {}", response);
 
         updateTestPlannedTestFromResponse(testPlannedTest, response);
 
         return testPlannedTest;
     }
 
+    /**
+     * Updates a TestPlannedTest entity based on API response data.
+     *
+     * @param testPlannedTest The test entity to update
+     * @param response The raw JSON response from the test bench API
+     * @throws RuntimeException if there are parsing or processing errors
+     */
     private void updateTestPlannedTestFromResponse(TestPlannedTest testPlannedTest, String response) {
         ObjectMapper objectMapper = new ObjectMapper();
         try {
@@ -81,11 +105,14 @@ public class TestBenchService {
             String id = jsonNode.get("id").asText();
             String state = jsonNode.get("state").asText();
 
-            log.info("Extracted id: {}", id);
-            log.info("Extracted state: {}", state);
+            log.debug("Extracted id: {}", id);
+            log.debug("Extracted state: {}", state);
 
             testPlannedTest.setApiTestUuid(UUID.fromString(id));
             testPlannedTest.setStatus("COMPLETED".equals(state) ? PlannedTestStatus.COMPLETED : PlannedTestStatus.STARTED);
+
+            //Update Status
+            testPlannedTestRepository.save(testPlannedTest);
 
             if(testPlannedTest.getStatus() == PlannedTestStatus.COMPLETED){
                 getTestBenchCSV(testPlannedTest.getApiTestUuid(), testPlannedTest.getUuid(), testPlannedTest.getTest().getUuid());
@@ -99,7 +126,16 @@ public class TestBenchService {
         }
     }
 
-    private void getTestBenchCSV(UUID apiTestUuid, UUID plannestTestUuid, UUID testUuid) throws IOException, CsvException {
+    /**
+     * Retrieves CSV test report data from the test bench system and processes it.
+     *
+     * @param apiTestUuid UUID of the test in the external system
+     * @param plannedTestUuid UUID of the local planned test
+     * @param testUuid UUID of the parent test
+     * @throws IOException if there are communication errors
+     * @throws CsvException if there are CSV parsing errors
+     */
+    private void getTestBenchCSV(UUID apiTestUuid, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException {
 
         String csvContent = webClient.get()
                 .uri("/api/test/" + apiTestUuid + "/report")
@@ -107,12 +143,7 @@ public class TestBenchService {
                 .bodyToMono(String.class)
                 .block();
 
-        dataCollectionService.processCSVData(csvContent, plannestTestUuid, testUuid);
-
-//
-//        for (String[] row : rows) {
-//            log.info(Arrays.toString(row));
-//        }
+        dataCollectionService.processCSVData(csvContent, plannedTestUuid, testUuid);
     }
 
 }
