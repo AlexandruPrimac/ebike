@@ -2,16 +2,33 @@
     <!-- User Filter Controls -->
     <div id="userFilterControls" class="mb-4">
         <div class="btn-group">
-            <button class="btn btn-gradient" onclick="fetchUsers('users')" th:text="#{userTable.all}">ALL</button>
-            <button class="btn btn-gradient" th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN')}" onclick="fetchUsers('super-admins')" th:text="#{userTable.superAdmins}">SuperAdmins</button>
-            <button class="btn btn-gradient" th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN') or #strings.equals(role, 'ROLE_ADMIN')}" onclick="fetchUsers('admins')" th:text="#{userTable.admins}">Admins</button>
-            <button class="btn btn-gradient" th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN') or #strings.equals(role, 'ROLE_ADMIN') or #strings.equals(role, 'ROLE_TECHNICIAN')}" onclick="fetchUsers('technicians')" th:text="#{userTable.technicians}">Technicians</button>
-            <button class="btn btn-gradient" onclick="fetchUsers('customers')" th:text="#{userTable.customers}">Customers</button>
+            <button class="btn btn-gradient"
+                    onclick="fetchUsers('users')"
+                    th:text="#{userTable.all}">ALL</button>
+            <button class="btn btn-gradient"
+                    th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN')}"
+                    onclick="fetchUsers('super-admins')"
+                    th:text="#{userTable.superAdmins}">SuperAdmins</button>
+            <button class="btn btn-gradient"
+                    th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN') or #strings.equals(role, 'ROLE_ADMIN')}"
+                    onclick="fetchUsers('admins')"
+                    th:text="#{userTable.admins}">Admins</button>
+            <button class="btn btn-gradient"
+                    th:if="${#strings.equals(role, 'ROLE_SUPER_ADMIN') or #strings.equals(role, 'ROLE_ADMIN') or #strings.equals(role, 'ROLE_TECHNICIAN')}"
+                    onclick="fetchUsers('technicians')"
+                    th:text="#{userTable.technicians}">Technicians</button>
+            <button class="btn btn-gradient"
+                    onclick="fetchUsers('customers')"
+                    th:text="#{userTable.customers}">Customers</button>
         </div>
 
         <!-- Search Input -->
-        <input type="text" id="searchInput" class="form-control mt-3" placeholder="Search by email..." onkeyup="filterTable()"
-               style="border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);" th:placeholder="#{userTable.search_placeholder}"/>
+        <input type="text"
+               id="searchInput"
+               class="form-control mt-3"
+               th:placeholder="#{userTable.search_placeholder}"
+               onkeyup="filterTable()"
+               style="border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);"/>
     </div>
 
     <!-- User Table -->
