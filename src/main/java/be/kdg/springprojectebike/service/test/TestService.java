@@ -2,6 +2,7 @@ package be.kdg.springprojectebike.service.test;
 
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.test.*;
+import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
@@ -11,8 +12,8 @@ import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,10 +22,13 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+/**
+ * Service class for managing test operations including retrieval, filtering, and status transitions.
+ */
+@Slf4j
+@RequiredArgsConstructor
 @Service
 public class TestService {
-
-    private final static Logger LOGGER = LoggerFactory.getLogger(TestService.class);
 
     private final TestRepository testRepository;
     private final TechnicianRepository technicianRepository;
@@ -35,30 +39,24 @@ public class TestService {
     private final TestCheckRepository testCheckRepository;
     private final QRCodeService qrCodeService;
 
-    public TestService(TestRepository testRepository, TechnicianRepository technicianRepository, CustomerBikeRepository customerBikeRepository, PlannedTestRepository plannedTestRepository, TestPlannedTestRepository testPlannedTestRepository, CheckRepository checkRepository, TestCheckRepository testCheckRepository, QRCodeService qrCodeService) {
-        this.testRepository = testRepository;
-        this.technicianRepository = technicianRepository;
-        this.customerBikeRepository = customerBikeRepository;
-        this.plannedTestRepository = plannedTestRepository;
-        this.testPlannedTestRepository = testPlannedTestRepository;
-        this.checkRepository = checkRepository;
-        this.testCheckRepository = testCheckRepository;
-        this.qrCodeService = qrCodeService;
-    }
-
-    public Test createTest(AddTestDto AddTestDto, UUID technicianId) {
+    /**
+     * Creates a new test with all associated entities and generates a QR code for it.
+     *
+     * @param addTestDto DTO containing the necessary information to create a test
+     *                   (bike ID and list of planned test IDs)
+     * @return The newly created Test entity with all associations
+     * @throws IllegalArgumentException if the specified bike is not found
+     */
+    public Test createTest(AddTestDto addTestDto) {
 
         // Fetch the technician and bike
-        Technician technician = technicianRepository.findById(technicianId)
-                .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
-        CustomerBike bike = customerBikeRepository.findById(AddTestDto.bikeId())
+        CustomerBike bike = customerBikeRepository.findById(addTestDto.bikeId())
                 .orElseThrow(() -> new IllegalArgumentException("Bike not found"));
 
         // Create a new Test object
         Test test = new Test();
-        test.setTechnician(technician);
         test.setCustomerBike(bike);
-        test.setTestStatus(TestStatus.NOT_STARTED);
+        test.setTestStatus(TestStatus.NOT_ASSIGNED);
 
         // Save the main test to generate the UUID
         test = testRepository.save(test);
@@ -67,12 +65,12 @@ public class TestService {
         test.setQrCodeFilePath(qrCodeService.saveQRCode(test.getUuid()));
 
         // Fetch PlannedTests by UUID
-        List<PlannedTest> plannedTests = plannedTestRepository.findAllById(AddTestDto.plannedTestIds());
+        List<PlannedTest> plannedTests = plannedTestRepository.findAllById(addTestDto.plannedTestIds());
 
         Test finalTest = test;
 
         List<TestPlannedTest> testPlannedTests = plannedTests.stream()
-                .map(plannedTest -> new TestPlannedTest(finalTest, plannedTest))
+                .map(plannedTest -> new TestPlannedTest(finalTest, plannedTest, PlannedTestStatus.NOT_STARTED))
                 .collect(Collectors.toList());
 
         // Save TestPlannedTests
@@ -93,16 +91,54 @@ public class TestService {
         return test;
     }
 
+    /**
+     * Method to assign a technician to a test
+     *
+     * @param testId the UUID of the test
+     * @param technicianId the UUID of the technician
+     * @return the updated Test
+     */
+    @Transactional
+    public Test assignTechnicianToTest(UUID testId, UUID technicianId) {
+
+        //Fetch Technician & Test
+        Technician technician = technicianRepository.findById(technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
+
+        Test test = getTestById(testId);
+
+        //Set Technician
+        test.setTechnician(technician);
+
+        //Update Status to NOT_STARTED
+        test.setTestStatus(TestStatus.NOT_STARTED);
+
+        //Save Test after updating technician
+        testRepository.save(test);
+
+        return test;
+    }
 
 
+    /**
+     * Finds a test by its UUID.
+     *
+     * @param uuid The UUID of the test to find
+     * @return Optional containing the test if found, empty otherwise
+     */
     public Optional<Test> findTestByUuid(UUID uuid) {
         return testRepository.findById(uuid);
     }
 
 
+    /**
+     * Retrieves all tests from the repository.
+     *
+     * @return List of all tests with logging of the count
+     */
     public List<Test> findAllTests() {
         List<Test> tests = testRepository.findAll();
-        LOGGER.info("Found {} tests", tests.size());
+        log.info("Found {} tests", tests.size());
         return tests;
     }
 
@@ -116,11 +152,18 @@ public class TestService {
         test.getPlannedTests().size();
         test.getTestChecks().size();
 
-        System.out.println("LOOK: " + test.getTestChecks().size());
-
         return test;
     }
 
+    /**
+     * Gets tests associated with a customer bike, filtered by user role.
+     * Customers can only see completed tests, while other roles see all tests.
+     *
+     * @param customerBikeId The UUID of the customer bike
+     * @param userDetails The authenticated user's details
+     * @return Filtered list of tests based on user role
+     * @throws NotFoundException if the customer bike is not found
+     */
     public List<Test> getTestsByCustomerBikeId(UUID customerBikeId, CustomUserDetails userDetails) {
 
         String currentUserRole = userDetails.getAuthorities().iterator().next().getAuthority();
@@ -140,6 +183,17 @@ public class TestService {
                 .toList();
     }
 
+    /**
+     * Advances the test to its next status in the workflow.
+     *
+     * Workflow progression: NOT_ASSIGNED → NOT_STARTED → PRE_TEST → TESTING → COMPLETED
+     *
+     * @param id The UUID of the test to update
+     * @return The new test status
+     * @throws IllegalArgumentException if the test is not found
+     * @throws IllegalStateException if the test is already completed or has an unknown status
+     * @Transactional Ensures atomic status update
+     */
     @Transactional
     public TestStatus nextStatus(UUID id) {
         Test test = getTestById(id);
@@ -149,6 +203,8 @@ public class TestService {
         }
 
         switch (test.getTestStatus()) {
+            case NOT_ASSIGNED:
+                test.setTestStatus(TestStatus.NOT_STARTED);
             case NOT_STARTED:
                 test.setTestStatus(TestStatus.PRE_TEST);
                 break;
@@ -168,7 +224,5 @@ public class TestService {
 
         return test.getTestStatus();
     }
-
-
 
 }

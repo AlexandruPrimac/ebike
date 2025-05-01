@@ -1,0 +1,15 @@
+@api_key= 617fd393-a778-415d-998c-7e27e3624afc
+
+### Create a new stress test
+POST https://testbench.raoul.dev/api/test
+Content-Type: application/json
+X-Api-Key: {{api_key}}
+
+{
+  "type": "STRESS",
+  "batteryCapacity": 500,
+  "maxSupport": 340,
+  "enginePowerMax": 600,
+  "enginePowerNominal": 250,
+  "engineTorque": 85
+}
