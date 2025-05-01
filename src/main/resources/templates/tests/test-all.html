@@ -24,17 +24,6 @@
 <div class="container mt-5">
     <h1 class="text-center mb-4">Tests</h1>
 
-    <div class="mb-4 text-center">
-        <!-- Admin dashboard links -->
-        <div sec:authorize="hasRole('ADMIN')">
-            <a th:href="@{/admin/dashboard}" class="btn btn-primary mx-2">Back to Dashboard</a>
-        </div>
-
-        <div sec:authorize="hasRole('SUPER_ADMIN')">
-            <a th:href="@{/super-admin/dashboard}" class="btn btn-primary mx-2">Back to Dashboard</a>
-        </div>
-    </div>
-
     <div th:replace="~{fragments/all-tests-fragment}"></div>
 
 </div>

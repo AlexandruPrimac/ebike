@@ -54,6 +54,20 @@
                             <span class="nav-text">Accounts</span>
                         </a>
                     </div>
+                    <div sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{/admin/bikes}" class="nav-item" title="View Bike Models">
+                            <i class="fas fa-bicycle"></i>
+                            <span class="nav-text">View Bike Models</span>
+                        </a>
+                        <a th:href="@{/admin/tests}" class="nav-item" title="View Tests">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span class="nav-text">View Tests</span>
+                        </a>
+                        <a th:href="@{/admin/accounts}" class="nav-item" title="Accounts Management">
+                            <i class="fas fa-users-cog"></i>
+                            <span class="nav-text">Accounts</span>
+                        </a>
+                    </div>
                 </div>
 
                 <div class="sidebar-footer">
