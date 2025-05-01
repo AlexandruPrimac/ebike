@@ -1,15 +1,3 @@
-/* Footer Styles to Match Navbar */
-/*.footer {*/
-/*    position: relative;*/
-/*    background: rgba(255, 255, 255, 0.8);*/
-/*    backdrop-filter: blur(8px);*/
-/*    -webkit-backdrop-filter: blur(8px);*/
-/*    border-top: 1px solid rgba(255, 255, 255, 0.3);*/
-/*    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.1);*/
-/*    padding: 1.5rem 0;*/
-/*    z-index: 800;*/
-/*}*/
-
 body {
     min-height: 100vh;
     position: relative;
