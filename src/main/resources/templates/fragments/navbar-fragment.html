@@ -33,11 +33,11 @@
                         </a>
                     </div>
                     <div sec:authorize="hasRole('TECHNICIAN')">
-                        <a th:href="@{/technician/bike-models}" class="nav-item" title="View Bike Models">
+                        <a th:href="@{/technician/bikes}" class="nav-item" title="View Bike Models">
                             <i class="fas fa-bicycle"></i>
                             <span class="nav-text">View Bike Models</span>
                         </a>
-                        <a th:href="@{/technician/add-bike-model}" class="nav-item" title="Add Bike Model">
+                        <a th:href="@{/technician/bikes/add}" class="nav-item" title="Add Bike Model">
                             <i class="fas fa-plus-circle"></i>
                             <span class="nav-text">Add Bike Model</span>
                         </a>
@@ -45,7 +45,7 @@
                             <i class="fas fa-clipboard-list"></i>
                             <span class="nav-text">View Tests</span>
                         </a>
-                        <a th:href="@{/technician/create-test}" class="nav-item" title="Create Test">
+                        <a th:href="@{/technician/tests/create}" class="nav-item" title="Create Test">
                             <i class="fas fa-vials"></i>
                             <span class="nav-text">Create Test</span>
                         </a>

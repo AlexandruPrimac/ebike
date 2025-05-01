@@ -22,8 +22,8 @@
 }
 
 body {
+    padding-top: 150px;
     background-color: #f8f9fa;
-    padding-top: var(--topbar-height);
     padding-left: var(--sidebar-width);
 }
 
