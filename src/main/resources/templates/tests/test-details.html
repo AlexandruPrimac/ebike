@@ -10,12 +10,12 @@
     <h2 class="mb-4">Test Details</h2>
 
     <!-- QR Code Section -->
-    <div class="card mt-3" th:if="${test.getQrCodeFilePath() != null}">
+    <div class="card mt-3" th:if="${test.qrCodeFilePath() != null}">
         <div class="card-header">
             QR Code
         </div>
         <div class="card-body">
-            <img th:src="@{'/api/tests/' + ${test.uuid} + '/qrcode'}"
+            <img th:src="@{'/api/tests/' + ${test.uuid()} + '/qrcode'}"
                  alt="QR Code"
                  class="img-fluid" />
         </div>
@@ -30,26 +30,26 @@
                 <tbody>
                 <tr>
                     <th scope="row">Test UUID:</th>
-                    <td th:text="${test != null ? test.uuid : 'N/A'}"></td>
+                    <td th:text="${test != null ? test.uuid() : 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Test Status:</th>
-                    <td th:text="${test != null ? test.testStatus : 'N/A'}"></td>
+                    <td th:text="${test != null ? test.testStatus() : 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Score:</th>
-                    <td th:text="${test != null && test.score != null ? test.score.score : 'N/A'}"></td>
+                    <td th:text="${score != null ? score.score() : 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Grade:</th>
-                    <td th:text="${test != null && test.score != null ? test.score.grade : 'N/A'}"></td>
+                    <td th:text="${score != null ? score.grade() : 'N/A'}"></td>
                 </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="card mt-3">
+    <div class="card mt-3" th:if="${location != null}">
         <div class="card-header">
             Location
         </div>
@@ -58,30 +58,30 @@
                 <tbody>
                 <tr>
                     <th scope="row">Workshop Name:</th>
-                    <td th:text="${test != null && test.location != null ? test.location.workshopName : 'N/A'}"></td>
+                    <td th:text="${location.workshopName() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Address:</th>
-                    <td th:text="${test != null && test.location != null ? test.location.address : 'N/A'}"></td>
+                    <td th:text="${location.address() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">City:</th>
-                    <td th:text="${test != null && test.location != null ? test.location.city : 'N/A'}"></td>
+                    <td th:text="${location.city() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Country:</th>
-                    <td th:text="${test != null && test.location != null ? test.location.country : 'N/A'}"></td>
+                    <td th:text="${location.country() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Postal Code:</th>
-                    <td th:text="${test != null && test.location != null ? test.location.postalCode : 'N/A'}"></td>
+                    <td th:text="${location.postalCode() ?: 'N/A'}"></td>
                 </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="card mt-3">
+    <div class="card mt-3" th:if="${technician != null}">
         <div class="card-header">
             Technician
         </div>
@@ -90,7 +90,7 @@
                 <tbody>
                 <tr>
                     <th scope="row">Technician Name:</th>
-                    <td th:text="${test != null && test.technician != null ? test.technician.getFirstName() + ' ' + test.technician.getLastName() : 'N/A'}"></td>
+                    <td th:text="${technician.getFullName()}"></td>
                 </tr>
                 </tbody>
             </table>
@@ -106,26 +106,26 @@
                 <tbody>
                 <tr>
                     <th scope="row">Frame Number:</th>
-                    <td th:text="${test != null && test.customerBike != null ? test.customerBike.frameNumber : 'N/A'}"></td>
+                    <td th:text="${customerBike.frameNumber() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Bike Name:</th>
-                    <td th:text="${test != null && test.customerBike != null ? test.customerBike.bikeName : 'N/A'}"></td>
+                    <td th:text="${customerBike.bikeName() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Bike Size:</th>
-                    <td th:text="${test != null && test.customerBike != null ? test.customerBike.bikeSize : 'N/A'}"></td>
+                    <td th:text="${customerBike.bikeSize() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Odometer Reading:</th>
-                    <td th:text="${test != null && test.customerBike != null ? test.customerBike.odometerReading : 'N/A'}"></td>
+                    <td th:text="${customerBike.odometerReading() ?: 'N/A'}"></td>
                 </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="card mt-3">
+    <div class="card mt-3" th:if="${battery != null}">
         <div class="card-header">
             Bike Battery
         </div>
@@ -134,22 +134,22 @@
                 <tbody>
                 <tr>
                     <th scope="row">Capacity:</th>
-                    <td th:text="${test != null && test.customerBike.battery.capacity != null ? test.customerBike.battery.capacity : 'N/A'}"></td>
+                    <td th:text="${battery.capacity() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Health:</th>
-                    <td th:text="${test != null && test.customerBike.battery.health  != null ? test.customerBike.battery.health : 'N/A'}"></td>
+                    <td th:text="${battery.health() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Battery Health:</th>
-                    <td th:text="${test != null && test.customerBike.battery.batteryHealth  != null ? test.customerBike.battery.batteryHealth: 'N/A'}"></td>
+                    <td th:text="${battery.batteryHealth() ?: 'N/A'}"></td>
                 </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="card mt-3">
+    <div class="card mt-3" th:if="${motor != null}">
         <div class="card-header">
             Motor
         </div>
@@ -158,30 +158,28 @@
                 <tbody>
                 <tr>
                     <th scope="row">Motor Type:</th>
-                    <td th:text="${test.customerBike.bike.motor.motorType}"></td>
+                    <td th:text="${motor.motorType() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Max Assistance:</th>
-                    <td th:text="${test.customerBike.bike.motor.maxAssistance}"></td>
+                    <td th:text="${motor.maxAssistance() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Max Motor Power:</th>
-                    <td th:text="${test.customerBike.bike.motor.maxMotorPower}"></td>
+                    <td th:text="${motor.maxMotorPower() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Nominal Motor Power:</th>
-                    <td th:text="${test.customerBike.bike.motor.nominalMotorPower}"></td>
+                    <td th:text="${motor.nominalMotorPower() ?: 'N/A'}"></td>
                 </tr>
                 <tr>
                     <th scope="row">Motor Torque:</th>
-                    <td th:text="${test.customerBike.bike.motor.motorTorque}"></td>
+                    <td th:text="${motor.motorTorque() ?: 'N/A'}"></td>
                 </tr>
                 </tbody>
             </table>
         </div>
     </div>
-
-<!--    <a href="/technician/dashboard" class="btn btn-primary mt-4">Back to Dashboard</a>-->
 </div>
 </body>
 </html>

@@ -4,6 +4,7 @@ import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
+import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.domain.util.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
@@ -34,7 +35,6 @@ public class Test extends BaseEntity {
     @JoinColumn(name = "customer_bike_uuid")
     private CustomerBike customerBike;
 
-    //Not sure if im adding User or Technician here :)
     @ManyToOne
     @JoinColumn(name = "technician_uuid")
     private Technician technician;
