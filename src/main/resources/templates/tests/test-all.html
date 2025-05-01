@@ -5,44 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="#{testAll.page_title}">Tests</title>
 
-    <!-- Bootstrap CSS -->
+
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
-    <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/bikes/bike-details.css}">
+    <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/general/footer.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Font Awesome -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/js/features/tests/test-table.js" type="module" defer></script>
     <script src="/js/components/footer.js" defer></script>
     <script src="/js/components/navbar.js" defer></script>
 </head>
-
 <body>
 
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-5">
     <h1 class="text-center mb-4" th:text="#{testAll.page_title}">Tests</h1>
-
-    <div class="mb-4 text-center">
-        <!-- Technician dashboard links -->
-        <div sec:authorize="hasRole('TECHNICIAN')">
-            <a th:href="@{/technician/dashboard}" class="btn btn-primary mx-2">Back to Dashboard</a>
-            <a th:href="@{/technician/tests/create}" class="btn btn-primary mx-2">Create Test</a>
-        </div>
-
-        <!-- Admin dashboard links -->
-        <div sec:authorize="hasRole('ADMIN')">
-            <a th:href="@{/admin/dashboard}" class="btn btn-primary mx-2">Back to Dashboard</a>
-        </div>
-
-        <div sec:authorize="hasRole('SUPER_ADMIN')">
-            <a th:href="@{/super-admin/dashboard}" class="btn btn-primary mx-2">Back to Dashboard</a>
-        </div>
-    </div>
 
     <div th:replace="~{fragments/all-tests-fragment}"></div>
 

@@ -1,0 +1,65 @@
+.custom-navbar {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.custom-navbar .nav-link,
+.custom-navbar .navbar-brand {
+    color: white !important;
+    transition: color 0.3s ease;
+}
+
+/* On scroll - slightly transparent bg and dark text */
+.custom-navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.7); /* Reduced opacity */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.custom-navbar.scrolled .nav-link,
+.custom-navbar.scrolled .navbar-brand {
+    color: #212529 !important; /* Bootstrap default dark */
+}
+
+/* Center the nav links better visually */
+.navbar-nav.mx-auto {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Styling for navbar links */
+.custom-navbar .nav-link {
+    position: relative;
+    padding: 10px 15px;
+    transition: color 0.3s ease, transform 0.3s ease; /* Adding transform transition */
+}
+
+/* Hover effect: underline and color change */
+.custom-navbar .nav-link:hover {
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* Login button styling */
+.btn-login {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 25px;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background: linear-gradient(to right, #12002a, #1a0135);
+    box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
+}
+
+/* Responsive spacing */
+@media (max-width: 992px) {
+    .navbar-nav .nav-item {
+        margin-bottom: 0.5rem;
+    }
+}

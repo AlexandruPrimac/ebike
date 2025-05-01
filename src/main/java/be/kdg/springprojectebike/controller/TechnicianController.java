@@ -35,13 +35,9 @@ public class TechnicianController {
     private final TechnicianService technicianService;
     private final BikeService bikeService;
 
-    //Temp
-    private final BikeMapper bikeMapper;
-
-    public TechnicianController(TechnicianService technicianService, BikeService bikeService, BikeMapper bikeMapper) {
+    public TechnicianController(TechnicianService technicianService, BikeService bikeService) {
         this.technicianService = technicianService;
         this.bikeService = bikeService;
-        this.bikeMapper = bikeMapper;
     }
 
     @GetMapping("/dashboard")
@@ -94,6 +90,15 @@ public class TechnicianController {
         Bike bike = bikeService.findBikeById(id);
         modelAndView.addObject("bike", BikeViewModel.from(bike));
         modelAndView.addObject("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
+    }
+
+    @GetMapping("/accounts")
+    public ModelAndView viewAccounts(@AuthenticationPrincipal CustomUserDetails userDetails){
+        final ModelAndView modelAndView = new ModelAndView("accounts/manage-accounts-all");
+
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;

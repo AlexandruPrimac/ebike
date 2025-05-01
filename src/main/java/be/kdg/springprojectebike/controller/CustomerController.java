@@ -37,6 +37,16 @@ public class CustomerController {
         return modelAndView;
     }
 
+    @GetMapping("/bikes")
+    public ModelAndView customerBikes(@AuthenticationPrincipal CustomUserDetails userDetails, Model model){
+        final ModelAndView modelAndView = new ModelAndView("customer-bikes/customer-bikes-all");
+
+        modelAndView.addObject("profileEntity", CustomerViewModel.from(customerService.findCustomerById(userDetails.getId())));
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
+
+    }
     @GetMapping("/add-bike")
     public ModelAndView customerAddBike(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         final ModelAndView modelAndView = new ModelAndView("customer-bikes/customer-bike-add");
