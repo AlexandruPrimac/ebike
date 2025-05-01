@@ -35,13 +35,9 @@ public class TechnicianController {
     private final TechnicianService technicianService;
     private final BikeService bikeService;
 
-    //Temp
-    private final BikeMapper bikeMapper;
-
-    public TechnicianController(TechnicianService technicianService, BikeService bikeService, BikeMapper bikeMapper) {
+    public TechnicianController(TechnicianService technicianService, BikeService bikeService) {
         this.technicianService = technicianService;
         this.bikeService = bikeService;
-        this.bikeMapper = bikeMapper;
     }
 
     @GetMapping("/dashboard")

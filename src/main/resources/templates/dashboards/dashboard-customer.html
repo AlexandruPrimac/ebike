@@ -28,22 +28,6 @@
 
 <!-- PROFILE CARD -->
 <div th:replace="~{fragments/profile-card-fragment :: profileCard}"></div>
-
-<div class="container mt-5">
-    <h2 class="text-center"><span th:text="#{profile.your_bikes}"></span></h2>
-
-    <!-- Bikes Grid -->
-    <div class="row g-4" id="bikes-list">
-        <!-- Bikes will be dynamically loaded here -->
-    </div>
-</div>
-<br>
-<div class="text-center">
-    <button class="btn btn-primary mb-3" onclick="window.location.href='/customer/add-bike'">
-        <span th:text="#{profile.add_bike}"></span>
-    </button>
-</div>
-
 <script>
     const translations = {
         frameNumber: "[[#{bike.card.frame_number}]]",
@@ -52,7 +36,6 @@
         viewDetails: "[[#{bike.card.view_details}]]"
     };
 </script>
-
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>

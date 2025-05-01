@@ -29,7 +29,7 @@ export function handleBikeFormSubmission() {
 
             alert("Bike added successfully!");
             // Redirect to the customer dashboard
-            window.location.href = "/customer/dashboard";
+            window.location.href = "/customer/bikes";
         } catch (error) {
             console.error("Error:", error);
             alert("Error adding bike.");
