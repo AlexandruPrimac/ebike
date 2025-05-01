@@ -1,11 +1,13 @@
 package be.kdg.springprojectebike.domain.test;
 
+import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -20,6 +22,8 @@ public class TestPlannedTest {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
+    private UUID apiTestUuid;
+
     @ManyToOne
     @JoinColumn(name = "test_uuid")
     private Test test;
@@ -28,10 +32,15 @@ public class TestPlannedTest {
     @JoinColumn(name = "planned_test_uuid")
     private PlannedTest plannedTest;
 
-    private boolean testCompleted = false;
+    @Enumerated(EnumType.STRING)
+    private PlannedTestStatus status;
 
-    public TestPlannedTest(Test test, PlannedTest plannedTest) {
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "testPlannedTest")
+    private List<DataFrame> dataFrames;
+
+    public TestPlannedTest(Test test, PlannedTest plannedTest, PlannedTestStatus status) {
         this.test = test;
         this.plannedTest = plannedTest;
+        this.status = status;
     }
 }

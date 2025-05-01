@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.controller.viewmodel;
 
 import be.kdg.springprojectebike.domain.test.TestPlannedTest;
+import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestDuration;
 
 import java.util.List;
@@ -10,9 +11,10 @@ public record TestPlannedTestViewModel(
         UUID uuid,
         UUID testId,
         UUID plannedTestId,
+        UUID apiTestId,
         String testName,
         TestDuration testDuration,
-        Boolean testCompleted
+        PlannedTestStatus testStatus
 ) {
     public static TestPlannedTestViewModel from(TestPlannedTest testPlannedTest) {
         if (testPlannedTest == null) {
@@ -22,9 +24,10 @@ public record TestPlannedTestViewModel(
                 testPlannedTest.getUuid(),
                 testPlannedTest.getTest() != null ? testPlannedTest.getTest().getUuid() : null,
                 testPlannedTest.getPlannedTest() != null ? testPlannedTest.getPlannedTest().getUuid() : null,
+                testPlannedTest.getApiTestUuid() != null ? testPlannedTest.getApiTestUuid() : null,
                 testPlannedTest.getPlannedTest() != null ? testPlannedTest.getPlannedTest().getTestName() : null,
                 testPlannedTest.getPlannedTest() != null ? testPlannedTest.getPlannedTest().getTestDuration() : null,
-                testPlannedTest.isTestCompleted()
+                testPlannedTest.getStatus()
         );
     }
 

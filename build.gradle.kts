@@ -58,8 +58,14 @@ dependencies {
 	implementation("org.webjars:bootstrap:5.3.2")
 	implementation("org.webjars:webjars-locator-core:0.48")
 
+	// Webclient
+	implementation("org.springframework.boot:spring-boot-starter-webflux")
+
 	// JSON
 	implementation("com.google.code.gson:gson:2.10.1")
+
+	// OpenCSV
+	implementation("com.opencsv:opencsv:5.8")
 
 	// ZXing for QR Code generation
 	implementation("com.google.zxing:core:3.5.2")

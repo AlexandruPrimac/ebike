@@ -1,175 +1,35 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title th:text="#{testTechnician.page_title}">Test Technician Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Technician Page</title>
 
-  <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
-  <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
-  <link rel="stylesheet" th:href="@{/css/general/userTable.css}">
-  <link rel="stylesheet" th:href="@{/css/general/footer.css}">
-  <link rel="stylesheet" th:href="@{/css/dashboards/dashboard.css}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/js/components/footer.js" defer></script>
-  <script src="/js/components/navbar.js" defer></script>
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/general/userTable.css}">
+    <link rel="stylesheet" th:href="@{/css/general/footer.css}">
+    <link rel="stylesheet" th:href="@{/css/dashboards/dashboard.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/components/footer.js" defer></script>
+    <script src="/js/components/navbar.js" defer></script>
 
-  <script src="/js/features/tests/test-check-mark-complete.js" defer></script>
-  <script src="/js/features/tests/test-start-test.js" defer></script>
+    <script src="/js/features/tests/test-check-mark-complete.js" defer></script>
+    <script src="/js/features/tests/test-start-test.js" defer></script>
+    <script src="/js/features/tests/test-assign-technician.js" defer></script>
+    <script src="/js/features/tests/test-start-planned-test.js" defer></script>
+    <script src="/js/features/tests/test-update-planned-test.js" defer></script>
 </head>
 <body>
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <br><br><br><br>
 
-<input type="hidden" id="testId" th:value="${test.uuid()}" />
+<input type="hidden" id="testId" th:value="${test.uuid()}"/>
 
-<!-- Start Test Button -->
-<div class="container mt-4">
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <button id="startTestBtn" class="btn btn-lg btn-primary"
-              th:text="#{testTechnician.start_test_button}"
-              onclick="startTest()">
-        Start Test
-      </button>
-    </div>
-  </div>
-</div>
-
-<div class="container mt-4">
-  <div class="card shadow-sm mb-4">
-    <div class="card-header bg-primary text-white">
-      <h2 class="h4 mb-0" th:text="#{testTechnician.test_details_header}">Test Details</h2>
-    </div>
-    <div class="card-body">
-      <!-- Test ID & Status -->
-      <div class="row mb-3">
-        <div class="col-md-6">
-          <p class="mb-1">
-            <strong th:text="#{testTechnician.label_test_id}">Test ID:</strong>
-            <span class="badge bg-secondary" th:text="${test.uuid()}">UUID</span>
-          </p>
-          <p class="mb-1">
-            <strong th:text="#{testTechnician.label_status}">Status:</strong>
-            <span class="badge status-badge bg-info" th:text="${test.testStatus()}">Status</span>
-          </p>
-        </div>
-        <div class="col-md-6 text-md-end">
-          <a href="/technician/tests" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left me-1"></i>
-            <span th:text="#{testTechnician.back_to_tests}">Back to Tests</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Bike Information -->
-      <div class="card mb-4">
-        <div class="card-header bg-light">
-          <h3 class="h5 mb-0" th:text="#{testTechnician.bike_info_header}">Bike Information</h3>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              <p><strong th:text="#{testTechnician.label_brand}">Brand:</strong> <span th:text="${bike.brandName()}">Brand</span></p>
-              <p><strong th:text="#{testTechnician.label_model}">Model:</strong> <span th:text="${bike.modelName()}">Model</span></p>
-            </div>
-            <div class="col-md-4">
-              <p><strong th:text="#{testTechnician.label_frame_number}">Frame Number:</strong> <span th:text="${customerBike.frameNumber()}">Frame #</span></p>
-              <p><strong th:text="#{testTechnician.label_size}">Size:</strong> <span th:text="${customerBike.bikeSize()}">Size</span></p>
-            </div>
-            <div class="col-md-4">
-              <p><strong th:text="#{testTechnician.label_drive_type}">Drive Type:</strong> <span th:text="${bike.driveType()}">Drive</span></p>
-              <p><strong th:text="#{testTechnician.label_odometer}">Odometer:</strong> <span th:text="${customerBike.odometerReading()}">km</span> km</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Test Checks -->
-      <div class="card mb-4">
-        <div class="card-header bg-light">
-          <h3 class="h5 mb-0" th:text="#{testTechnician.test_checks_header}">Test Checks</h3>
-        </div>
-        <div class="card-body p-0">
-          <div class="table-responsive">
-            <table class="table table-hover mb-0">
-              <thead class="table-light">
-              <tr>
-                <th th:text="#{testTechnician.col_check_name}">Check Name</th>
-                <th th:text="#{testTechnician.col_status}">Status</th>
-                <th th:text="#{testTechnician.col_action}">Action</th>
-              </tr>
-              </thead>
-              <tbody>
-              <tr th:each="cTest: ${testChecks}">
-                <td th:text="${cTest.checkName()}">Name</td>
-                <td>
-                    <span th:classappend="${cTest.done()} ? 'badge bg-success' : 'badge bg-warning'"
-                          th:text="${cTest.done()} ? #{testTechnician.status_completed} : #{testTechnician.status_pending}">
-                      Pending
-                    </span>
-                </td>
-                <td>
-                  <button class="btn btn-sm btn-primary"
-                          th:if="${!cTest.done()}"
-                          th:data-id="${cTest.uuid()}"
-                          th:data-url="@{/api/test-checks/{id}/complete(id=${cTest.uuid()})}"
-                          onclick="markComplete(event)"
-                          th:text="#{testTechnician.action_complete}">
-                    Complete
-                  </button>
-                </td>
-              </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Planned Tests -->
-      <div class="card">
-        <div class="card-header bg-light">
-          <h3 class="h5 mb-0" th:text="#{testTechnician.planned_tests_header}">Planned Tests</h3>
-        </div>
-        <div class="card-body p-0">
-          <div class="table-responsive">
-            <table class="table table-hover mb-0">
-              <thead class="table-light">
-              <tr>
-                <th th:text="#{testTechnician.col_test_name}">Test Name</th>
-                <th th:text="#{testTechnician.col_duration}">Duration</th>
-                <th th:text="#{testTechnician.col_planned_status}">Status</th>
-                <th th:text="#{testTechnician.col_action}">Action</th>
-              </tr>
-              </thead>
-              <tbody>
-              <tr th:each="pTest : ${plannedTests}">
-                <td th:text="${pTest.testName()}">Name</td>
-                <td th:text="${pTest.testDuration()}">Duration</td>
-                <td>
-                    <span th:classappend="${pTest.testCompleted()} ? 'badge bg-success' : 'badge bg-warning'"
-                          th:text="${pTest.testCompleted()} ? #{testTechnician.status_completed} : #{testTechnician.status_pending}">
-                      Pending
-                    </span>
-                </td>
-                <td>
-                  <button class="btn btn-sm btn-primary"
-                          th:if="${!pTest.testCompleted()}"
-                          th:text="#{testTechnician.action_start}">
-                    Start Test
-                  </button>
-                </td>
-              </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<div id="page-reload">
+    <div th:replace="~{fragments/test/test-fragment :: test-body}"></div>
 </div>
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
