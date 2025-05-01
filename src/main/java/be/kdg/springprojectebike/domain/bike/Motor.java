@@ -25,6 +25,7 @@ public class Motor {
 
     private String motorType;
     private Integer maxAssistance;
+    private Integer maxSupport;
     private Integer maxMotorPower;
     private Integer nominalMotorPower;
     private Integer motorTorque;

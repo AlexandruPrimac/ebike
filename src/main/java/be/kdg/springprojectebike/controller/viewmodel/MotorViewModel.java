@@ -10,7 +10,8 @@ public record MotorViewModel(
         Integer maxAssistance,
         Integer maxMotorPower,
         Integer nominalMotorPower,
-        Integer motorTorque
+        Integer motorTorque,
+        Integer maxSupport
 ) {
     public static MotorViewModel from(Motor motor) {
         return new MotorViewModel(
@@ -19,7 +20,8 @@ public record MotorViewModel(
                 motor.getMaxAssistance(),
                 motor.getMaxMotorPower(),
                 motor.getNominalMotorPower(),
-                motor.getMotorTorque()
+                motor.getMotorTorque(),
+                motor.getMaxSupport()
         );
     }
 }

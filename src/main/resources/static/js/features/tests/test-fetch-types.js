@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 input.type = 'checkbox';
                 input.classList.add('form-check-input');
                 input.name = 'plannedTests';
-                input.value = plannedTest.uuid; // Use UUID as value for uniqueness
+                input.value = plannedTest.uuid;
 
                 const label = document.createElement('label');
                 label.classList.add('form-check-label');
