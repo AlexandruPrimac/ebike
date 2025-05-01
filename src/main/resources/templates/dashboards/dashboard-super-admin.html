@@ -25,7 +25,13 @@
 
 <!-- SuperAdmin-Specific Features -->
 <div class="container mt-5">
-    <h2 class="text-center" th:text="#{superadmin.tools.technician_tools}">Technician Tools</h2>
+    <h2 class="text-center" th:text="#{superadmin.tools.technician_tools}">Super Admin Tools</h2>
+
+    <!-- SuperAdmin Tool Buttons -->
+    <div class="d-flex justify-content-center gap-4 flex-wrap mb-5">
+        <a th:href="@{/super-admin/bikes}" class="btn btn-primary px-4 py-2">View Bike Models</a>
+        <a th:href="@{/superadmin/tests}" class="btn btn-primary px-4 py-2">View Test</a>
+    </div>
 
     <!-- User Table Fragment -->
     <div th:replace="fragments/user-table-fragment :: userTable"></div>
