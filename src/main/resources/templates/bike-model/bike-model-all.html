@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bike Model All</title>
+    <title th:text="#{bikeAll.page_title}">Bike Models</title>
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
@@ -21,14 +22,17 @@
 </head>
 <body>
 
+<body>
+<!-- Navbar -->
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-5">
-    <h1 class="mb-4">Bike Models</h1>
+    <h1 class="mb-4" th:text="#{bikeAll.header.title}">Bike Models</h1>
 
     <div th:replace="~{fragments/all-bikes-fragment}"></div>
 </div>
 
+<!-- Base-URL helper -->
 <div id="bikeBaseUrl"
      th:data-url="${#authorization.expression('hasRole(''SUPER_ADMIN'')') ? '/super-admin/bikes' :
          (#authorization.expression('hasRole(''TECHNICIAN'')') ? '/technician/bikes' : '/admin/bikes')}">
@@ -38,5 +42,4 @@
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>
-
 </html>

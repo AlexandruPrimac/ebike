@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test all</title>
+    <title th:text="#{testAll.page_title}">Tests</title>
 
 
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
@@ -22,7 +22,7 @@
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-5">
-    <h1 class="text-center mb-4">Tests</h1>
+    <h1 class="text-center mb-4" th:text="#{testAll.page_title}">Tests</h1>
 
     <div th:replace="~{fragments/all-tests-fragment}"></div>
 
