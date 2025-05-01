@@ -1,0 +1,91 @@
+<div th:fragment="bikeTableWithFilters">
+    <!-- Filters Section -->
+    <div class="card mb-4 p-4 shadow-sm">
+        <h2 class="card-title mb-3 text-primary"><i class="fas fa-filter"></i> Filters</h2>
+        <div class="row">
+            <!-- Filter for Brand Name -->
+            <div class="col-md-4 mb-3">
+                <label for="brandFilter" class="form-label">Brand Name:</label>
+                <select id="brandFilter" class="form-select form-control-lg">
+                    <option value="">All</option>
+                    <option value="Trek">Trek</option>
+                    <option value="Specialized">Specialized</option>
+                    <option value="Canyon">Canyon</option>
+                    <option value="Haibike">Haibike</option>
+                </select>
+            </div>
+
+            <!-- Filter for Model Name -->
+            <div class="col-md-4 mb-3">
+                <label for="modelFilter" class="form-label">Model Name:</label>
+                <select id="modelFilter" class="form-select form-control-lg">
+                    <option value="">All</option>
+                    <option value="Allant+ 7">Allant+ 7</option>
+                    <option value="Turbo Vado 4.0">Turbo Vado 4.0</option>
+                    <option value="Pathlite:ON 7">Pathlite:ON 7</option>
+                    <option value="Trekking">Trekking</option>
+                </select>
+            </div>
+
+            <!-- Filter for Drive Type -->
+            <div class="col-md-4 mb-3">
+                <label for="driveFilter" class="form-label">Drive Type:</label>
+                <select id="driveFilter" class="form-select form-control-lg">
+                    <option value="">All</option>
+                    <option value="CHAIN">CHAIN</option>
+                    <option value="BELT">BELT</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="card p-4 shadow-sm">
+        <h2 class="card-title mb-3 text-primary"><i class="fas fa-table"></i> Bike Table</h2>
+        <div class="table-responsive">
+            <table id="bikeTable" class="table table-striped table-bordered align-middle text-center">
+                <thead class="thead-dark">
+                <tr>
+                    <th>Brand Name</th>
+                    <th>Model Name</th>
+                    <th>Drive Type</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Example static rows; replace with Thymeleaf dynamic rows if needed -->
+                <tr>
+                    <td>Trek</td>
+                    <td>Allant+ 7</td>
+                    <td>CHAIN</td>
+                    <td><a href="#" class="btn btn-warning">View</a></td>
+                </tr>
+                <tr>
+                    <td>Specialized</td>
+                    <td>Turbo Vado 4.0</td>
+                    <td>BELT</td>
+                    <td><a href="#" class="btn btn-warning">View</a></td>
+                </tr>
+                <tr>
+                    <td>Canyon</td>
+                    <td>Pathlite:ON 7</td>
+                    <td>CHAIN</td>
+                    <td><a href="#" class="btn btn-warning">View</a></td>
+                </tr>
+                <tr>
+                    <td>Haibike</td>
+                    <td>Trekking</td>
+                    <td>BELT</td>
+                    <td><a href="#" class="btn btn-warning">View</a></td>
+                </tr>
+                <!-- Add more dynamic rows if necessary -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Message for No Results -->
+    <div id="noResultsMessage" class="alert alert-info" style="display:none;">
+        <i class="fas fa-exclamation-circle"></i> No bikes found.
+    </div>
+</div>

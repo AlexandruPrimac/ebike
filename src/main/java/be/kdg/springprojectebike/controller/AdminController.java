@@ -53,7 +53,10 @@ public class AdminController {
     public ModelAndView bikesPage(@AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-all");
 
+        modelAndView.addObject("profileEntity", AdminViewModel.from(adminService.findAdminById(userDetails.getId())));
+
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
         return modelAndView;
     }
 
@@ -68,6 +71,18 @@ public class AdminController {
         modelAndView.addObject("technician", TechnicianViewModel.from((Technician) bike.getCreatedBy()));
 
 
+        modelAndView.addObject("customerId", userDetails.getId());
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
+    }
+
+    @GetMapping("/bikes/{id}/edit")
+    public ModelAndView editBikeModel(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-edit");
+
+        Bike bike = bikeService.findBikeById(id);
+        modelAndView.addObject("bike", BikeViewModel.from(bike));
         modelAndView.addObject("customerId", userDetails.getId());
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 

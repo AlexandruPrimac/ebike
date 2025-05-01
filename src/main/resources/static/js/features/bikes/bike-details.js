@@ -1,4 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
+
+    // Safely get the base URL for the View button
+    const baseUrlElement = document.querySelector("#bikeBaseUrl");
+    if (!baseUrlElement) {
+        console.error("Error: bikeBaseUrl element not found.");
+        return;
+    }
+
     // Smooth hover effect on cards
     document.querySelectorAll('.card').forEach(card => {
         card.addEventListener('mouseenter', () => {
@@ -33,3 +41,5 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+
