@@ -28,6 +28,6 @@ public class DataFrame {
     private List<DataPoint> dataPoints;
 
     @ManyToOne
-    @JoinColumn(name = "test_uuid")
-    private Test test;
+    @JoinColumn(name = "test_planed_test_uuid")
+    private TestPlannedTest testPlannedTest;
 }

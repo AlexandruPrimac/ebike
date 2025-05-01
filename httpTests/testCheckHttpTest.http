@@ -1,6 +1,7 @@
 @base_url = http://localhost/api
 @id = 757fb5d0-da1e-4603-af6c-62e04848a6f2
-@id-test = 7fe53628-b1e1-401d-8bf1-7deef2575920
+@id-test = 4c5847cc-3f27-4b76-9ac9-533ac07601ce
+@id-technician = 22222222-2222-2222-2222-222222222222
 
 ### Update a Test Check
 PATCH {{base_url}}/test-checks/{{id}}/complete
@@ -11,3 +12,9 @@ Cookie: JSESSIONID=7DE668D42DD4473F63FB5B4E3C928FB7
 PATCH {{base_url}}/tests/{{id-test}}/start
 Content-Type: application/json
 Cookie: JSESSIONID=7DE668D42DD4473F63FB5B4E3C928FB7
+
+###
+PATCH {{base_url}}/tests/{{id-test}}/assign/{{id-technician}}
+Content-Type: application/json
+Cookie: JSESSIONID=FDD4F67EC39BA1827FB3940CF5DDDA1D
+

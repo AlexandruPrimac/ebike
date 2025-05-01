@@ -13,6 +13,8 @@ import java.util.UUID;
 public class CustomUserDetails implements UserDetails {
     private final UUID id;
     private final String username;
+    private final String firstName;
+    private final String lastName;
     private final String password;
     private final String profilePicture;
     private final Collection<? extends GrantedAuthority> authorities;

@@ -2,6 +2,7 @@ package be.kdg.springprojectebike.controller;
 
 import be.kdg.springprojectebike.controller.viewmodel.*;
 import be.kdg.springprojectebike.domain.test.Test;
+import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.user.TechnicianService;
