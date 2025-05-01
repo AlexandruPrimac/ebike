@@ -20,7 +20,7 @@ public enum Unit {
     DEGREE("Degree", ""),
 
     //NO VALUE
-    NO_VALUE("No Value", "");
+    UNSPECIFIED("", "");
 
     private final String fullName;
     private final String symbol;

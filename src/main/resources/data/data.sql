@@ -27,12 +27,12 @@ VALUES ('44444444-4444-4444-4444-444444444444');
  */
 
 -- Insert Motors
-INSERT INTO motors (uuid, motor_type, max_assistance, max_motor_power, nominal_motor_power, motor_torque) VALUES
-    ('11111111-1111-1111-1111-111111111111', 'Mid-drive', 400, 750, 250, 85),
-    ('22222222-2222-2222-2222-222222222222', 'Hub motor', 300, 500, 250, 60),
-    ('33333333-3333-3333-3333-333333333333', 'Mid-drive', 450, 800, 350, 90),
-    ('44444444-4444-4444-4444-444444444444', 'Rear-hub motor', 350, 600, 250, 70),
-    ('55555555-5555-5555-5555-555555555555', 'Mid-drive', 500, 1000, 500, 100);
+INSERT INTO motors (uuid, motor_type, max_assistance, max_motor_power, nominal_motor_power, motor_torque, max_support) VALUES
+    ('11111111-1111-1111-1111-111111111111', 'Mid-drive', 400, 750, 250, 85, 50),
+    ('22222222-2222-2222-2222-222222222222', 'Hub motor', 300, 500, 250, 60,60),
+    ('33333333-3333-3333-3333-333333333333', 'Mid-drive', 450, 800, 350, 90,70),
+    ('44444444-4444-4444-4444-444444444444', 'Rear-hub motor', 350, 600, 250, 70,80),
+    ('55555555-5555-5555-5555-555555555555', 'Mid-drive', 500, 1000, 500, 100,90);
 
 
 -- Insert Gear Systems
@@ -56,11 +56,11 @@ INSERT INTO bikes (uuid, brand_name, model_name, drive_type, motor_id, gear_syst
 -- Insert Batteries
 INSERT INTO batteries (uuid, capacity, health, battery_health, created_at, updated_at)
 VALUES
-    ('22222222-2222-2222-2222-222222222222', 500.0, 100.0, 'EXCELLENT', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-    ('33333333-3333-3333-3333-333333333333', 450.0, 85.0, 'GOOD', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-    ('44444444-4444-4444-4444-444444444444', 400.0, 60.0, 'FAIR', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-    ('55555555-5555-5555-5555-555555555555', 350.0, 40.0, 'POOR', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
-    ('66666666-6666-6666-6666-666666666666', 300.0, 25.0, 'CRITICAL', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+    ('22222222-2222-2222-2222-222222222222', 500, 100, 'EXCELLENT', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('33333333-3333-3333-3333-333333333333', 450, 85, 'GOOD', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('44444444-4444-4444-4444-444444444444', 400, 60, 'FAIR', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('55555555-5555-5555-5555-555555555555', 350, 40, 'POOR', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('66666666-6666-6666-6666-666666666666', 300, 25, 'CRITICAL', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 
 -- Insert Customer Bikes
@@ -108,6 +108,12 @@ VALUES
      '550e8400-e29b-41d4-a716-446655440003',
      NOW(), NOW()),
 
+    ('9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_ASSIGNED',
+     '44444444-4444-4444-4444-444444444444', null,
+     '660e8400-e29b-41d4-a716-446655440003',
+     '550e8400-e29b-41d4-a716-446655440003',
+     NOW(), NOW()),
+
     ('17277e3a-3bb2-4f39-a164-02ed3558eca9', 'TESTING',
      '55555555-5555-5555-5555-555555555555', '22222222-2222-2222-2222-222222222222',
      '660e8400-e29b-41d4-a716-446655440004',
@@ -116,12 +122,10 @@ VALUES
 
 -- Insert planned tests with randomly generated UUIDs and static test durations
 INSERT INTO planned_tests (uuid, test_name, test_duration) VALUES
-    ('fb3a49f0-18c6-4c28-b406-dfe99f321a0e', 'FULL_POWER', 'LONG'),
-    ('d9c77d1f-76e5-4c68-b3b1-5cd812742f6d', 'BATTERY_CAPACITY', 'MEDIUM'),
-    ('d6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', 'TIRE_QUALITY', 'LONG'),
-    ('456fa569-4c10-4f07-9d7b-b45e25c1f01b', 'BRAKE', 'SHORT'),
-    ('9f25d6f6-9a1d-4382-b50a-3a07d1b2b3b9', 'LIGHTING', 'MEDIUM'),
-    ('d90f5295-530d-4c38-bd42-df6bb48f7876', 'VIBRATION', 'SHORT');
+    ('fb3a49f0-18c6-4c28-b406-dfe99f321a0e', 'STRESS', 'LONG'),
+    ('d9c77d1f-76e5-4c68-b3b1-5cd812742f6d', 'EFFICIENCY', 'MEDIUM'),
+    ('d6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', 'MANUAL', 'LONG'),
+    ('456fa569-4c10-4f07-9d7b-b45e25c1f01b', 'FAST', 'SHORT');
 
 -- Insert into checks table with fixed UUIDs
 INSERT INTO checks (uuid, name, description) VALUES
@@ -130,3 +134,20 @@ INSERT INTO checks (uuid, name, description) VALUES
     ('550e8400-e29b-41d4-a716-446655440002', 'Data network', 'Bike''s data network connection is working'),
     ('550e8400-e29b-41d4-a716-446655440003', 'Wheels secured', 'Wheels are secured'),
     ('550e8400-e29b-41d4-a716-446655440004', 'Tire pressure', 'Tire pressure is optimal');
+
+-- Insert into test checks table with fixed UUIDs
+INSERT INTO test_checks (uuid, check_id, test_id, is_done, notes) VALUES
+    ('95c99ceb-ebd3-4eae-b8a7-6aab87d0b6f9', '550e8400-e29b-41d4-a716-446655440000', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('05b60373-8741-4b8d-86d2-d06139c15881', '550e8400-e29b-41d4-a716-446655440001', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('5096039f-40fa-4552-a5d9-f813438fc64e', '550e8400-e29b-41d4-a716-446655440002', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('c9265f8d-f55e-4564-8b9e-f3a6c4bff5ad', '550e8400-e29b-41d4-a716-446655440003', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null),
+    ('1b89be27-a24b-49d2-9938-f39aab56a46b', '550e8400-e29b-41d4-a716-446655440004', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', false, null);
+
+
+-- Insert into test planned tests table with fixed UUIDs
+INSERT INTO test_planned_tests (uuid, planned_test_uuid, test_uuid, status) VALUES
+    ('7fb1f316-83ee-4aea-8f24-71ca9916d8e8', 'fb3a49f0-18c6-4c28-b406-dfe99f321a0e', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('f0e0ea79-7514-45d4-899e-a1d583159c2c', 'd9c77d1f-76e5-4c68-b3b1-5cd812742f6d', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('f149cabf-ecbb-485b-85b8-eb7b1ae76b71', 'd6a52794-b4d9-4a8b-b4b0-5dfcd322bff7', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('8be06525-2d91-41d7-b3df-ee4df6ddf58c', '456fa569-4c10-4f07-9d7b-b45e25c1f01b', '9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_STARTED'),
+    ('28ff43d5-886b-4259-a515-a555af2f7652', '456fa569-4c10-4f07-9d7b-b45e25c1f01b', '17277e3a-3bb2-4f39-a164-02ed3558eca9', 'NOT_STARTED');

@@ -6,6 +6,7 @@ import be.kdg.springprojectebike.service.test.PlannedTestService;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.util.AuthComponent;
+import be.kdg.springprojectebike.util.SecurityUtils;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.PlannedTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.TestDto;
@@ -21,6 +22,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
+import java.security.Security;
 import java.util.List;
 import java.util.UUID;
 
@@ -75,10 +77,30 @@ public class TestApiController {
         }
     }
 
+    @PatchMapping("/{testId}/assign/{technicianId}")
+    public ResponseEntity<TestDto> assignTest(@PathVariable UUID testId, @PathVariable UUID technicianId, @AuthenticationPrincipal CustomUserDetails userDetails) {
+
+        if (!authComponent.hasPermissionTechnician(userDetails)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+
+        try {
+            TestDto test = testMapper.toTestDto(testService.assignTechnicianToTest(testId, technicianId));
+            return ResponseEntity.ok(test);
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(null);
+        } catch (Exception e) {
+
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(null);
+        }
+    }
+
     @PostMapping()
     @PreAuthorize("hasRole('TECHNICIAN')")
-    public ResponseEntity<TestDto> createTest(@Valid @RequestBody AddTestDto addTestDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        TestDto createdTest = testMapper.toTestDto(testService.createTest(addTestDto, userDetails.getId()));
+    public ResponseEntity<TestDto> createTest(@Valid @RequestBody AddTestDto addTestDto) {
+        TestDto createdTest = testMapper.toTestDto(testService.createTest(addTestDto));
 
         return ResponseEntity.ok(createdTest);
     }

@@ -67,6 +67,6 @@ This project outlines the core structure of the system, which manages electric b
 
 - tanguy.geraedts@student.kdg.be
 - mariaalexandra.mirongavril@student.kdg.be
-- artiom.arvarenko@student.kdg.be
+- artiom.varvarenko@student.kdg.be
 - tom.vanmeel@student.kdg.be
 - alexandru.primac@student.kdg.be
