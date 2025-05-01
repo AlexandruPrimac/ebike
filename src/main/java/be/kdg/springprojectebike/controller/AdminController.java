@@ -89,4 +89,13 @@ public class AdminController {
         return modelAndView;
     }
 
+    @GetMapping("/accounts")
+    public ModelAndView viewAccounts(@AuthenticationPrincipal CustomUserDetails userDetails){
+        final ModelAndView modelAndView = new ModelAndView("accounts/manage-accounts-all");
+
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
+    }
+
 }
