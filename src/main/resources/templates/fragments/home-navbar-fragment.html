@@ -76,6 +76,12 @@
                         </li>
                     </ul>
 
+                    <!-- Logout Button -->
+                    <ul class="navbar-nav align-items-center">
+                        <li sec:authorize="isAuthenticated()" class="nav-item">
+                            <a href="/auth/logout" class="nav-link" th:text="#{navbar.logout}">Logout</a>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
