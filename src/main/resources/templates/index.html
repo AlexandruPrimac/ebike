@@ -66,27 +66,31 @@
                 <span th:text="#{faq.q3}">What tests can the bench perform?</span>
                 <span class="arrow">▼</span>
             </div>
-            <p class="faq-answer" th:text="#{faq.a3}">It offers full power, battery capacity, tire, and brake tests...</p>
+            <p class="faq-answer" th:text="#{faq.a3}">It offers full power, battery capacity, tire, and brake
+                tests...</p>
         </div>
     </div>
 </section>
 
 <!-- Contact Section -->
 <section id="contact">
-    <h2 th:text="#{contact.title}">Verify a bike or view the stats.</h2>
+    <h2 th:text="#{navbar.contact}"></h2>
     <p>
-        <strong th:text="#{contact.phoneLabel}">PHONE:</strong>
-        <span th:text="#{contact.phoneValue}">(123) 456-7890</span>
+        <strong th:text="#{contact.phoneLabel}"></strong>
+        <span>+32 492 512 815</span>
     </p>
     <p>
-        <strong th:text="#{contact.emailLabel}">EMAIL:</strong>
-        <span th:text="#{contact.emailValue}">hello@reallygreatsite.com</span>
+        <strong>Email:</strong>
+        <span>Team01@student.kdg.be</span>
     </p>
-    <div class="social-icons">
-        <a href="#" th:text="#{contact.social.instagram}">📷</a>
-        <a href="#" th:text="#{contact.social.website}">🌐</a>
-        <a href="#" th:text="#{contact.social.location}">📍</a>
-        <a href="#" th:text="#{contact.social.facebook}">📘</a>
+    <p>
+        <strong th:text="#{landingPage.address}"></strong>
+        <span>Nationalestraat 5, 2000 Antwerpen</span>
+    </p>
+
+    <!-- Centered image -->
+    <div class="text-center">
+        <img src="/images/KdG-Logo.jpeg" class="img-fluid rounded shadow" style="max-width: 600px;">
     </div>
 </section>
 
