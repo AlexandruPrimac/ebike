@@ -23,9 +23,10 @@
 
 <div class="container mt-5 text-center">
     <h1 sec:authorize="hasRole('TECHNICIAN')" class="mb-4" th:text="#{technician.tools.technician_tools}">Technician Tools</h1>
-    <h1 sec:authorize="hasRole('ADMIN')" class="mb-4">Admin Tools</h1>
-    <h1 sec:authorize="hasRole('SUPER_ADMIN')" class="mb-4">SuperAdmin Tools</h1>
-    <h2 class="mb-4">Manage Accounts</h2>
+    <h1 sec:authorize="hasRole('ADMIN')" class="mb-4" th:text="#{admin.tools}">Admin Tools</h1>
+    <h1 sec:authorize="hasRole('SUPER_ADMIN')" class="mb-4" th:text="#{superadmin.tools}">SuperAdmin Tools</h1>
+    <h2 class="mb-4" th:text="#{manage.accounts}">Manage Accounts</h2>
+
 
     <br>
 
