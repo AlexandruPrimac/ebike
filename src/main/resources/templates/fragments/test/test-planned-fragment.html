@@ -39,6 +39,13 @@
                                     th:attr="hidden=${not (#strings.trim(pTest.testStatus) == 'NOT_STARTED' and #strings.trim(test.testStatus) == 'TESTING')}">
                                 Start Test
                             </button>
+
+                            <a th:href="@{'/tests/raw-data/' + ${pTest.uuid}}"
+                               class="btn btn-sm btn-primary"
+                               style="min-width: 135px; max-height: 40px;"
+                               th:attr="hidden=${not (#strings.trim(pTest.testStatus) == 'COMPLETED' and #strings.trim(test.testStatus) == 'COMPLETED')}">
+                                View Raw-Data
+                            </a>
                         </td>
                         <td style="display:none;">
                             <input type="hidden" class="test-uuid" th:value="${pTest.uuid}"/>

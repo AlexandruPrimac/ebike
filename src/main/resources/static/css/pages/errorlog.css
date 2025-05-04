@@ -19,6 +19,7 @@ h1 {
 
 /* Filter Form */
 form {
+    justify-content: center;
     background: #fff;
     border-radius: 12px;
     padding: 20px;
@@ -97,6 +98,54 @@ form {
     transform: scale(1.02);
     box-shadow: 8px 8px 18px rgba(0, 0, 0, 0.15),
     -8px -8px 18px rgba(255, 255, 255, 0.9);
+}
+
+/* Centering the filter form and inputs */
+.filter-form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.filter-form-container form {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-form-container .col-md-3 {
+    max-width: 220px;
+    margin-bottom: 15px;
+}
+
+/* Customizing the button style */
+.btn-primary {
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+/* Add custom padding to the table */
+.table-responsive {
+    padding: 20px;
+}
+
+/* Make the page title more prominent */
+h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Adjust form spacing */
+.filter-form-container form .col-md-3 {
+    margin-right: 10px;
+}
+
+.col-12.text-center {
+    width: 100%;
 }
 
 @keyframes fadeInUp {
