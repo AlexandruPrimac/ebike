@@ -5,7 +5,7 @@
 
     <div class="row gy-3">
         <div class="col-md-6">
-            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+            <div class="d-flex align-items-center gap-2">
                 <small class="text-muted">
                     <i class="fas fa-hashtag icon-animated"></i> Test UUID:
                 </small>
@@ -14,18 +14,18 @@
         </div>
 
         <div class="col-md-6">
-            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+            <div class="d-flex align-items-center gap-2">
                 <small class="text-muted">
                     <i class="fas fa-link icon-animated"></i> API Test ID:
                 </small>
-                <div class="fw-medium text-dark"
+                <div class="badge bg-secondary"
                      th:text="${testPlannedTest.apiTestId != null} ? ${testPlannedTest.apiTestId} : 'N/A'">N/A
                 </div>
             </div>
         </div>
 
         <div class="col-md-6">
-            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+            <div class="d-flex align-items-center gap-2">
                 <small class="text-muted">
                     <i class="fas fa-vial icon-animated"></i> Test Name:
                 </small>
@@ -34,7 +34,7 @@
         </div>
 
         <div class="col-md-6">
-            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+            <div class="d-flex align-items-center gap-2">
                 <small class="text-muted">
                     <i class="fas fa-circle-notch icon-animated"></i> Status:
                 </small>
