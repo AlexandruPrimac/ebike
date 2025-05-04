@@ -1,21 +1,23 @@
-<div th:fragment="data-frame(dataFrame)" class="data-frame">
+<div th:fragment="data-frame(dataFrame, headers)" class="data-frames-container">
     <div class="table-responsive">
         <table class="table table-striped table-bordered table-hover">
             <thead class="thead-dark">
             <tr>
                 <th class="text-nowrap">Timestamp</th>
-                <th th:each="point : ${dataFrame.dataPoints}"
-                    th:text="${point.name}"
-                    class="text-nowrap">Point Name</th>
+                <th th:each="header : ${headers}"
+                    th:text="${header}"
+                    class="text-nowrap">Header</th>
             </tr>
             </thead>
             <tbody>
-            <tr>
-                <td th:text="${#temporals.format(dataFrame.timestamp(), 'yyyy-MM-dd HH:mm:ss')}"
+            <tr th:each="frame : ${dataFrame}">
+                <td th:text="${#temporals.format(frame.timestamp(), 'yyyy-MM-dd HH:mm:ss')}"
                     class="text-nowrap"></td>
-                <td th:each="point : ${dataFrame.dataPoints}">
-                    <span th:if="${point.value != null}" th:text="${point.value}"></span>
-                    <span th:if="${point.value == null}" th:text="${point.boolValue}"></span>
+                <td th:each="header : ${headers}">
+                        <span th:with="point=${frame.getDataPointByName(header)}">
+                            <span th:if="${point?.value != null}" th:text="${point.value}"></span>
+                            <span th:if="${point?.boolValue != null}" th:text="${point.boolValue}"></span>
+                        </span>
                 </td>
             </tr>
             </tbody>

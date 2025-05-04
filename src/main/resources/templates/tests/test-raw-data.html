@@ -27,7 +27,11 @@
 <input type="hidden" id="testPlannedTestUuid" th:value="${testPlannedTest.uuid()}"/>
 
 <div id="page-reload">
-    <div th:replace="~{fragments/rawdata/data-page-fragment :: data-page(testPlannedTest=${testPlannedTest}, dataFrames=${dataFrames})}"></div>
+    <div th:replace="~{fragments/rawdata/data-page-fragment :: data-page(
+    testPlannedTest=${testPlannedTest},
+    dataFrames=${dataFrames},
+    headers=${headers}
+    )}"></div>
 </div>
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>

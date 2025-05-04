@@ -29,4 +29,12 @@ public record DataFrameViewModel(
                 .map(DataFrameViewModel::from)
                 .toList();
     }
+
+    public DataPointViewModel getDataPointByName(String name) {
+        if (dataPoints == null || name == null) return null;
+        return dataPoints.stream()
+                .filter(dp -> name.equals(dp.name()))
+                .findFirst()
+                .orElse(null);
+    }
 }

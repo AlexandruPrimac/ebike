@@ -14,7 +14,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Controller
@@ -28,15 +31,29 @@ public class TestRawDataController {
     public ModelAndView getTestDetails(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("tests/test-raw-data");
 
-        TestPlannedTest test = testPlannedTestService.getPlannedTestById(id);
-        modelAndView.addObject("testPlannedTest", TestPlannedTestViewModel.from(test));
+        TestPlannedTest testPlannedTest = testPlannedTestService.getPlannedTestById(id);
 
-        log.info("DataFrames: {}", test.getDataFrames().getFirst().getUuid() + " " + test.getDataFrames().getFirst().getTimestamp());
-        log.info("DataPoint: {}", test.getDataFrames().getFirst().getDataPoints().getFirst().getUuid());
-        modelAndView.addObject("dataFrames", DataFrameViewModel.fromList(test.getDataFrames()));
+        List<DataFrameViewModel> dataFrames = DataFrameViewModel.fromList(testPlannedTest.getDataFrames());
+
+        modelAndView.addObject("testPlannedTest", TestPlannedTestViewModel.from(testPlannedTest));
+        modelAndView.addObject("testUuid", testPlannedTest.getTest().getUuid());
+        modelAndView.addObject("headers", extractHeaders(dataFrames));
+        modelAndView.addObject("dataFrames", DataFrameViewModel.fromList(testPlannedTest.getDataFrames()));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;
     }
 
+    // TEMP
+    private List<String> extractHeaders(List<DataFrameViewModel> dataFrames) {
+        if (dataFrames == null || dataFrames.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        return dataFrames.stream()
+                .flatMap(frame -> frame.dataPoints().stream())
+                .map(DataPointViewModel::name)
+                .distinct()
+                .collect(Collectors.toList());
+    }
 }

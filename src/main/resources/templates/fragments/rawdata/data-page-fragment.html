@@ -1,8 +1,8 @@
-<div th:fragment="data-page(testPlannedTest, dataFrames)" class="data-page">
+<div th:fragment="data-page(testPlannedTest, dataFrames, headers)" class="data-page">
     <div>
         <div class="back-button-container">
-            <a th:href="@{/tests}" class="btn btn-sm btn-secondary">
-                <i class="fas fa-arrow-left"></i> Back to Tests
+            <a th:href="@{'/technician/tests/' + ${testUuid}}" class="btn btn-sm btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Test
             </a>
         </div>
     </div>
@@ -14,8 +14,6 @@
 
     <section class="frames-container">
         <h3>Recorded Data Frames</h3>
-        <div th:each="frame : ${dataFrames}" class="frame-wrapper">
-            <div th:replace="~{fragments/rawdata/data-frame-fragment :: data-frame(dataFrame=${frame})}"></div>
-        </div>
+        <div th:replace="~{fragments/rawdata/data-frame-fragment :: data-frame(dataFrame=${dataFrames}, headers=${headers})}"></div>
     </section>
 </div>
