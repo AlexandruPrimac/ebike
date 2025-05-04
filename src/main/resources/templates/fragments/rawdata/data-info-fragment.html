@@ -1,21 +1,68 @@
-<div th:fragment="data-info(testPlannedTest)" class="data-info">
-    <div class="info-item">
-        <span class="label">Test UUID:</span>
-        <span class="value" th:text="${testPlannedTest.uuid}"></span>
-    </div>
-    <div class="info-item">
-        <span class="label">API Test ID:</span>
-        <span class="value" th:text="${testPlannedTest.apiTestId != null} ? ${testPlannedTest.apiTestId} : 'N/A'"></span>
-    </div>
-    <div class="info-item">
-        <span class="label">Test Name:</span>
-        <span class="value" th:text="${testPlannedTest.testName}"></span>
-    </div>
-    <div class="info-item">
-        <span class="label">Status:</span>
-        <span class="value badge"
-              th:text="${testPlannedTest.testStatus}"
-              th:classappend="' status-' + ${testPlannedTest.testStatus.name().toLowerCase()}">
-        </span>
+<div th:fragment="data-info(testPlannedTest)" class="data-info card p-4 mb-4 border-0 shadow-sm bg-white">
+    <h5 class="mb-4 text-primary fw-bold">
+        <i class="fas fa-clipboard-list icon-animated"></i> Test Information
+    </h5>
+
+    <div class="row gy-3">
+        <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+                <small class="text-muted">
+                    <i class="fas fa-hashtag icon-animated"></i> Test UUID:
+                </small>
+                <div class="badge bg-secondary" th:text="${testPlannedTest.uuid}"></div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+                <small class="text-muted">
+                    <i class="fas fa-link icon-animated"></i> API Test ID:
+                </small>
+                <div class="fw-medium text-dark"
+                     th:text="${testPlannedTest.apiTestId != null} ? ${testPlannedTest.apiTestId} : 'N/A'">N/A
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+                <small class="text-muted">
+                    <i class="fas fa-vial icon-animated"></i> Test Name:
+                </small>
+                <div class="fw-medium text-dark" style="font-family: inherit; font-size: inherit;" th:text="${testPlannedTest.testName}"></div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2"> <!-- Flex container -->
+                <small class="text-muted">
+                    <i class="fas fa-circle-notch icon-animated"></i> Status:
+                </small>
+
+                <span id="status-handler" class="badge fw-semibold px-3 py-2 text-capitalize">
+                    <span th:if="${#strings.trim(testPlannedTest.testStatus) == 'NOT_ASSIGNED'}"
+                          class="badge bg-secondary"
+                          th:text="${testPlannedTest.testStatus}"></span>
+                    <span th:if="${#strings.trim(testPlannedTest.testStatus) == 'NOT_STARTED'}"
+                          class="badge bg-light text-dark"
+                          th:text="${testPlannedTest.testStatus}"></span>
+                    <span th:if="${#strings.trim(testPlannedTest.testStatus) == 'PRE_TEST'}"
+                          class="badge bg-info"
+                          th:text="${testPlannedTest.testStatus}"></span>
+                    <span th:if="${#strings.trim(testPlannedTest.testStatus) == 'TESTING'}"
+                          class="badge bg-primary"
+                          th:text="${testPlannedTest.testStatus}"></span>
+                    <span th:if="${#strings.trim(testPlannedTest.testStatus) == 'COMPLETED'}"
+                          class="badge bg-success"
+                          th:text="${testPlannedTest.testStatus}"></span>
+                    <span th:if="${#strings.trim(testPlannedTest.testStatus) == 'IN_PROGRESS'}"
+                          class="badge bg-warning"
+                          th:text="${testPlannedTest.testStatus}"></span>
+                    <span th:if="${#strings.trim(testPlannedTest.testStatus) == 'FAILED'}"
+                          class="badge bg-danger"
+                          th:text="${testPlannedTest.testStatus}"></span>
+                </span>
+            </div>
+        </div>
     </div>
 </div>
