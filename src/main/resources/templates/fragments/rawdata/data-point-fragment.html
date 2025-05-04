@@ -1,0 +1,5 @@
+<div th:fragment="data-point-list(dataPoints)">
+    <ul>
+        <li th:each="point : ${dataPoints}" th:text="${point}"></li>
+    </ul>
+</div>

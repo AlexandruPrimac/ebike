@@ -1,0 +1,21 @@
+<div th:fragment="data-page(testPlannedTest, dataFrames)" class="data-page">
+    <div>
+        <div class="back-button-container">
+            <a th:href="@{/tests}" class="btn btn-sm btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Tests
+            </a>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <h2>Test Data Analysis</h2>
+        <div th:replace="~{fragments/rawdata/data-info-fragment :: data-info(testPlannedTest=${testPlannedTest})}"></div>
+    </header>
+
+    <section class="frames-container">
+        <h3>Recorded Data Frames</h3>
+        <div th:each="frame : ${dataFrames}" class="frame-wrapper">
+            <div th:replace="~{fragments/rawdata/data-frame-fragment :: data-frame(dataFrame=${frame})}"></div>
+        </div>
+    </section>
+</div>

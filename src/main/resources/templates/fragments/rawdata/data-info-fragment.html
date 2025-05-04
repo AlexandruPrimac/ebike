@@ -1,0 +1,21 @@
+<div th:fragment="data-info(testPlannedTest)" class="data-info">
+    <div class="info-item">
+        <span class="label">Test UUID:</span>
+        <span class="value" th:text="${testPlannedTest.uuid}"></span>
+    </div>
+    <div class="info-item">
+        <span class="label">API Test ID:</span>
+        <span class="value" th:text="${testPlannedTest.apiTestId != null} ? ${testPlannedTest.apiTestId} : 'N/A'"></span>
+    </div>
+    <div class="info-item">
+        <span class="label">Test Name:</span>
+        <span class="value" th:text="${testPlannedTest.testName}"></span>
+    </div>
+    <div class="info-item">
+        <span class="label">Status:</span>
+        <span class="value badge"
+              th:text="${testPlannedTest.testStatus}"
+              th:classappend="' status-' + ${testPlannedTest.testStatus.name().toLowerCase()}">
+        </span>
+    </div>
+</div>
