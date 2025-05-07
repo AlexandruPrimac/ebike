@@ -2,6 +2,7 @@ package be.kdg.springprojectebike.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -50,6 +51,10 @@ public class SecurityConfiguration {
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
+
+                        // 👇 Add this line to allow PATCH for testing without login
+                        .requestMatchers(HttpMethod.PATCH, "/api/customers/**").permitAll()
+
                         .requestMatchers("/api/customers").permitAll()
                         .requestMatchers("errorlog/list").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated()
