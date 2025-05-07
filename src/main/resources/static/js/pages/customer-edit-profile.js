@@ -60,7 +60,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 firstName: document.getElementById('editFirstName').value,
                 lastName: document.getElementById('editLastName').value,
                 email: document.getElementById('editEmail').value,
-                username: document.getElementById('editUsername').value
+                username: document.getElementById('editUsername').value,
+                password: document.getElementById('editPassword').value || null
             };
 
             // Switch to edit mode
@@ -99,6 +100,7 @@ document.addEventListener('DOMContentLoaded', function () {
             lastName: document.getElementById('editLastName').value,
             email: document.getElementById('editEmail').value,
             username: document.getElementById('editUsername').value,
+            password: document.getElementById("editPassword").value
         };
 
         try {
