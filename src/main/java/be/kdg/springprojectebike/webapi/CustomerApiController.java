@@ -1,9 +1,9 @@
 package be.kdg.springprojectebike.webapi;
 
 
-import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
+import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.bike.CustomerBikeService;
 import be.kdg.springprojectebike.service.user.CustomerService;
 import be.kdg.springprojectebike.util.AuthComponent;
@@ -17,13 +17,13 @@ import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerBikeMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.CustomerMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -62,17 +62,29 @@ public class CustomerApiController {
         return ResponseEntity.ok(users);
     }
 
-    @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPER_ADMIN')")
+    @PatchMapping("/{id}")
     public ResponseEntity<CustomerDto> updateCustomer(@PathVariable UUID id, @RequestBody PatchCustomerDto patchCustomerDto, @AuthenticationPrincipal CustomUserDetails userDetails) {
 
-        if (!authComponent.hasPermission(userDetails, id)) {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        try {
+            logger.info("Received update request for customer {}: {}", id, patchCustomerDto);
+
+            Customer updatedCustomer = customerService.updateCustomer(
+                    id,
+                    patchCustomerDto.username(),
+                    patchCustomerDto.firstName(),
+                    patchCustomerDto.lastName(),
+                    patchCustomerDto.email(),
+                    patchCustomerDto.password());
+
+            return ResponseEntity.ok(customerMapper.toCustomerDto(updatedCustomer));
+
+        } catch (EntityNotFoundException ex) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        } catch (Exception e) {
+            logger.error("Error updating customer: {}", e.getMessage(), e);
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(new CustomerDto(id, e.getMessage(), null, null, null));
         }
-
-        CustomerDto customerDto = customerMapper.toCustomerDto(customerService.updateCustomer(id, patchCustomerDto));
-
-        return ResponseEntity.ok(customerDto);
     }
 
     @GetMapping("/{id}/bikes")
@@ -105,7 +117,7 @@ public class CustomerApiController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        CustomerBikeDto savedBike = customerBikeMapper.toCustomerBikeDto( customerBikeService.addBikeToCustomer(id, addCustomerBikeDto));
+        CustomerBikeDto savedBike = customerBikeMapper.toCustomerBikeDto(customerBikeService.addBikeToCustomer(id, addCustomerBikeDto));
         return ResponseEntity.status(HttpStatus.CREATED).body(savedBike);
     }
 
@@ -115,7 +127,7 @@ public class CustomerApiController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 
-        CustomerBikeDto updatedBike = customerBikeMapper.toCustomerBikeDto( customerBikeService.updateCustomerBike(id,bikeId,putCustomerBikeDto));
+        CustomerBikeDto updatedBike = customerBikeMapper.toCustomerBikeDto(customerBikeService.updateCustomerBike(id, bikeId, putCustomerBikeDto));
 
         return ResponseEntity.status(HttpStatus.OK).body(updatedBike);
     }
