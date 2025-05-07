@@ -6,6 +6,11 @@
     <title th:text="#{landingPage.title}">Digital Reports | EVALebike</title>
 
     <!-- Stylesheets -->
+    <!-- Leaflet -->
+    <link rel="stylesheet" th:href="@{/css/map/leaflet.css}"/>
+
+    <script th:src="@{/js/map/leaflet.js}"></script>
+
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
     <link rel="stylesheet" th:href="@{/css/pages/landing-page.css}">
     <link rel="stylesheet" th:href="@{/css/general/navbar-home.css}">
@@ -70,6 +75,46 @@
                 tests...</p>
         </div>
     </div>
+</section>
+<section id="locations">
+    <h2 th:text="#{locations.title}">OUR TESTING LOCATIONS</h2>
+    <div class="location-cards-container">
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3" th:each="location : ${locations}">
+                <!-- Card container for each location -->
+                <div class="location-card" th:attr="data-location=${location.city.toLowerCase()}">
+                    <!-- Card header with workshop name -->
+                    <div class="card-header">
+                        <i class="fas fa-bicycle"></i>
+                        <h3 th:text="${location.workshopName}">Store Name</h3>
+                    </div>
+
+                    <!-- Card body with location data -->
+                    <div class="card-body">
+                        <p><i class="fas fa-map-marker-alt"></i> <span th:text="${location.address}">Address</span></p>
+                        <p><i class="fas fa-city"></i> <span th:text="${location.postalCode + ' ' + location.city}">Postal City</span>
+                        </p>
+                        <p><i class="fas fa-globe"></i> <span th:text="${location.country}">Country</span></p>
+                    </div>
+
+                    <!-- Card footer with the 'View on Map' button -->
+                    <div class="card-footer">
+                        <button class="btn-location"
+                                th:data-city="${location.city?.toLowerCase()}"
+                                onclick="focusOnLocation(this.dataset.city)"
+                                th:text="#{location.view}">
+                            <i class="fas fa-map-pin"></i> View on Map
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+
+    <!-- Map -->
+    <div id="map" style="height: 500px; width: 100%; margin-top: 30px;"></div>
 </section>
 
 <!-- Contact Section -->
