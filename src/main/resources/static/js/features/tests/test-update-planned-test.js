@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     if (data.status === "COMPLETED") {
                         console.log("Test Completed!");
-                        const html = await (await fetch(`/technician/tests/${testId}/reload`)).text();
+                        const html = await (await fetch(`/tests/${testId}/reload`)).text();
                         document.getElementById('page-reload').innerHTML = html;
 
                         clearInterval(intervalId);

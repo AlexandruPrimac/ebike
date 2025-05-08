@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const testId = responseData.uuid;
                 if (testId) {
                     alert("Test created successfully!");
-                    window.location.href = `/technician/tests/${testId}`;
+                    window.location.href = `/tests/${testId}`;
                 } else {
                     throw new Error("Test ID not found in the response.");
                 }
