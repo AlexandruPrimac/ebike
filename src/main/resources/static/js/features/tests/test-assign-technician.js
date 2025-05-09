@@ -23,7 +23,7 @@ function testAssignTechnician(event) {
                 container.innerHTML = `
                 <span class="badge bg-success">${technicianFirstName + " " + technicianLastName}</span>`;
 
-                fetch(`/technician/tests/${testId}/reload`)
+                fetch(`/tests/${testId}/reload`)
                     .then(response => response.text())
                     .then(html => {
                         document.getElementById('page-reload').innerHTML = html;

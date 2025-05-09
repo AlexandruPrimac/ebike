@@ -34,7 +34,7 @@ function handleBikeFormSubmission() {
             }
 
             alert("Bike updated successfully!");
-            window.location.href = `/technician/bikes/${bikeId}`;
+            window.location.href = `/bikes/${bikeId}`;
             form.reset();
         } catch (error) {
             console.error("Error:", error);

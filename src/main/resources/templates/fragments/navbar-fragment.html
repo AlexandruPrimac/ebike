@@ -37,38 +37,38 @@
                         </a>
                     </div>
                     <div sec:authorize="hasRole('TECHNICIAN')">
-                        <a th:href="@{/technician/bikes}" class="nav-item" th:title="#{tech.viewBikes}">
+                        <a th:href="@{/bikes}" class="nav-item" th:title="#{tech.viewBikes}">
                             <i class="fas fa-bicycle"></i>
                             <span class="nav-text" th:text="#{tech.viewBikes}">View Bike Models</span>
                         </a>
-                        <a th:href="@{/technician/bikes/add}" class="nav-item" th:title="#{tech.addBike}">
+                        <a th:href="@{/bikes/add}" class="nav-item" th:title="#{tech.addBike}">
                             <i class="fas fa-plus-circle"></i>
                             <span class="nav-text" th:text="#{tech.addBike}">Add Bike Model</span>
                         </a>
-                        <a th:href="@{/technician/tests}" class="nav-item" th:title="#{tech.viewTests}">
+                        <a th:href="@{/tests}" class="nav-item" th:title="#{tech.viewTests}">
                             <i class="fas fa-clipboard-list"></i>
                             <span class="nav-text" th:text="#{tech.viewTests}">View Tests</span>
                         </a>
-                        <a th:href="@{/technician/tests/create}" class="nav-item" th:title="#{tech.createTest}">
+                        <a th:href="@{/tests/create}" class="nav-item" th:title="#{tech.createTest}">
                             <i class="fas fa-vials"></i>
                             <span class="nav-text" th:text="#{tech.createTest}">Create Test</span>
                         </a>
-                        <a th:href="@{/technician/accounts}" class="nav-item" th:title="#{tech.accounts}">
+                        <a th:href="@{/accounts}" class="nav-item" th:title="#{tech.accounts}">
                             <i class="fas fa-users-cog"></i>
                             <span class="nav-text" th:text="#{tech.accounts}">Accounts</span>
                         </a>
                     </div>
 
                     <div sec:authorize="hasRole('ADMIN')">
-                        <a th:href="@{/admin/bikes}" class="nav-item" th:title="#{admin.viewBikes}">
+                        <a th:href="@{/bikes}" class="nav-item" th:title="#{admin.viewBikes}">
                             <i class="fas fa-bicycle"></i>
                             <span class="nav-text" th:text="#{admin.viewBikes}">View Bike Models</span>
                         </a>
-                        <a th:href="@{/admin/tests}" class="nav-item" th:title="#{admin.viewTests}">
+                        <a th:href="@{/tests}" class="nav-item" th:title="#{admin.viewTests}">
                             <i class="fas fa-clipboard-list"></i>
                             <span class="nav-text" th:text="#{admin.viewTests}">View Tests</span>
                         </a>
-                        <a th:href="@{/admin/accounts}" class="nav-item" th:title="#{admin.accounts}">
+                        <a th:href="@{/accounts}" class="nav-item" th:title="#{admin.accounts}">
                             <i class="fas fa-users-cog"></i>
                             <span class="nav-text" th:text="#{admin.accounts}">Accounts</span>
                         </a>
@@ -81,15 +81,15 @@
                     </div>
 
                     <div sec:authorize="hasRole('SUPER_ADMIN')">
-                        <a th:href="@{/super-admin/bikes}" class="nav-item" th:title="#{super.viewBikes}">
+                        <a th:href="@{/bikes}" class="nav-item" th:title="#{super.viewBikes}">
                             <i class="fas fa-bicycle"></i>
                             <span class="nav-text" th:text="#{super.viewBikes}">View Bike Models</span>
                         </a>
-                        <a th:href="@{/superadmin/tests}" class="nav-item" th:title="#{super.viewTests}">
+                        <a th:href="@{/tests}" class="nav-item" th:title="#{super.viewTests}">
                             <i class="fas fa-clipboard-list"></i>
                             <span class="nav-text" th:text="#{super.viewTests}">View Tests</span>
                         </a>
-                        <a th:href="@{/super-admin/accounts}" class="nav-item" th:title="#{super.accounts}">
+                        <a th:href="@{/accounts}" class="nav-item" th:title="#{super.accounts}">
                             <i class="fas fa-users-cog"></i>
                             <span class="nav-text" th:text="#{super.accounts}">Accounts</span>
                         </a>

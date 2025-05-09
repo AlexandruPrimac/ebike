@@ -6,14 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const locationFilter = document.getElementById('locationFilter');
     const noTestsMessage = document.getElementById('noTestsMessage');
 
-    // Safely get the base URL for the View button
-    const baseUrlElement = document.querySelector("#testBaseUrl");
-    if (!baseUrlElement) {
-        console.error("Error: testBaseUrl element not found.");
-        return;
-    }
-    const baseUrl = baseUrlElement.dataset.url;
-
     // Fetch and populate test data
     function loadTests() {
         fetch('/api/tests')
@@ -43,7 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <td>${test.technicianId || '-'}</td>
                         <td>${test.locationId || '-'}</td>
                         <td>
-                            <a href="${baseUrl}/${test.uuid}" class="btn btn-warning">View</a>
+                            <a href="tests/${test.uuid}" class="btn btn-warning">View</a>
                         </td>
                     `;
 
