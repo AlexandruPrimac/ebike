@@ -21,7 +21,7 @@ build:
     - gradle
     - java
   script:
-    - gradle build
+    - ./gradlew clean build -x test
   artifacts:
     paths:
       - build/libs/*.jar
@@ -34,9 +34,9 @@ test:
     - docker
     - gradle
     - java
-  image: gradle:8.2.1-jdk17
+  image: gradle:8.12.1-jdk21
   script:
-    - gradle test
+    - ./gradlew test
   needs: ["build"]
 
 deploy:
