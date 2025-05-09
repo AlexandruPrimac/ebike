@@ -74,7 +74,7 @@ VALUES
 INSERT INTO locations (uuid, workshop_name, address, city, country, postal_code, created_at, updated_at)
 VALUES
     ('550e8400-e29b-41d4-a716-446655440001', 'Antwerp Bike Repair', 'Lange Kievitstraat 50', 'Antwerp', 'Belgium', '2018', NOW(), NOW()),
-    ('550e8400-e29b-41d4-a716-446655440002', 'Mechelen E-Bike Center', 'Hanswijkstraat 5', 'Mechelen', 'Belgium', '2800', NOW(), NOW()),
+    ('550e8400-e29b-41d4-a716-446655440002', 'Mechelen E-Bike', 'Hanswijkstraat 5', 'Mechelen', 'Belgium', '2800', NOW(), NOW()),
     ('550e8400-e29b-41d4-a716-446655440003', 'Ghent Cycle Hub', 'Veldstraat 78', 'Ghent', 'Belgium', '9000', NOW(), NOW()),
     ('550e8400-e29b-41d4-a716-446655440004', 'Brussels Urban Bikes', 'Rue du Midi 146', 'Brussels', 'Belgium', '1000', NOW(), NOW());
 
