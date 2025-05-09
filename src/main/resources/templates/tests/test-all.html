@@ -28,11 +28,6 @@
 
 </div>
 
-<!-- Hidden base URL for view button -->
-<div id="testBaseUrl"
-     th:data-url="${#authorization.expression('hasRole(''SUPER_ADMIN'')') ? '/superadmin/tests' :
-         (#authorization.expression('hasRole(''TECHNICIAN'')') ? '/technician/tests' : '/admin/tests')}">
-</div>
 
 <br><br><br>
 
