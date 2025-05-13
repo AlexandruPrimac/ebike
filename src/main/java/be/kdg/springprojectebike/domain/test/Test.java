@@ -40,10 +40,6 @@ public class Test extends BaseEntity {
     private Technician technician;
 
     @ManyToOne
-    @JoinColumn(name = "score_uuid")
-    private Score score;
-
-    @ManyToOne
     @JoinColumn(name = "location_uuid")
     private Location location;
 

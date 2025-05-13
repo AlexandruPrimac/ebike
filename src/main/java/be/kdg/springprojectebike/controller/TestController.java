@@ -40,7 +40,6 @@ public class TestController {
         modelAndView.addObject("gearSystem", GearSystemViewModel.from(test.getCustomerBike().getBike().getGearSystem()));
         modelAndView.addObject("battery", BatteryViewModel.from(test.getCustomerBike().getBattery()));
         modelAndView.addObject("location", LocationViewModel.from(test.getLocation()));
-        modelAndView.addObject("score", ScoreViewModel.from(test.getScore()));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;

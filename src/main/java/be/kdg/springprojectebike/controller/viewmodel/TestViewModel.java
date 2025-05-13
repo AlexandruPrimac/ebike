@@ -13,7 +13,6 @@ public record TestViewModel(
         TestStatus testStatus,
         UUID customerBikeId,
         UUID technicianId,
-        UUID scoreId,
         UUID locationId,
         Instant createdAt,
         Instant updatedAt
@@ -25,7 +24,6 @@ public record TestViewModel(
                 test.getTestStatus(),
                 test.getCustomerBike() != null ? test.getCustomerBike().getUuid() : null,
                 test.getTechnician() != null ? test.getTechnician().getUuid() : null,
-                test.getScore() != null ? test.getScore().getUuid() : null,
                 test.getLocation() != null ? test.getLocation().getUuid() : null,
                 test.getCreatedAt(),
                 test.getUpdatedAt()

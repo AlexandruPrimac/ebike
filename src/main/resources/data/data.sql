@@ -88,35 +88,30 @@ VALUES
 
 
 -- Insert Tests with location and score
-INSERT INTO tests (uuid, test_status, customer_bike_uuid, technician_uuid, score_uuid, location_uuid, created_at, updated_at)
+INSERT INTO tests (uuid, test_status, customer_bike_uuid, technician_uuid, location_uuid, created_at, updated_at)
 VALUES
     ('550e8400-e29b-41d4-a716-446655440000', 'COMPLETED',
      '33333333-3333-3333-3333-333333333333', '22222222-2222-2222-2222-222222222222',
-     '660e8400-e29b-41d4-a716-446655440001',
      '550e8400-e29b-41d4-a716-446655440001',
      NOW(), NOW()),
 
     ('fa26b989-9679-4525-825a-aabc638c8d94', 'PRE_TEST',
      '33333333-3333-3333-3333-333333333333', '22222222-2222-2222-2222-222222222222',
-     '660e8400-e29b-41d4-a716-446655440002',
      '550e8400-e29b-41d4-a716-446655440002',
      NOW(), NOW()),
 
     ('eb8267d5-f7d0-49d7-b330-21147b8e510c', 'COMPLETED',
      '44444444-4444-4444-4444-444444444444', '22222222-2222-2222-2222-222222222222',
-     '660e8400-e29b-41d4-a716-446655440003',
      '550e8400-e29b-41d4-a716-446655440003',
      NOW(), NOW()),
 
     ('9ece4c6f-6bca-430e-8fb6-630f099a0d5e', 'NOT_ASSIGNED',
      '44444444-4444-4444-4444-444444444444', null,
-     '660e8400-e29b-41d4-a716-446655440003',
      '550e8400-e29b-41d4-a716-446655440003',
      NOW(), NOW()),
 
     ('17277e3a-3bb2-4f39-a164-02ed3558eca9', 'TESTING',
      '55555555-5555-5555-5555-555555555555', '22222222-2222-2222-2222-222222222222',
-     '660e8400-e29b-41d4-a716-446655440004',
      '550e8400-e29b-41d4-a716-446655440004',
      NOW(), NOW());
 
