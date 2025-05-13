@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // const csrfToken = document.querySelector('meta[name="_csrf"]').getAttribute("content");
+    // const csrfHeader = document.querySelector('meta[name="_csrf_header"]').getAttribute("content");
     const form = document.querySelector('form');
     const messageContainer = document.createElement('div');
     messageContainer.id = 'message-container';
@@ -48,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('/api/customers', {
                 method: 'POST',
                 headers: {
+                    [csrfHeader]: csrfToken,
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },

@@ -7,8 +7,8 @@
     <title th:text="#{bikeAdd.page_title}">Customer Dashboard</title>
 
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
-    <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/bikes/bike-add.css}">
+    <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/general/footer.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -17,6 +17,9 @@
 
     <script src="/js/components/footer.js" defer></script>
     <script src="/js/components/navbar.js" defer></script>
+    <script src="/js/features/motors/motor-selection.js" type="module"></script>
+    <script src="/js/features/gears/gear-system-selection.js" type="module"></script>
+    <script src="/js/features/bikes/bike-add.js" type="module"></script>
 </head>
 
 <body>
@@ -82,8 +85,4 @@
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
 </body>
-
-<script src="/js/features/motors/motor-selection.js" type="module"></script>
-<script src="/js/features/gears/gear-system-selection.js" type="module"></script>
-<script src="/js/features/bikes/bike-add.js" type="module"></script>
 </html>
