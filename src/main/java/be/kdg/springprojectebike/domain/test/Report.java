@@ -21,5 +21,6 @@ public class Report {
     @Column(name = "qr_code")
     private String qrCodeFilePath;
 
+    
 
 }
