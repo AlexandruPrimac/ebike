@@ -58,3 +58,18 @@ Accept: application/json
   "email": "john.doe@example.com",
   "password": "securePassword123"
 }
+
+###
+
+DELETE {{base_url}}/locations/550e8400-e29b-41d4-a716-446655440001
+Cookie: JSESSIONID=79d25e3a-d043-4a4f-bdd1-10a988ab78b8
+
+###
+
+PUT {{base_url}}/locations/{{id}}/name
+Content-Type: application/json
+Accept: application/json
+
+{
+
+}
