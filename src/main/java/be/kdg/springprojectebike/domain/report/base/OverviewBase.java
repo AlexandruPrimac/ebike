@@ -21,7 +21,7 @@ public class OverviewBase {
     @Enumerated(EnumType.STRING)
     private TestTypes test;
 
-    private int result;
+    private double result;
 
     private double deviation;
 

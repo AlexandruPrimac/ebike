@@ -21,7 +21,7 @@ public class TestBase {
     @Enumerated(EnumType.STRING)
     private TestTypes test;
 
-    private int result;
+    private double result;
 
     @Enumerated(EnumType.STRING)
     private Unit unit;

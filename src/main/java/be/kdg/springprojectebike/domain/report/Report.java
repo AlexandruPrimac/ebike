@@ -36,8 +36,7 @@ public class Report extends BaseEntity {
     @JoinColumn(name = "nominal_load_test_id")
     private NominalLoadTest nominalLoadTest;
 
-    @ManyToOne
-    @JoinColumn(name = "battery_max_test_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private BatteryTestMax batteryTestMax;
 
     @ManyToOne

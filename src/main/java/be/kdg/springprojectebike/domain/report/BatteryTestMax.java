@@ -17,11 +17,15 @@ public class BatteryTestMax {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
     private TestBase availableCapacity;
 
-    @ManyToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
     private TestBase batteryHealth;
 
     private Integer score;
+
+    @ManyToOne
+    @JoinColumn(name = "report_uuid")
+    private Report report;
 }

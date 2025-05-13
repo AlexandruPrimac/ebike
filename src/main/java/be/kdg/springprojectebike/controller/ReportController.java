@@ -1,5 +1,7 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.controller.viewmodel.*;
+import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.report.ReportService;
@@ -27,7 +29,18 @@ public class ReportController {
     public ModelAndView showTest(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("report/report");
 
+        //TEMP
+        reportService.generateBatteryTestMax(id);
+
         Report report = reportService.getTestById(id);
+
+        CustomerBike customerBike = report.getTestPlannedTest().getTest().getCustomerBike();
+        modelAndView.addObject("customerBike", CustomerBikeViewModel.from(customerBike));
+        modelAndView.addObject("bikeModel", BikeViewModel.from(customerBike.getBike()));
+        modelAndView.addObject("battery", BatteryViewModel.from(customerBike.getBattery()));
+        modelAndView.addObject("motor", MotorViewModel.from(customerBike.getBike().getMotor()));
+        modelAndView.addObject("gearSystem", GearSystemViewModel.from(customerBike.getBike().getGearSystem()));
+        modelAndView.addObject("batteryTestMax", BatteryTestMaxViewModel.from(report.getBatteryTestMax()));
 
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 

@@ -25,6 +25,14 @@
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div id="page-reload">
+    <div th:replace="~{fragments/report/report-page-fragment :: report-page(
+    customerBike=${customerBike},
+    bikeModel=${bikeModel},
+    battery=${battery},
+    motor=${motor},
+    gearSystem=${gearSystem},
+    batteryTestMax=${batteryTestMax}
+    )}"></div>
 </div>
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>

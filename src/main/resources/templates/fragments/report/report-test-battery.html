@@ -1,0 +1,36 @@
+<div th:fragment="report-battery-test(batteryTestMax)">
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Battery Test</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                <!-- Available Capacity -->
+                <tr>
+                    <th scope="row">Available Capacity</th>
+                    <td>
+                        <span th:text="${batteryTestMax.availableCapacityResult}"></span>
+                        <span th:text="${batteryTestMax.availableCapacityUnit}"></span>
+                    </td>
+                </tr>
+
+                <!-- Battery Health -->
+                <tr>
+                    <th scope="row">Battery Health</th>
+                    <td>
+                        <span th:text="${batteryTestMax.batteryHealthResult}"></span>
+                        <span th:text="${batteryTestMax.batteryHealthUnit}"></span>
+                    </td>
+                </tr>
+
+                <!-- Score -->
+                <tr>
+                    <th scope="row">Score</th>
+                    <td colspan="2" th:text="${batteryTestMax.score}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -39,7 +39,7 @@ public class TestPlannedTest {
     @Enumerated(EnumType.STRING)
     private PlannedTestStatus status;
 
-    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "testPlannedTest")
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER, mappedBy = "testPlannedTest")
     private List<DataFrame> dataFrames;
 
     public TestPlannedTest(Test test, PlannedTest plannedTest, PlannedTestStatus status) {
