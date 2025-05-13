@@ -24,6 +24,7 @@ public class TestPlannedTestService {
 
         //Force Load Datapoints
         testPlannedTest.getDataFrames().forEach(df -> df.getDataPoints().size());
+        testPlannedTest.getReport();
 
         return testPlannedTest;
     }

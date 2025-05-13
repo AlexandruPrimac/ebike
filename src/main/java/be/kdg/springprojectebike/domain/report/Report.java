@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.domain.report;
 
 import be.kdg.springprojectebike.domain.test.Score;
+import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.domain.util.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
@@ -38,4 +39,12 @@ public class Report extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "battery_max_test_id")
     private BatteryTestMax batteryTestMax;
+
+    @ManyToOne
+    @JoinColumn(name = "result_overview_id")
+    private ResultOverview resultOverview;
+
+    @OneToOne
+    @JoinColumn(name = "test_planned_test_uuid")
+    private TestPlannedTest testPlannedTest;
 }
