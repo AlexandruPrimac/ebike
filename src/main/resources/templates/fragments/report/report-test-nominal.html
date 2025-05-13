@@ -1,0 +1,36 @@
+<div th:fragment="report-nominal-test(nominalLoadTest)">
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Nominal Load Test</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                <!-- Continuous Load -->
+                <tr>
+                    <th scope="row">Continuous Load</th>
+                    <td>
+                        <span th:text="${nominalLoadTest.continuousLoadResult}"></span>
+                        <span th:text="${nominalLoadTest.continuousLoadUnit}"></span>
+                    </td>
+                </tr>
+
+                <!-- Temperature Increase -->
+                <tr>
+                    <th scope="row">Temperature Increase</th>
+                    <td>
+                        <span th:text="${nominalLoadTest.temperatureIncreaseResult}"></span>
+                        <span th:text="${nominalLoadTest.temperatureIncreaseUnit}"></span>
+                    </td>
+                </tr>
+
+                <!-- Score -->
+                <tr>
+                    <th scope="row">Score</th>
+                    <td colspan="2" th:text="${nominalLoadTest.score}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

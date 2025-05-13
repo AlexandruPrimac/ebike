@@ -1,11 +1,13 @@
 package be.kdg.springprojectebike.service.report;
 
 import be.kdg.springprojectebike.domain.report.BatteryTestMax;
+import be.kdg.springprojectebike.domain.report.NominalLoadTest;
 import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.domain.test.DataFrame;
 import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.processor.BatteryTestProcessor;
+import be.kdg.springprojectebike.processor.NominalLoadTestProcessor;
 import be.kdg.springprojectebike.repository.report.ReportRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +24,7 @@ public class ReportService {
 
     private final ReportRepository reportRepository;
     private final BatteryTestProcessor batteryTestProcessor;
+    private final NominalLoadTestProcessor nominalLoadTestProcessor;
 
     public Report getTestById(UUID id) {
 
@@ -44,6 +47,19 @@ public class ReportService {
         BatteryTestMax result = batteryTestProcessor.process(dataFrames);
 
         report.setBatteryTestMax(result);
+        reportRepository.save(report);
+    }
+
+    public void generateNominalLoadTest(UUID reportUuid) {
+        Report report = reportRepository.findById(reportUuid)
+                .orElseThrow(() -> new IllegalArgumentException("Report not found"));
+
+
+        TestPlannedTest testPlannedTest = report.getTestPlannedTest();
+        List<DataFrame> dataFrames = testPlannedTest.getDataFrames();
+
+        NominalLoadTest nominalLoadTest = nominalLoadTestProcessor.process(dataFrames);
+        report.setNominalLoadTest(nominalLoadTest);
         reportRepository.save(report);
     }
 

@@ -28,12 +28,10 @@ public class Report extends BaseEntity {
     @JoinColumn(name = "score_uuid")
     private Score score;
 
-    @ManyToOne
-    @JoinColumn(name = "bearing_test_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private BearingTest bearingTest;
 
-    @ManyToOne
-    @JoinColumn(name = "nominal_load_test_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private NominalLoadTest nominalLoadTest;
 
     @OneToOne(cascade = CascadeType.PERSIST)

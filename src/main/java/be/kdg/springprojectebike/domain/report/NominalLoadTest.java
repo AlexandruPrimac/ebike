@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "bearing_test")
+@Table(name = "nominal_load_test")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -17,10 +17,10 @@ public class NominalLoadTest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
     private TestBase continuousLoad;
 
-    @ManyToOne
+    @OneToOne(cascade = CascadeType.PERSIST)
     private TestBase temperatureIncrease;
 
     private Integer score;

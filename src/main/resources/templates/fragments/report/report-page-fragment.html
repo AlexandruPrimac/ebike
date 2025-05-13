@@ -1,4 +1,4 @@
-<div th:fragment="report-page(customerBike, bikeModel, battery, motor, gearSystem, batteryTestMax)" class="data-page container py-5">
+<div th:fragment="report-page(customerBike, bikeModel, battery, motor, gearSystem, batteryTestMax, nominalLoadTest)" class="data-page container py-5">
     <div th:replace="~{fragments/report/report-bike-fragment :: report-bike(
     customerBike=${customerBike},
     bikeModel=${bikeModel},
@@ -9,4 +9,5 @@
 
     <div th:replace="~{fragments/report/report-test-battery :: report-battery-test(batteryTestMax=${batteryTestMax})}"></div>
 
+    <div th:replace="~{fragments/report/report-test-nominal :: report-nominal-test(nominalLoadTest=${nominalLoadTest})}"></div>
 </div>
