@@ -17,6 +17,7 @@
     <script src="/js/components/navbar.js" defer></script>
     <script src="/js/features/users/customer-search.js" defer></script>
     <script src="/js/features/customer-bikes/customer-bike-search.js" defer></script>
+    <script src="/js/features/location/location-search.js" defer></script>
     <script src="/js/features/tests/test-fetch-types.js" defer></script>
     <script src="/js/features/tests/test-create.js" defer></script>
 </head>
@@ -69,6 +70,23 @@
                             <div class="invalid-feedback" th:text="#{test.bike.required}">Please select a bike.</div>
                             <ul id="bikeResults" class="dropdown-menu w-100 mt-1 shadow"></ul>
                             <input type="hidden" id="bikeId" name="bikeId">
+                        </div>
+
+                        <div class="mb-4">
+                            <h5 class="text-muted mb-3">
+                                <i class="fas fa-location-arrow me-2"></i>
+                                <span th:text="#{test.location.title}">Store Locations</span>
+                            </h5>
+                            <label for="locationSearch" class="form-label fw-bold" th:text="#{test.location.label}">Search Location</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                <input type="text" class="form-control" id="locationSearch"
+                                       th:placeholder="#{test.location.placeholder}"
+                                       autocomplete="off" required>
+                            </div>
+                            <div class="invalid-feedback" th:text="#{test.location.required}">Please select a location.</div>
+                            <ul id="locationResults" class="dropdown-menu w-100 mt-1 shadow"></ul>
+                            <input type="hidden" id="locationId" name="locationId">
                         </div>
 
                         <!-- Test Types Section -->
