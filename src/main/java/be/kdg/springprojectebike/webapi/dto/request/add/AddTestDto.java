@@ -6,6 +6,7 @@ import java.util.UUID;
 public record AddTestDto(
         UUID technicianId,
         UUID bikeId,
-        List<UUID>plannedTestIds
+        UUID locationId,
+        List<UUID> plannedTestIds
 ) {
 }

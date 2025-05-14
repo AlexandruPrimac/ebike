@@ -4,6 +4,8 @@ import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.location.LocationRepository;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddLocationDto;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +17,8 @@ import java.util.UUID;
 public class LocationService {
 
     private final LocationRepository locationRepository;
+
+    private static final Logger logger = LoggerFactory.getLogger(LocationService.class);
 
     @Autowired
     public LocationService(LocationRepository locationRepository) {
@@ -53,5 +57,19 @@ public class LocationService {
         location.setPostalCode(dto.postalCode());
 
         locationRepository.save(location);
+    }
+
+    public List<Location> findAllLocations(String workshopName) {
+        List<Location> locations;
+
+        if (workshopName != null && !workshopName.isEmpty()) {
+            locations = locationRepository.findByWorkshopNameContainingIgnoreCase(workshopName);
+        } else {
+            locations = locationRepository.findAll();
+        }
+
+        logger.info("Successfully retrieved all locations with count: {}", locations.size());
+
+        return locations;
     }
 }

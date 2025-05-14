@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Repository
@@ -18,4 +19,6 @@ public interface LocationRepository extends JpaRepository<Location, UUID> {
     @Transactional
     @Query(value = "UPDATE tests SET location_uuid = NULL WHERE location_uuid = :locationId", nativeQuery = true)
     void detachTestsFromLocation(@Param("locationId") UUID locationId);
+
+    List<Location> findByWorkshopNameContainingIgnoreCase(String workshopName);
 }
