@@ -17,12 +17,10 @@ public class BearingTest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "axle_bearing_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private Bearing axles;
 
-    @ManyToOne
-    @JoinColumn(name = "motor_bearing_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private Bearing motor;
 
     private Integer score;

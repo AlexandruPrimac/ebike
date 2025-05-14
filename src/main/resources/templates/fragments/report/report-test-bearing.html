@@ -1,0 +1,30 @@
+<div th:fragment="report-bearing-test(bearingTest)">
+    <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Bearing Test</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                <!-- Axel Bearing -->
+                <tr>
+                    <th scope="row" th:text="${bearingTest.axleName}"></th>
+                    <td colspan="2" th:text="${bearingTest.axleResultStatus}"></td>
+                </tr>
+
+                <!-- Motor Bearing -->
+                <tr>
+                    <th scope="row" th:text="${bearingTest.motorName}"></th>
+                    <td colspan="2" th:text="${bearingTest.motorResultStatus}"></td>
+                </tr>
+
+                <!-- Score -->
+                <tr>
+                    <th scope="row">Score</th>
+                    <td colspan="2" th:text="${bearingTest.score}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

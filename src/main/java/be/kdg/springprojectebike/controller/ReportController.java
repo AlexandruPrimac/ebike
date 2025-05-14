@@ -32,6 +32,7 @@ public class ReportController {
         //TEMP
         reportService.generateBatteryTestMax(id);
         reportService.generateNominalLoadTest(id);
+        reportService.generateBearingTest(id);
 
         Report report = reportService.getTestById(id);
 
@@ -43,6 +44,7 @@ public class ReportController {
         modelAndView.addObject("gearSystem", GearSystemViewModel.from(customerBike.getBike().getGearSystem()));
         modelAndView.addObject("batteryTestMax", BatteryTestMaxViewModel.from(report.getBatteryTestMax()));
         modelAndView.addObject("nominalLoadTest", NominalLoadTestViewModel.from(report.getNominalLoadTest()));
+        modelAndView.addObject("bearingTest", BearingTestViewModel.from(report.getBearingTest()));
 
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 

@@ -8,11 +8,13 @@ import be.kdg.springprojectebike.domain.test.DataPoint;
 import be.kdg.springprojectebike.domain.test.enums.Unit;
 import be.kdg.springprojectebike.repository.report.BatteryTestMaxRepository;
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Component
 @AllArgsConstructor
 public class BatteryTestProcessor {
