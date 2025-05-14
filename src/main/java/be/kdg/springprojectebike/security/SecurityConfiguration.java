@@ -56,7 +56,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.PATCH, "/api/customers/**").permitAll()
 
                         .requestMatchers("/api/customers").permitAll()
-                        .requestMatchers("/api/locations").hasRole("SUPER_ADMIN")
+                        .requestMatchers("/api/locations").hasAnyRole("TECHNICIAN","ADMIN","SUPER_ADMIN")
                         .requestMatchers("errorlog/list").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated()
                 )
