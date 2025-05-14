@@ -2,76 +2,76 @@ stages:
   - build
   - test
   - deploy
+  - destroy
 
 variables:
-  INT4SERVER: $APP_SERVER
-  #docker-in-docker service
-  DOCKER_HOST: tcp://docker:2375
-  DOCKER_TLS_CERTDIR: ""
-  # Project specific variables
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
-  # According to documentation, use the slug as image tag
-  IMAGE_TAG: $CI_COMMIT_REF_SLUG
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+cache:
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches
 
 build:
   stage: build
   image: gradle:8.12.1-jdk21
-  tags:
-    - docker
-    - gradle
-    - java
   script:
-    - ./gradlew clean build -x test
+    - gradle build -x test
   artifacts:
     paths:
       - build/libs/*.jar
-    # Add artifact retention to ensure the JAR is available (optional):
     expire_in: 1 week
 
-test:
+unit_tests:
   stage: test
-  tags:
-    - docker
-    - gradle
-    - java
   image: gradle:8.12.1-jdk21
   script:
-    - ./gradlew test
-  needs: ["build"]
+    - gradle test
+  artifacts:
+    paths:
+      - build/reports/tests/
+    reports:
+      junit: build/test-results/test/TEST-*.xml
+
+sast:
+  stage: test
+  image: gradle:8.12.1-jdk21
+  script:
+    - gradle spotbugsMain
+    - gradle checkstyleMain
+  artifacts:
+    paths:
+      - build/reports/spotbugs/
+      - build/reports/checkstyle/
 
 deploy:
   stage: deploy
-  image: docker:stable
-  services:
-    - name: docker:dind
-      alias: docker
-  variables:
-    DOCKER_HOST: tcp://docker:2375
-    DOCKER_TLS_CERTDIR: ""
-    DOCKERHUB_USER: $DOCKERHUB_USERNAME
-    DOCKERHUB_PASS: $DOCKERHUB_PASSWORD
-  tags:
-    - docker
+  image: google/cloud-sdk:alpine
   before_script:
-    - |
-      echo "$DOCKERHUB_PASS" | docker login -u "$DOCKERHUB_USER" --password-stdin
-      
-      #Decode the base64 private ssh key:
-      - |
-        mkdir -p ~/.ssh
-        echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/gitlabrunner
-        chmod 600 ~/.ssh/gitlabrunner
-        eval "$(ssh-agent -s)"
-        ssh-add ~/.ssh/gitlabrunner
-        ssh-keyscan -H $INT3SERVER >> ~/.ssh/known_hosts
-
+    - echo "$AZURE_SERVICE_PRINCIPAL" > azure-credentials.json
+    - az login --service-principal -u $AZURE_APP_ID -p $AZURE_PASSWORD --tenant $AZURE_TENANT_ID
   script:
-    - |
-      docker build -t $IMAGE_NAME:$IMAGE_TAG
-      docker push $IMAGE_NAME:IMAGE_TAG
-      ssh student@INT4SERVER "docker pull $IMAGE_NAME:$IMAGE_TAG && docker stop spring-app || true && docker rm spring-app || true"
-      ssh student@INT4SERVER "docker run -d --name spring-app -p 80:8080 $IMAGE_NAME:$IMAGE_TAG"
-  rules:
-    - if: $CI_COMMIT_BRANCH == "main"
-  # Ensures build artifacts are available:
-  needs: ["test"]
+    - chmod +x ./deploy/deploy.sh
+    - ./deploy/deploy.sh
+  environment:
+    name: production
+    url: https://eval-ebike.duckdns.org
+  only:
+    - main
+  when: manual
+
+destroy:
+  stage: destroy
+  image: google/cloud-sdk:alpine
+  before_script:
+    - echo "$AZURE_SERVICE_PRINCIPAL" > azure-credentials.json
+    - az login --service-principal -u $AZURE_APP_ID -p $AZURE_PASSWORD --tenant $AZURE_TENANT_ID
+  script:
+    - chmod +x ./deploy/destroy.sh
+    - ./deploy/destroy.sh
+  environment:
+    name: production
+    action: stop
+  only:
+    - main
+  when: manual

@@ -1,12 +1,12 @@
 # Build stage
-FROM gradle:8.2.1-jdk17 AS builder
+FROM gradle:8.12.1-jdk21 AS builder
 WORKDIR /app
 COPY . .
 RUN gradle bootJar --no-daemon
 
 # Runtime stage
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
-COPY --from=builder /app/buil/libs/*.jar app.jar
+COPY --from=builder /app/build/libs/*.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar", "--spring.profiles.active=production"]

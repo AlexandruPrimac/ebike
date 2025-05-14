@@ -91,3 +91,25 @@ application {
 	// Specify the main class of your application
 	mainClass.set("be.kdg.springprojectebike.Application")
 }
+
+plugins {
+	// Existing plugins
+	id("com.github.spotbugs") version "5.0.14"
+	id("checkstyle")
+}
+
+// Existing configurations
+
+spotbugs {
+	toolVersion.set("4.7.3")
+	reportsDir.set(file("$buildDir/reports/spotbugs"))
+	ignoreFailures.set(false)
+}
+
+checkstyle {
+	toolVersion = "10.3.3"
+	configFile = file("${rootProject.projectDir}/checkstyle.xml")
+	maxErrors = 0
+	maxWarnings = 0
+	ignoreFailures = false
+}
