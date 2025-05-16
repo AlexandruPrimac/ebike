@@ -7,7 +7,8 @@ gearSystem,
 batteryTestMax,
 nominalLoadTest,
 bearingTest,
-resultOverview
+resultOverview,
+visualInspections
 )" class="data-page container py-5">
 
 
@@ -19,6 +20,9 @@ resultOverview
     motor=${motor},
     gearSystem=${gearSystem}
     )}"></div>
+
+    <!-- Visual Inspection -->
+    <div th:replace="~{fragments/report/report-visual-inspection :: report-visual-inspection(visualInspections=${visualInspections})}"></div>
 
     <!-- Result Overview -->
     <div th:replace="~{fragments/report/report-test-overview :: report-overview-test(resultOverview=${resultOverview})}"></div>

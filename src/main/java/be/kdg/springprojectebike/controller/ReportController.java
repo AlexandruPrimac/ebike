@@ -47,6 +47,7 @@ public class ReportController {
         modelAndView.addObject("nominalLoadTest", NominalLoadTestViewModel.from(report.getNominalLoadTest()));
         modelAndView.addObject("bearingTest", BearingTestViewModel.from(report.getBearingTest()));
         modelAndView.addObject("resultOverview", ResultOverviewViewModel.from(report.getResultOverview()));
+        modelAndView.addObject("visualInspections", VisualInspectionTestViewModel.fromList(reportService.getVisualInspection(id)));
 
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 

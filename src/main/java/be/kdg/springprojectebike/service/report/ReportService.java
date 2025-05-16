@@ -3,11 +3,14 @@ package be.kdg.springprojectebike.service.report;
 import be.kdg.springprojectebike.domain.report.*;
 import be.kdg.springprojectebike.domain.test.DataFrame;
 import be.kdg.springprojectebike.domain.test.TestPlannedTest;
+import be.kdg.springprojectebike.domain.test.VisualInspectionTest;
 import be.kdg.springprojectebike.processor.BatteryTestProcessor;
 import be.kdg.springprojectebike.processor.BearingTestProcess;
 import be.kdg.springprojectebike.processor.NominalLoadTestProcessor;
 import be.kdg.springprojectebike.processor.ResultOverviewProcessor;
 import be.kdg.springprojectebike.repository.report.ReportRepository;
+import be.kdg.springprojectebike.repository.test.TestRepository;
+import be.kdg.springprojectebike.repository.test.VisualInspectionTestRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -20,6 +23,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class ReportService {
 
+    private final VisualInspectionTestRepository visualInspectionTestRepository;
     private final ReportRepository reportRepository;
     private final BatteryTestProcessor batteryTestProcessor;
     private final NominalLoadTestProcessor nominalLoadTestProcessor;
@@ -85,5 +89,15 @@ public class ReportService {
         ResultOverview resultOverview = resultOverviewProcessor.process(dataFrames);
         report.setResultOverview(resultOverview);
         reportRepository.save(report);
+    }
+
+    public List<VisualInspectionTest> getVisualInspection(UUID reportUuid) {
+        Report report = reportRepository.findById(reportUuid)
+                .orElseThrow(() -> new IllegalArgumentException("Report not found"));
+
+        UUID testUuid = report.getTestPlannedTest().getTest().getUuid();
+
+        List<VisualInspectionTest> visualInspectionTests =  visualInspectionTestRepository.findByTestUuid(testUuid);
+        return visualInspectionTests;
     }
 }

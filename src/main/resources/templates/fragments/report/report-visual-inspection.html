@@ -1,0 +1,47 @@
+<div th:fragment="report-visual-inspection(visualInspections)">
+    <div class="card mb-4">
+        <div class="card-header bg-light">
+            <h3 class="h5 mb-0">Visual Inspection Report</h3>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th width="40%">Inspection Item</th>
+                        <th width="10%" class="text-center">Very Poor<br></th>
+                        <th width="10%" class="text-center">Poor</th>
+                        <th width="10%" class="text-center">Neutral</th>
+                        <th width="10%" class="text-center">Good</th>
+                        <th width="10%" class="text-center">Good as New</th>
+                        <th width="10%" class="text-center">N/A</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="inspection : ${visualInspections}">
+                        <td th:text="${inspection.name}"></td>
+                        <td class="text-center">
+                            <span th:if="${inspection.status == 'Very Poor'}" class="badge bg-danger">✓</span>
+                        </td>
+                        <td class="text-center">
+                            <span th:if="${inspection.status == 'Poor'}" class="badge bg-warning">✓</span>
+                        </td>
+                        <td class="text-center">
+                            <span th:if="${inspection.status == 'Neutral'}" class="badge bg-secondary">✓</span>
+                        </td>
+                        <td class="text-center">
+                            <span th:if="${inspection.status == 'Good'}" class="badge bg-primary">✓</span>
+                        </td>
+                        <td class="text-center">
+                            <span th:if="${inspection.status == 'Good as New'}" class="badge bg-success">✓</span>
+                        </td>
+                        <td class="text-center">
+                            <span th:if="${inspection.status == 'N/A'}" class="badge bg-dark">✓</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
