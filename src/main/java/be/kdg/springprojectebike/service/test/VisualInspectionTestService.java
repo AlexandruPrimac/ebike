@@ -25,12 +25,11 @@ public class VisualInspectionTestService {
     }
 
     @Transactional
-    public VisualInspectionTest updateInspectionStatus(UUID inspectionTestId, ConditionStatus status, String remarks) {
+    public VisualInspectionTest updateInspectionStatus(UUID inspectionTestId, ConditionStatus status) {
         VisualInspectionTest inspectionTest = visualInspectionTestRepository.findById(inspectionTestId)
                 .orElseThrow(() -> new EntityNotFoundException("Inspection not found"));
 
         inspectionTest.setStatus(status);
-        inspectionTest.setRemarks(remarks);
         return visualInspectionTestRepository.save(inspectionTest);
     }
 }

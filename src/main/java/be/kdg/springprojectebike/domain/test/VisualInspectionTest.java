@@ -30,6 +30,4 @@ public class VisualInspectionTest {
 
     @Enumerated(EnumType.STRING)
     private ConditionStatus status = ConditionStatus.NOT_CHECKED;
-
-    private String remarks;
 }

@@ -7,7 +7,6 @@ import java.util.UUID;
 public record VisualInspectionTestDto(
         UUID uuid,
         String visualInspectionName,
-        ConditionStatus conditionStatus,
-        String remarks
+        ConditionStatus conditionStatus
 ) {
 }
