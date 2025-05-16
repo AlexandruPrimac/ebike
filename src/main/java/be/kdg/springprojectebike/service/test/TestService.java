@@ -3,6 +3,7 @@ package be.kdg.springprojectebike.service.test;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.*;
+import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
 import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
@@ -37,6 +38,8 @@ public class TestService {
     private final CustomerBikeRepository customerBikeRepository;
     private final PlannedTestRepository plannedTestRepository;
     private final TestPlannedTestRepository testPlannedTestRepository;
+    private final VisualInspectionRepository visualInspectionRepository;
+    private final VisualInspectionTestRepository visualInspectionTestRepository;
     private final CheckRepository checkRepository;
     private final TestCheckRepository testCheckRepository;
     private final LocationRepository locationRepository;
@@ -91,6 +94,19 @@ public class TestService {
 
         //Save all TestCheck associations
         testCheckRepository.saveAll(testChecks);
+
+        // Create VisualInspectionTest records for all default inspections
+        List<VisualInspection> defaultInspections = visualInspectionRepository.findAll();
+        List<VisualInspectionTest> inspectionTests = defaultInspections.stream()
+                .map(inspection -> {
+                    VisualInspectionTest inspectionTest = new VisualInspectionTest();
+                    inspectionTest.setVisualInspection(inspection);
+                    inspectionTest.setTest(finalTest);
+                    inspectionTest.setStatus(ConditionStatus.NOT_CHECKED);
+                    return inspectionTest;
+                })
+                .collect(Collectors.toList());
+        visualInspectionTestRepository.saveAll(inspectionTests);
 
         // Save the test again after setting QR code
         testRepository.save(test);

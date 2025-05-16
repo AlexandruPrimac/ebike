@@ -47,7 +47,7 @@ public class Test extends BaseEntity {
     private List<TestCheck> testChecks;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<VisualInspection> visualInspections;
+    private List<VisualInspectionTest> visualInspectionTests;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
     private List<FunctionalOperation> functionalOperations;
