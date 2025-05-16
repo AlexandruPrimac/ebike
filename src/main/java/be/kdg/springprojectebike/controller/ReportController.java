@@ -3,6 +3,7 @@ package be.kdg.springprojectebike.controller;
 import be.kdg.springprojectebike.controller.viewmodel.*;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.report.Report;
+import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.report.ReportService;
 import be.kdg.springprojectebike.util.SecurityUtils;
@@ -34,8 +35,10 @@ public class ReportController {
         reportService.generateNominalLoadTest(id);
         reportService.generateBearingTest(id);
         reportService.generateResultOverview(id);
+        reportService.generateTotalScore(id);
 
         Report report = reportService.getTestById(id);
+        Test test = report.getTestPlannedTest().getTest();
 
         CustomerBike customerBike = report.getTestPlannedTest().getTest().getCustomerBike();
         modelAndView.addObject("customerBike", CustomerBikeViewModel.from(customerBike));
@@ -43,11 +46,13 @@ public class ReportController {
         modelAndView.addObject("battery", BatteryViewModel.from(customerBike.getBattery()));
         modelAndView.addObject("motor", MotorViewModel.from(customerBike.getBike().getMotor()));
         modelAndView.addObject("gearSystem", GearSystemViewModel.from(customerBike.getBike().getGearSystem()));
+        modelAndView.addObject("reportHeader", ReportHeaderViewModel.from(test.getLocation().getWorkshopName(), test.getCreatedAt(), report.getScore()));
         modelAndView.addObject("batteryTestMax", BatteryTestMaxViewModel.from(report.getBatteryTestMax()));
         modelAndView.addObject("nominalLoadTest", NominalLoadTestViewModel.from(report.getNominalLoadTest()));
         modelAndView.addObject("bearingTest", BearingTestViewModel.from(report.getBearingTest()));
         modelAndView.addObject("resultOverview", ResultOverviewViewModel.from(report.getResultOverview()));
         modelAndView.addObject("visualInspections", VisualInspectionTestViewModel.fromList(reportService.getVisualInspection(id)));
+        modelAndView.addObject("functionalOperations", FunctionalOperationTestViewModel.fromList(reportService.getFunctionalOperation(id)));
 
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 

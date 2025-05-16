@@ -24,7 +24,7 @@ public class Report extends BaseEntity {
     @Column(name = "qr_code")
     private String qrCodeFilePath;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "score_uuid")
     private Score score;
 

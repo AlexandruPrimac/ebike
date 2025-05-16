@@ -1,14 +1,11 @@
 package be.kdg.springprojectebike.service.report;
 
 import be.kdg.springprojectebike.domain.report.*;
-import be.kdg.springprojectebike.domain.test.DataFrame;
-import be.kdg.springprojectebike.domain.test.TestPlannedTest;
-import be.kdg.springprojectebike.domain.test.VisualInspectionTest;
-import be.kdg.springprojectebike.processor.BatteryTestProcessor;
-import be.kdg.springprojectebike.processor.BearingTestProcess;
-import be.kdg.springprojectebike.processor.NominalLoadTestProcessor;
-import be.kdg.springprojectebike.processor.ResultOverviewProcessor;
+import be.kdg.springprojectebike.domain.test.*;
+import be.kdg.springprojectebike.processor.*;
 import be.kdg.springprojectebike.repository.report.ReportRepository;
+import be.kdg.springprojectebike.repository.test.FunctionalOperationRepository;
+import be.kdg.springprojectebike.repository.test.FunctionalOperationTestRepository;
 import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.test.VisualInspectionTestRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +26,9 @@ public class ReportService {
     private final NominalLoadTestProcessor nominalLoadTestProcessor;
     private final BearingTestProcess bearingTestProcess;
     private final ResultOverviewProcessor resultOverviewProcessor;
+    private final ResultScoreProcessor resultScoreProcessor;
+    private final FunctionalOperationRepository functionalOperationRepository;
+    private final FunctionalOperationTestRepository functionalOperationTestRepository;
 
     public Report getTestById(UUID id) {
 
@@ -91,13 +91,32 @@ public class ReportService {
         reportRepository.save(report);
     }
 
+    public void generateTotalScore(UUID reportUuid) {
+        Report report = reportRepository.findById(reportUuid)
+                .orElseThrow(() -> new IllegalArgumentException("Report not found"));
+
+        Score score = resultScoreProcessor.process(report.getResultOverview().getScore(), + report.getBatteryTestMax().getScore(), report.getBearingTest().getScore(), report.getNominalLoadTest().getScore());
+        report.setScore(score);
+        reportRepository.save(report);
+    }
+
     public List<VisualInspectionTest> getVisualInspection(UUID reportUuid) {
         Report report = reportRepository.findById(reportUuid)
                 .orElseThrow(() -> new IllegalArgumentException("Report not found"));
 
         UUID testUuid = report.getTestPlannedTest().getTest().getUuid();
 
-        List<VisualInspectionTest> visualInspectionTests =  visualInspectionTestRepository.findByTestUuid(testUuid);
+        List<VisualInspectionTest> visualInspectionTests = visualInspectionTestRepository.findByTestUuid(testUuid);
         return visualInspectionTests;
+    }
+
+    public List<FunctionalOperationTest> getFunctionalOperation(UUID reportUuid) {
+        Report report = reportRepository.findById(reportUuid)
+                .orElseThrow(() -> new IllegalArgumentException("Report not found"));
+
+        UUID testUuid = report.getTestPlannedTest().getTest().getUuid();
+
+        List<FunctionalOperationTest> functionalOperationTests = functionalOperationTestRepository.findByTestUuid(testUuid);
+        return functionalOperationTests;
     }
 }

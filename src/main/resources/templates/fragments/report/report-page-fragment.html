@@ -8,9 +8,13 @@ batteryTestMax,
 nominalLoadTest,
 bearingTest,
 resultOverview,
-visualInspections
+visualInspections,
+reportHeader,
+functionalOperations
 )" class="data-page container py-5">
 
+    <!-- Report Header -->
+    <div th:replace="~{fragments/report/report-header :: report-header(reportHeader=${reportHeader})}"></div>
 
     <!-- Bike Information -->
     <div th:replace="~{fragments/report/report-bike-fragment :: report-bike(
@@ -35,4 +39,8 @@ visualInspections
 
     <!-- Bearing Test -->
     <div th:replace="~{fragments/report/report-test-bearing :: report-bearing-test(bearingTest=${bearingTest})}"></div>
+
+    <!-- Functional Operations -->
+    <div th:replace="~{fragments/report/report-functional-operations :: report-functional-operations(functionalOperations=${functionalOperations})}"></div>
+
 </div>

@@ -4,6 +4,7 @@ import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
+import be.kdg.springprojectebike.domain.test.enums.FunctionStatus;
 import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
@@ -40,6 +41,8 @@ public class TestService {
     private final TestPlannedTestRepository testPlannedTestRepository;
     private final VisualInspectionRepository visualInspectionRepository;
     private final VisualInspectionTestRepository visualInspectionTestRepository;
+    private final FunctionalOperationRepository functionalOperationRepository;
+    private final FunctionalOperationTestRepository functionalOperationTestRepository;
     private final CheckRepository checkRepository;
     private final TestCheckRepository testCheckRepository;
     private final LocationRepository locationRepository;
@@ -107,6 +110,19 @@ public class TestService {
                 })
                 .collect(Collectors.toList());
         visualInspectionTestRepository.saveAll(inspectionTests);
+
+        // Create FunctionOperationTest records for all default operations
+        List<FunctionalOperation> defaultOperations = functionalOperationRepository.findAll();
+        List<FunctionalOperationTest> operationTests = defaultOperations.stream()
+                .map(operation -> {
+                    FunctionalOperationTest operationTest = new FunctionalOperationTest();
+                    operationTest.setFunctionalOperation(operation);
+                    operationTest.setTest(finalTest);
+                    operationTest.setStatus(FunctionStatus.NOT_CHECKED);
+                    return operationTest;
+                })
+                .collect(Collectors.toList());
+        functionalOperationTestRepository.saveAll(operationTests);
 
         // Save the test again after setting QR code
         testRepository.save(test);
