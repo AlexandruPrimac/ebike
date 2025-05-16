@@ -33,6 +33,7 @@ public class ReportController {
         reportService.generateBatteryTestMax(id);
         reportService.generateNominalLoadTest(id);
         reportService.generateBearingTest(id);
+        reportService.generateResultOverview(id);
 
         Report report = reportService.getTestById(id);
 
@@ -45,6 +46,7 @@ public class ReportController {
         modelAndView.addObject("batteryTestMax", BatteryTestMaxViewModel.from(report.getBatteryTestMax()));
         modelAndView.addObject("nominalLoadTest", NominalLoadTestViewModel.from(report.getNominalLoadTest()));
         modelAndView.addObject("bearingTest", BearingTestViewModel.from(report.getBearingTest()));
+        modelAndView.addObject("resultOverview", ResultOverviewViewModel.from(report.getResultOverview()));
 
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 

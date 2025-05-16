@@ -17,20 +17,16 @@ public class ResultOverview {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "motor_power_max_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private OverviewBase motorPowerMax;
 
-    @ManyToOne
-    @JoinColumn(name = "motor_torque_max_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private OverviewBase motorTorqueMax;
 
-    @ManyToOne
-    @JoinColumn(name = "assist_power_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private OverviewBase assistPower;
 
-    @ManyToOne
-    @JoinColumn(name = "wheel_power_max_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private OverviewBase wheelPowerMax;
 
     private Integer score;

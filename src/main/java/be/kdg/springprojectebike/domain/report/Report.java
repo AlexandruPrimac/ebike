@@ -37,8 +37,7 @@ public class Report extends BaseEntity {
     @OneToOne(cascade = CascadeType.PERSIST)
     private BatteryTestMax batteryTestMax;
 
-    @ManyToOne
-    @JoinColumn(name = "result_overview_id")
+    @OneToOne(cascade = CascadeType.PERSIST)
     private ResultOverview resultOverview;
 
     @OneToOne

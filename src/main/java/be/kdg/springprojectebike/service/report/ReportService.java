@@ -1,14 +1,12 @@
 package be.kdg.springprojectebike.service.report;
 
-import be.kdg.springprojectebike.domain.report.BatteryTestMax;
-import be.kdg.springprojectebike.domain.report.BearingTest;
-import be.kdg.springprojectebike.domain.report.NominalLoadTest;
-import be.kdg.springprojectebike.domain.report.Report;
+import be.kdg.springprojectebike.domain.report.*;
 import be.kdg.springprojectebike.domain.test.DataFrame;
 import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.processor.BatteryTestProcessor;
 import be.kdg.springprojectebike.processor.BearingTestProcess;
 import be.kdg.springprojectebike.processor.NominalLoadTestProcessor;
+import be.kdg.springprojectebike.processor.ResultOverviewProcessor;
 import be.kdg.springprojectebike.repository.report.ReportRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +24,7 @@ public class ReportService {
     private final BatteryTestProcessor batteryTestProcessor;
     private final NominalLoadTestProcessor nominalLoadTestProcessor;
     private final BearingTestProcess bearingTestProcess;
+    private final ResultOverviewProcessor resultOverviewProcessor;
 
     public Report getTestById(UUID id) {
 
@@ -73,6 +72,18 @@ public class ReportService {
 
         BearingTest bearingTest = bearingTestProcess.process(dataFrames);
         report.setBearingTest(bearingTest);
+        reportRepository.save(report);
+    }
+
+    public void generateResultOverview(UUID reportUuid) {
+        Report report = reportRepository.findById(reportUuid)
+                .orElseThrow(() -> new IllegalArgumentException("Report not found"));
+
+        TestPlannedTest testPlannedTest = report.getTestPlannedTest();
+        List<DataFrame> dataFrames = testPlannedTest.getDataFrames();
+
+        ResultOverview resultOverview = resultOverviewProcessor.process(dataFrames);
+        report.setResultOverview(resultOverview);
         reportRepository.save(report);
     }
 }
