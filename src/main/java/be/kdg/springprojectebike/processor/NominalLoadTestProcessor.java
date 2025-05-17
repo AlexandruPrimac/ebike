@@ -11,8 +11,7 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -54,24 +53,24 @@ public class NominalLoadTestProcessor {
     }
 
     private double calculateContinuousLoad(List<DataPoint> points) {
+        List<Double> powerValues = new ArrayList<>();
         Map<String, List<DataPoint>> grouped = points.stream()
                 .filter(p -> p.getName().equals("batteryVoltage") || p.getName().equals("batteryCurrent"))
                 .collect(Collectors.groupingBy(DataPoint::getName));
 
-        List<DataPoint> voltagePoints = grouped.getOrDefault("batteryVoltage", List.of());
-        List<DataPoint> currentPoints = grouped.getOrDefault("batteryCurrent", List.of());
+        List<DataPoint> voltages = grouped.get("batteryVoltage");
+        List<DataPoint> currents = grouped.get("batteryCurrent");
 
-        int minSize = Math.min(voltagePoints.size(), currentPoints.size());
-        if (minSize == 0) return 0.0;
-
-        double totalPower = 0.0;
-        for (int i = 0; i < minSize; i++) {
-            double voltage = voltagePoints.get(i).getValue();
-            double current = currentPoints.get(i).getValue();
-            totalPower += voltage * current;
+        if (voltages == null || currents == null || voltages.size() != currents.size()) {
+            log.warn("Voltage/current data mismatch");
+            return 0.0;
         }
 
-        return totalPower / minSize;
+        for (int i = 0; i < voltages.size(); i++) {
+            powerValues.add(voltages.get(i).getValue() * currents.get(i).getValue());
+        }
+
+        return Math.round(powerValues.stream().mapToDouble(d -> d).average().orElse(0.0));
     }
 
     private double calculateTemperatureIncrease(List<DataPoint> points) {
@@ -87,8 +86,11 @@ public class NominalLoadTestProcessor {
     }
 
     private int calculateScore(double continuousLoad, double tempIncrease) {
-        if (continuousLoad >= 250 && tempIncrease <= 10) return 97;
-        if (continuousLoad >= 200 && tempIncrease <= 15) return 85;
-        return 70;
+        double loadScore = Math.min(continuousLoad / 250.0, 1.0);
+        double tempPenalty = Math.min(tempIncrease / 20.0, 1.0);
+
+        double score = (loadScore * 0.7 + (1 - tempPenalty) * 0.3) * 100;
+        return (int) Math.round(score);
     }
+
 }

@@ -71,27 +71,25 @@ public class BatteryTestProcessor {
         return batteryTestMax;
     }
 
-
     private double calculateAverageBySearch(List<DataPoint> points, String search) {
         DoubleSummaryStatistics stats = points.stream()
                 .filter(p -> p.getName().equals(search))
                 .mapToDouble(DataPoint::getValue)
                 .summaryStatistics();
 
-        log.info("{} stats: {}", search, stats);
+        log.debug("{} stats: {}", search, stats);
 
         return stats.getAverage();
     }
-
 
     private double calculateAvailableCapacity(double current, double voltage, double capacity) {
         double watts = current * voltage;
         double pointCapacity = capacity / 100;
         double availableCapacity = watts * pointCapacity;
 
-        log.info("Watts: {}", watts);
-        log.info("pointCapacity: {}", pointCapacity);
-        log.info("Available capacity: {}", availableCapacity);
+        log.debug("Watts: {}", watts);
+        log.debug("pointCapacity: {}", pointCapacity);
+        log.debug("Available capacity: {}", availableCapacity);
 
         return Math.round(availableCapacity);
     }
