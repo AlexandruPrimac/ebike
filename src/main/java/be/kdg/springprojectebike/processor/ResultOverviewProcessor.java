@@ -56,7 +56,6 @@ public class ResultOverviewProcessor {
         wheelPowerMax.setDeviation(15.2);
         wheelPowerMax.setUnit(Unit.WATT);
 
-
         ResultOverview resultOverview = new ResultOverview();
         resultOverview.setMotorPowerMax(motorPowerMax);
         resultOverview.setMotorTorqueMax(motorTorqueMax);

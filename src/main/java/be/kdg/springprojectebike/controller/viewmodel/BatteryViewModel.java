@@ -9,8 +9,8 @@ import java.util.UUID;
 
 public record BatteryViewModel(
         UUID uuid,
-        Integer capacity,
-        Integer health,
+        Double capacity,
+        Double health,
         BatteryHealth batteryHealth,
         Instant createdAt,
         Instant updatedAt

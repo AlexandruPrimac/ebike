@@ -1,5 +1,8 @@
 package be.kdg.springprojectebike.service.report;
 
+import be.kdg.springprojectebike.domain.bike.Battery;
+import be.kdg.springprojectebike.domain.bike.Bike;
+import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.report.*;
 import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.processor.*;
@@ -27,14 +30,12 @@ public class ReportService {
     private final BearingTestProcess bearingTestProcess;
     private final ResultOverviewProcessor resultOverviewProcessor;
     private final ResultScoreProcessor resultScoreProcessor;
-    private final FunctionalOperationRepository functionalOperationRepository;
     private final FunctionalOperationTestRepository functionalOperationTestRepository;
 
     public Report getTestById(UUID id) {
 
         Report report = reportRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Report not found"));
-
 
         return report;
     }
@@ -48,7 +49,10 @@ public class ReportService {
         TestPlannedTest testPlannedTest = report.getTestPlannedTest();
         List<DataFrame> dataFrames = testPlannedTest.getDataFrames();
 
-        BatteryTestMax result = batteryTestProcessor.process(dataFrames);
+        CustomerBike customerBike = testPlannedTest.getTest().getCustomerBike();
+        Battery battery = customerBike.getBattery();
+
+        BatteryTestMax result = batteryTestProcessor.process(dataFrames, battery);
 
         report.setBatteryTestMax(result);
         reportRepository.save(report);
