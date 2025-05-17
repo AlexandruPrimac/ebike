@@ -14,6 +14,7 @@ import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -232,4 +233,21 @@ public class TestService {
         return test.getTestStatus();
     }
 
+    @Transactional
+    public void archiveTest(UUID testId) {
+        Test test = testRepository.findById(testId)
+                .orElseThrow(() -> new EntityNotFoundException("Test not found"));
+
+        test.setTestStatus(TestStatus.ARCHIVED);
+        testRepository.save(test);
+    }
+
+
+    public void unarchiveTest(UUID testId) {
+        Test test = testRepository.findById(testId)
+                .orElseThrow(() -> new EntityNotFoundException("Test not found"));
+
+        test.setTestStatus(TestStatus.NOT_STARTED);
+        testRepository.save(test);
+    }
 }

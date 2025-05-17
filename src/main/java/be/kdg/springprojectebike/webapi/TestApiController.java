@@ -56,6 +56,21 @@ public class TestApiController {
         return ResponseEntity.ok(tests);
     }
 
+    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPER_ADMIN')")
+    @PostMapping("/archive/{id}")
+    public ResponseEntity<Void> archiveTest(@PathVariable UUID id) {
+        testService.archiveTest(id); // Call your service
+        return ResponseEntity.ok().build();
+    }
+
+    @PreAuthorize("hasRole('ADMIN') or hasRole('SUPER_ADMIN')")
+    @PostMapping("/unarchive/{id}")
+    public ResponseEntity<Void> unarchiveTest(@PathVariable UUID id){
+        testService.unarchiveTest(id);
+        return ResponseEntity.ok().build();
+    }
+
+
     @GetMapping("/test-types")
     public ResponseEntity<List<PlannedTestDto>> getAllPlannedTests() {
         List<PlannedTestDto> plannedTests = plannedTestService.getAllPlannedTests().stream()
