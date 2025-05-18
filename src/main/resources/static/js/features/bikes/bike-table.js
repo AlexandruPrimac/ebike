@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const bikeTableBody = document.querySelector("#bikeTable tbody");
 
-
     fetch('/api/bikes')
         .then(response => response.json())
         .then(data => {

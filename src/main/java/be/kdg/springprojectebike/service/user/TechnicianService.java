@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.service.user;
 
+import be.kdg.springprojectebike.controller.viewmodel.TechnicianViewModel;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
@@ -74,6 +75,7 @@ public class TechnicianService {
 
     /**
      * creates a technician
+     *
      * @param addTechnicianDto
      * @return
      */
@@ -90,7 +92,8 @@ public class TechnicianService {
 
     /**
      * Updates a technician's details.
-     * @param id Technician UUID
+     *
+     * @param id               Technician UUID
      * @param putTechnicianDto Updated fields
      * @return Updated Technician
      * @throws NotFoundException If technician is not found
@@ -112,5 +115,11 @@ public class TechnicianService {
 
         logger.info("Technician updated successfully: {}", technician);
         return technicianRepository.save(technician);
+    }
+
+    public List<TechnicianViewModel> getAllTechnicians() {
+        return technicianRepository.findAll().stream()
+                .map(TechnicianViewModel::from)
+                .toList();
     }
 }
