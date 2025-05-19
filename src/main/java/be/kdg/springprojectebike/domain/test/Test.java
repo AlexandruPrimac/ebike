@@ -40,10 +40,6 @@ public class Test extends BaseEntity {
     private Technician technician;
 
     @ManyToOne
-    @JoinColumn(name = "score_uuid")
-    private Score score;
-
-    @ManyToOne
     @JoinColumn(name = "location_uuid")
     private Location location;
 
@@ -51,10 +47,10 @@ public class Test extends BaseEntity {
     private List<TestCheck> testChecks;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<VisualInspection> visualInspections;
+    private List<VisualInspectionTest> visualInspectionTests;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
-    private List<FunctionalOperation> functionalOperations;
+    private List<FunctionalOperationTest> functionalOperationTests;
 
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY, mappedBy = "test")
     private List<TestPlannedTest> plannedTests;

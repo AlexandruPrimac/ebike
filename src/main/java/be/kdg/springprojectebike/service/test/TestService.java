@@ -1,12 +1,16 @@
 package be.kdg.springprojectebike.service.test;
 
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
+import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.*;
+import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
+import be.kdg.springprojectebike.domain.test.enums.FunctionStatus;
 import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
+import be.kdg.springprojectebike.repository.location.LocationRepository;
 import be.kdg.springprojectebike.repository.test.*;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
@@ -35,8 +39,13 @@ public class TestService {
     private final CustomerBikeRepository customerBikeRepository;
     private final PlannedTestRepository plannedTestRepository;
     private final TestPlannedTestRepository testPlannedTestRepository;
+    private final VisualInspectionRepository visualInspectionRepository;
+    private final VisualInspectionTestRepository visualInspectionTestRepository;
+    private final FunctionalOperationRepository functionalOperationRepository;
+    private final FunctionalOperationTestRepository functionalOperationTestRepository;
     private final CheckRepository checkRepository;
     private final TestCheckRepository testCheckRepository;
+    private final LocationRepository locationRepository;
     private final QRCodeService qrCodeService;
 
     /**
@@ -51,11 +60,15 @@ public class TestService {
 
         // Fetch the technician and bike
         CustomerBike bike = customerBikeRepository.findById(addTestDto.bikeId())
-                .orElseThrow(() -> new IllegalArgumentException("Bike not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Bike not found!"));
+
+        Location location = locationRepository.findById(addTestDto.locationId())
+                .orElseThrow(() -> new IllegalArgumentException("Location not found!"));
 
         // Create a new Test object
         Test test = new Test();
         test.setCustomerBike(bike);
+        test.setLocation(location);
         test.setTestStatus(TestStatus.NOT_ASSIGNED);
 
         // Save the main test to generate the UUID
@@ -84,6 +97,32 @@ public class TestService {
 
         //Save all TestCheck associations
         testCheckRepository.saveAll(testChecks);
+
+        // Create VisualInspectionTest records for all default inspections
+        List<VisualInspection> defaultInspections = visualInspectionRepository.findAll();
+        List<VisualInspectionTest> inspectionTests = defaultInspections.stream()
+                .map(inspection -> {
+                    VisualInspectionTest inspectionTest = new VisualInspectionTest();
+                    inspectionTest.setVisualInspection(inspection);
+                    inspectionTest.setTest(finalTest);
+                    inspectionTest.setStatus(ConditionStatus.NOT_CHECKED);
+                    return inspectionTest;
+                })
+                .collect(Collectors.toList());
+        visualInspectionTestRepository.saveAll(inspectionTests);
+
+        // Create FunctionOperationTest records for all default operations
+        List<FunctionalOperation> defaultOperations = functionalOperationRepository.findAll();
+        List<FunctionalOperationTest> operationTests = defaultOperations.stream()
+                .map(operation -> {
+                    FunctionalOperationTest operationTest = new FunctionalOperationTest();
+                    operationTest.setFunctionalOperation(operation);
+                    operationTest.setTest(finalTest);
+                    operationTest.setStatus(FunctionStatus.NOT_CHECKED);
+                    return operationTest;
+                })
+                .collect(Collectors.toList());
+        functionalOperationTestRepository.saveAll(operationTests);
 
         // Save the test again after setting QR code
         testRepository.save(test);

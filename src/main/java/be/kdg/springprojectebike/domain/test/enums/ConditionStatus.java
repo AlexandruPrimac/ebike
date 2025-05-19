@@ -9,7 +9,8 @@ public enum ConditionStatus {
     NEUTRAL("Neutral"),
     GOOD("Good"),
     GOOD_AS_NEW("Good as New"),
-    NOT_APPLICABLE("N/A");
+    NOT_APPLICABLE("N/A"),
+    NOT_CHECKED("Not Checked");
 
     private final String displayName;
 

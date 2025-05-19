@@ -71,6 +71,9 @@ dependencies {
 	implementation("com.google.zxing:core:3.5.2")
 	implementation("com.google.zxing:javase:3.5.2")
 
+	// Email System
+	implementation("org.springframework.boot:spring-boot-starter-mail")
+
 	// Development Tools
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")

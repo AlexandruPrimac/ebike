@@ -1,0 +1,50 @@
+<div th:fragment="report-overview-test(resultOverview)">
+  <div class="card mb-4">
+    <div class="card-header bg-info text-white">
+      <h5 class="mb-0">Test Results Overview</h5>
+    </div>
+    <div class="card-body">
+      <table class="table table-bordered">
+        <thead>
+        <tr>
+          <th>Test</th>
+          <th>Value</th>
+          <th>Deviation</th>
+          <th>Unit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td th:text="${resultOverview.motorPowerMaxName}"></td>
+          <td th:text="${resultOverview.motorPowerMaxResult}"></td>
+          <td th:text="${resultOverview.motorPowerMaxDeviation + ' %'}"></td>
+          <td th:text="${resultOverview.motorPowerMaxUnit}"></td>
+        </tr>
+        <tr>
+          <td th:text="${resultOverview.motorTorqueMaxName}"></td>
+          <td th:text="${resultOverview.motorTorqueMaxResult}"></td>
+          <td th:text="${resultOverview.motorTorqueMaxDeviation + ' %'}"></td>
+          <td th:text="${resultOverview.motorTorqueMaxUnit}"></td>
+        </tr>
+        <tr>
+          <td th:text="${resultOverview.assistPowerName}"></td>
+          <td th:text="${resultOverview.assistPowerResult}"></td>
+          <td th:text="${resultOverview.assistPowerDeviation + ' %'}"></td>
+          <td th:text="${resultOverview.assistPowerUnit}"></td>
+        </tr>
+        <tr>
+          <td th:text="${resultOverview.wheelPowerMaxName}"></td>
+          <td th:text="${resultOverview.wheelPowerMaxResult}"></td>
+          <td th:text="${resultOverview.wheelPowerMaxDeviation + ' %'}"></td>
+          <td th:text="${resultOverview.wheelPowerMaxUnit}"></td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="mt-3">
+        <strong>Score:</strong>
+        <span th:text="${resultOverview.score}"></span>
+      </div>
+    </div>
+  </div>
+</div>
