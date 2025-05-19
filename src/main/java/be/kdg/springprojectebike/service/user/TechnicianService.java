@@ -122,4 +122,15 @@ public class TechnicianService {
                 .map(TechnicianViewModel::from)
                 .toList();
     }
+
+    public Technician add(String username, String firstName, String lastName, String email, String password) {
+        Technician technician = new Technician();
+        logger.info("Adding user: {}", technician);
+        technician.setUsername(username);
+        technician.setFirstName(firstName);
+        technician.setLastName(lastName);
+        technician.setEmail(email);
+        technician.setPassword(passwordEncoder.encode(password));
+        return technicianRepository.save(technician);
+    }
 }

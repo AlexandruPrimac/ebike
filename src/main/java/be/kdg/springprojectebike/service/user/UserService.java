@@ -1,15 +1,22 @@
 package be.kdg.springprojectebike.service.user;
 
-import be.kdg.springprojectebike.webapi.dto.response.UserDto;
-import be.kdg.springprojectebike.security.CustomUserDetails;
+import be.kdg.springprojectebike.domain.user.Admin;
+import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.domain.user.User;
+import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.user.UserRepository;
+import be.kdg.springprojectebike.security.CustomUserDetails;
+import be.kdg.springprojectebike.webapi.dto.response.UserDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.UserMapper;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 
@@ -22,12 +29,16 @@ public class UserService {
     private final static Logger logger = LoggerFactory.getLogger(UserService.class);
 
     private final UserRepository userRepository;
+    private final TestRepository testRepository;
+    private final PasswordEncoder passwordEncoder;
 
     //Mappers
     private final UserMapper userMapper;
 
-    public UserService(UserRepository userRepository, UserMapper userMapper) {
+    public UserService(UserRepository userRepository, TestRepository testRepository, PasswordEncoder passwordEncoder, UserMapper userMapper) {
         this.userRepository = userRepository;
+        this.testRepository = testRepository;
+        this.passwordEncoder = passwordEncoder;
         this.userMapper = userMapper;
     }
 
@@ -37,7 +48,7 @@ public class UserService {
      *
      * @param userDetails The details of the currently authenticated user, including their role and authorities.
      * @return A list of {@link UserDto} objects representing the users that the current user is authorized to view.
-     *         Each {@link UserDto} contains the user's details and role.
+     * Each {@link UserDto} contains the user's details and role.
      * @see CustomUserDetails
      * @see UserDto
      */
@@ -78,5 +89,48 @@ public class UserService {
         };
     }
 
+    public void save(User user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        userRepository.save(user);
+    }
+
+    @Transactional
+    public Admin promoteTechnicianToAdmin(UUID technicianId) {
+        User user = userRepository.findById(technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("Technician not found"));
+
+        if (!(user instanceof Technician technician)) {
+            throw new IllegalStateException("User is not a technician");
+        }
+
+        // Create new Admin entity with the same information as the technician account
+        Admin admin = new Admin();
+        admin.setUsername(technician.getUsername());
+        admin.setEmail(technician.getEmail());
+        admin.setPassword(technician.getPassword());
+        admin.setFirstName(technician.getFirstName());
+        admin.setLastName(technician.getLastName());
+
+        // Transfer related bikes if needed
+        admin.setBikes(new ArrayList<>(technician.getBikes()));
+
+        // Save the new admin first (to avoid orphan issues)
+        userRepository.save(admin);
+
+        testRepository.clearTechnicianReference(technicianId);
+
+        // Delete the old technician
+        userRepository.delete(technician);
+
+        return admin;
+    }
+
+    public List<Technician> getAllTechnicians() {
+        return userRepository.findAll().stream()
+                .filter(user -> user instanceof Technician)
+                .map(user -> (Technician) user)
+                .collect(Collectors.toList());
+    }
 }
 
