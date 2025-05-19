@@ -11,6 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
@@ -27,6 +28,11 @@ public class TestController {
 
     private final TestService testService;
     private final TechnicianService technicianService;
+
+    @ModelAttribute("metricsAll")
+    public List<String> metricsAll() {
+        return List.of("batteryVoltage", "batteryCurrent", "motorPower", "speed");
+    }
 
     @GetMapping("/{id}/report")
     public ModelAndView getTestDetails(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {

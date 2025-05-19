@@ -1,5 +1,6 @@
 <div th:fragment="test-body">
-    <!-- Start Test Button -->
+
+    <!-- ── Start-Test button (unchanged) ─────────────────────────── -->
     <div class="container mt-4">
         <div id="start-button">
             <div class="row" th:if="${#strings.trim(test.testStatus) == 'NOT_STARTED'}">
@@ -12,73 +13,112 @@
         </div>
     </div>
 
+    <!-- ── TAB navigation ────────────────────────────────────────── -->
     <div class="container mt-4">
-        <div class="card shadow-sm mb-4">
-            <div class="card-header bg-primary text-white">
-                <h2 class="h4 mb-0">Test Details</h2>
-            </div>
-            <div class="card-body">
-                <!-- Test Details -->
-                <div id="test-details-reload">
-                    <div th:replace="~{fragments/test/test-details-fragment :: test-details}"></div>
-                </div>
+        <ul class="nav nav-tabs" id="testTabs" role="tablist">
 
-                <!-- Bike Information -->
-                <div class="card mb-4">
-                    <div class="card-header bg-light">
-                        <h3 class="h5 mb-0">Bike Information</h3>
+            <!-- Info / default tab -->
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="info-tab"
+                        data-bs-toggle="tab" data-bs-target="#info"
+                        type="button" role="tab">
+                    Info
+                </button>
+            </li>
+
+            <!-- NEW Visual tab -->
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="visual-tab"
+                        data-bs-toggle="tab" data-bs-target="#visual"
+                        type="button" role="tab">
+                    Visual
+                </button>
+            </li>
+        </ul>
+
+        <!-- ── Tab-pane containers ───────────────────────────────── -->
+        <div class="tab-content mt-3" id="testTabContent">
+
+            <!-- ▼ Info pane: 100 % your previous markup ▼ -->
+            <div class="tab-pane fade show active" id="info" role="tabpanel"
+                 aria-labelledby="info-tab">
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="h4 mb-0">Test Details</h2>
                     </div>
                     <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <p><strong>Brand:</strong> <span th:text="${bike.brandName()}"></span></p>
-                                <p><strong>Model:</strong> <span th:text="${bike.modelName()}"></span></p>
+
+                        <!-- Test Details -->
+                        <div id="test-details-reload">
+                            <div th:replace="~{fragments/test/test-details-fragment :: test-details}"></div>
+                        </div>
+
+                        <!-- Bike Information -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h3 class="h5 mb-0">Bike Information</h3>
                             </div>
-                            <div class="col-md-4">
-                                <p><strong>Frame Number:</strong> <span th:text="${customerBike.frameNumber()}"></span></p>
-                                <p><strong>Size:</strong> <span th:text="${customerBike.bikeSize()}"></span></p>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <p><strong>Brand:</strong> <span th:text="${bike.brandName()}"></span></p>
+                                        <p><strong>Model:</strong> <span th:text="${bike.modelName()}"></span></p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p><strong>Frame Number:</strong> <span th:text="${customerBike.frameNumber()}"></span></p>
+                                        <p><strong>Size:</strong> <span th:text="${customerBike.bikeSize()}"></span></p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p><strong>Drive Type:</strong> <span th:text="${bike.driveType()}"></span></p>
+                                        <p><strong>Odometer:</strong> <span th:text="${customerBike.odometerReading()}"></span> km</p>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="col-md-4">
-                                <p><strong>Drive Type:</strong> <span th:text="${bike.driveType()}"></span></p>
-                                <p><strong>Odometer:</strong> <span th:text="${customerBike.odometerReading()}"></span> km</p>
+                        </div>
+
+                        <!-- Motor Information -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h3 class="h5 mb-0">Motor Information</h3>
                             </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <p><strong>Motor Type:</strong> <span id="motor-type" th:text="${motor.motorType()}"></span></p>
+                                        <p><strong>Max Assistance:</strong> <span id="max-assistance" th:text="${motor.maxAssistance()}"></span></p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p><strong>Max Power:</strong> <span id="max-power" th:text="${motor.maxMotorPower()}"></span> W</p>
+                                        <p><strong>Nominal Power:</strong> <span id="nominal-power" th:text="${motor.nominalMotorPower()}"></span> W</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p><strong>Torque:</strong> <span id="motor-torque" th:text="${motor.motorTorque()}"></span> Nm</p>
+                                        <p><strong>Max Support:</strong> <span id="max-support" th:text="${motor.maxSupport()}"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Test Checks -->
+                        <div id="test-check-reload">
+                            <div th:replace="~{fragments/test/test-check-fragment :: test-check}"></div>
+                        </div>
+
+                        <!-- Planned Tests -->
+                        <div id="test-planned-reload">
+                            <div th:replace="~{fragments/test/test-planned-fragment :: test-planned}"></div>
                         </div>
                     </div>
                 </div>
+            </div> <!-- /Info pane -->
 
-                <!-- Motor Information -->
-                <div class="card mb-4">
-                    <div class="card-header bg-light">
-                        <h3 class="h5 mb-0">Motor Information</h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <p><strong>Motor Type:</strong> <span id="motor-type" th:text="${motor.motorType()}"></span></p>
-                                <p><strong>Max Assistance:</strong> <span id="max-assistance" th:text="${motor.maxAssistance()}"></span></p>
-                            </div>
-                            <div class="col-md-4">
-                                <p><strong>Max Power:</strong> <span id="max-power" th:text="${motor.maxMotorPower()}"></span> W</p>
-                                <p><strong>Nominal Power:</strong> <span id="nominal-power" th:text="${motor.nominalMotorPower()}"></span> W</p>
-                            </div>
-                            <div class="col-md-4">
-                                <p><strong>Torque:</strong> <span id="motor-torque" th:text="${motor.motorTorque()}"></span> Nm</p>
-                                <p><strong>Max Support:</strong> <span id="max-support" th:text="${motor.maxSupport()}"></span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Test Checks -->
-                <div id="test-check-reload">
-                    <div th:replace="~{fragments/test/test-check-fragment :: test-check}"></div>
-                </div>
-
-                <!-- Planned Tests -->
-                <div id="test-planned-reload">
-                    <div th:replace="~{fragments/test/test-planned-fragment :: test-planned}"></div>
-                </div>
+            <!-- ▼ NEW Visual pane: pulls in the chart fragment ▼ -->
+            <div class="tab-pane fade" id="visual" role="tabpanel"
+                 aria-labelledby="visual-tab"
+                 th:replace="tests/visualisation :: body">
             </div>
-        </div>
-    </div>
+
+        </div><!-- /.tab-content -->
+    </div><!-- /.container -->
 </div>
