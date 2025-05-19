@@ -4,14 +4,21 @@ stages:
   - deploy
   - destroy
 
+# ---------------------------------------------------------------------------
+# Shared variables & caching
+# ---------------------------------------------------------------------------
 variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  AZURE_CREDENTIALS_FILE: "$CI_PROJECT_DIR/azure-credentials.json"   # written in before_script
 
 cache:
   paths:
     - .gradle/wrapper
     - .gradle/caches
 
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
 build:
   stage: build
   image: gradle:8.12.1-jdk21
@@ -22,59 +29,70 @@ build:
       - build/libs/*.jar
     expire_in: 1 week
 
-unit_tests:
-#  stage: test
-#  image: gradle:8.12.1-jdk21
-#  script:
-#    - gradle test
-#  artifacts:
-#    paths:
-#      - build/reports/tests/
-#    reports:
-#      junit: build/test-results/test/TEST-*.xml
-  script:
-    - echo "$AZURE_SERVICE_PRINCIPAL" > azure-credentials.json
+# ---------------------------------------------------------------------------
+# Unit tests  (uncomment when ready)
+# ---------------------------------------------------------------------------
+# unit_tests:
+#   stage: test
+#   image: gradle:8.12.1-jdk21
+#   script:
+#     - gradle test
+#   artifacts:
+#     paths:
+#       - build/reports/tests/
+#     reports:
+#       junit: build/test-results/test/TEST-*.xml
 
-sast:
-#  stage: test
-#  image: gradle:8.12.1-jdk21
-#  script:
-#    - gradle spotbugsMain
-#    - gradle checkstyleMain
-#  artifacts:
-#    paths:
-#      - build/reports/spotbugs/
-#      - build/reports/checkstyle/
-  script:
-    - echo "$AZURE_SERVICE_PRINCIPAL" > azure-credentials.json
+# ---------------------------------------------------------------------------
+# SAST / static analysis  (uncomment when ready)
+# ---------------------------------------------------------------------------
+# sast:
+#   stage: test
+#   image: gradle:8.12.1-jdk21
+#   script:
+#     - gradle spotbugsMain
+#     - gradle checkstyleMain
+#   artifacts:
+#     paths:
+#       - build/reports/spotbugs/
+#       - build/reports/checkstyle/
+
+# ---------------------------------------------------------------------------
+# Deploy to Azure
+# ---------------------------------------------------------------------------
+.deploy_template:
+  image: mcr.microsoft.com/azure-cli:2.65.0     # Microsoft’s CLI image
+  before_script:
+    # 1. Write the service-principal JSON to disk (keeps secret out of logs)
+    - echo "$AZURE_SERVICE_PRINCIPAL" > "$AZURE_CREDENTIALS_FILE"
+    # 2. Azure non-interactive login
+    - az login --service-principal \
+      --username "$AZURE_APP_ID" \
+      --password "$AZURE_PASSWORD" \
+      --tenant   "$AZURE_TENANT_ID"
+    - az account show       # optional sanity check
 
 deploy:
   stage: deploy
-  image: google/cloud-sdk:alpine
-  before_script:
-    - echo "$AZURE_SERVICE_PRINCIPAL" > azure-credentials.json
-    - az login --service-principal -u $AZURE_APP_ID -p $AZURE_PASSWORD --tenant $AZURE_TENANT_ID
+  extends: .deploy_template
   script:
     - chmod +x ./deploy/deploy.sh
     - ./deploy/deploy.sh
   environment:
-    name: production
+    name: main
     url: https://eval-ebike.duckdns.org
   only:
     - main
-  when: manual
+  when: manual         # click the pipeline “play” button to deploy
 
 destroy:
   stage: destroy
-  image: google/cloud-sdk:alpine
-  before_script:
-    - echo "$AZURE_SERVICE_PRINCIPAL" > azure-credentials.json
-    - az login --service-principal -u $AZURE_APP_ID -p $AZURE_PASSWORD --tenant $AZURE_TENANT_ID
+  extends: .deploy_template
   script:
     - chmod +x ./deploy/destroy.sh
     - ./deploy/destroy.sh
   environment:
-    name: production
+    name: main
     action: stop
   only:
     - main
