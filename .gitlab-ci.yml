@@ -43,19 +43,12 @@ test:
   image: alpine:3.20
   before_script:
     - apk add --no-cache openssh-client
-    # ------------------------------------------------------------
-    # Decide which path to pass to ssh:
-    #   • If the variable is File-type → it’s an existing path
-    #   • If it’s a normal / masked variable → write it to a file
-    # ------------------------------------------------------------
-    - |
-      if [ -f "$SSH_PRIVATE_KEY" ]; then
-        KEY_PATH="$SSH_PRIVATE_KEY"      # File variable
-      else
-        KEY_PATH="$CI_PROJECT_DIR/deploy_key"
-        printf '%s\n' "$SSH_PRIVATE_KEY" > "$KEY_PATH"
-      fi
-      chmod 600 "$KEY_PATH"
+
+    # ─── decode the base-64 key (one line) ─────────────────────
+    - echo "$SSH_PRIVATE_KEY_B64" | base64 -d > "$SSH_KEY_PATH"
+    # ───────────────────────────────────────────────────────────
+
+    - chmod 600 "$SSH_KEY_PATH"
     - mkdir -p ~/.ssh && ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
 
@@ -66,7 +59,7 @@ deploy:
   extends: .ssh_template
   script:
     - |
-      ssh -o IdentitiesOnly=yes -i "$KEY_PATH" "$SSH_USER@$SSH_HOST" '
+      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" '
         set -e
         cd "'"$REMOTE_DIR"'"
         echo "► git pull"
@@ -88,7 +81,7 @@ destroy:
   extends: .ssh_template
   script:
     - |
-      ssh -o IdentitiesOnly=yes -i "$KEY_PATH" "$SSH_USER@$SSH_HOST" '
+      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" '
         set -e
         cd "'"$REMOTE_DIR"'"
         echo "► docker compose down"
