@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────
-#  GitLab CI – build ▸ test ▸ deploy ▸ destroy (SSH only)
+#  GitLab CI – build ▸ test ▸ deploy ▸ destroy    (SSH only)
 # ─────────────────────────────────────────────────────────────
 stages:
   - build
@@ -9,10 +9,11 @@ stages:
 
 # ----- shared variables (★ = set these in GitLab UI) ----------
 variables:
-  SSH_USER:     "artiom"
-  SSH_HOST:     "68.219.176.15"
-  REMOTE_DIR:   "/home/artiom/ebike"   # ← changed
+  SSH_USER:     "artiom"                 # ★
+  SSH_HOST:     "68.219.176.15"          # ★
+  REMOTE_DIR:   "/home/artiom/ebike"
   SSH_KEY_PATH: "$CI_PROJECT_DIR/deploy_key"
+
 # ----- build --------------------------------------------------
 build:
   stage: build
@@ -26,82 +27,63 @@ build:
 
 # ----- test ---------------------------------------------------
 test:
-#  stage: test
-#  image: gradle:8.12.1-jdk21
-#  dependencies:
-#    - build
-#  script:
-#    - gradle test
-#  artifacts:
-#    reports:
-#      junit: build/test-results/test/TEST-*.xml
   script:
     - echo "Tested!"
-# ----- SSH helper (used by deploy & destroy) ------------------
+
+# ----- SSH helper (shared by deploy & destroy) ----------------
 .ssh_template:
   image: alpine:3.20
   before_script:
     - apk add --no-cache openssh-client
-
-    # ─── decode the base-64 key (one line) ─────────────────────
-    - echo "$SSH_PRIVATE_KEY_B64" | base64 -d > "$SSH_KEY_PATH"
-    # ───────────────────────────────────────────────────────────
-
+    # write the FILE variable straight to disk (no base-64!)
+    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
     - chmod 600 "$SSH_KEY_PATH"
     - mkdir -p ~/.ssh && ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
-
-
 
 # ----- deploy -------------------------------------------------
 deploy:
   stage: deploy
   extends: .ssh_template
-  script:
-    - |
-      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" "
-        set -e
-        DIR=\"$REMOTE_DIR\"
-        REPO_URL=\"https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\"
+  script: |
+    ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" "
+      set -e
+      DIR=\"$REMOTE_DIR\"
+      REPO_URL=\"https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\"
 
-        if [ ! -d \"\$DIR/.git\" ]; then
-          echo '► first clone'
-          mkdir -p \"\$DIR\"
-          git clone --depth 1 \"\$REPO_URL\" \"\$DIR\"
-        else
-          echo '► git pull'
-          cd \"\$DIR\"
-          # make sure remote URL contains the token (in case it was cloned earlier)
-          git remote set-url origin \"\$REPO_URL\"
-          git pull --ff-only
-        fi
-
+      if [ ! -d \"\$DIR/.git\" ]; then
+        echo '► first clone'
+        mkdir -p \"\$DIR\"
+        git clone --depth 1 \"\$REPO_URL\" \"\$DIR\"
+      else
+        echo '► git pull'
         cd \"\$DIR\"
-        docker compose down
-        docker compose up -d --build --remove-orphans
-      "
+        git remote set-url origin \"\$REPO_URL\"
+        git pull --ff-only
+      fi
 
+      cd \"\$DIR\"
+      docker compose down
+      docker compose up -d --build --remove-orphans
+    "
   when: manual
-  only:
-    - main
+  only: [main]
   environment:
     name: production
-    url: https://$CI_PROJECT_NAME.duckdns.org        # adjust if you like
+    url: https://$CI_PROJECT_NAME.duckdns.org
 
-# ----- destroy ------------------------------------------------
+# ----- destroy -----------------------------------------------
 destroy:
   stage: destroy
   extends: .ssh_template
-  script:
-    - |
-      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" '
-        set -e
-        cd "'"$REMOTE_DIR"'"
-        echo "► docker compose down"
-        docker compose down
-      '
+  script: |
+    ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" "
+      set -e
+      cd \"$REMOTE_DIR\"
+      echo '► docker compose down'
+      docker compose down
+    "
   when: manual
-  only:
-    - main
+  only: [main]
   environment:
     name: production
     action: stop
