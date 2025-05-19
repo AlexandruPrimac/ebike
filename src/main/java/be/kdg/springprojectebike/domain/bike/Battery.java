@@ -25,7 +25,7 @@ public class Battery extends BaseEntity {
 
     private Double capacity;
     private Double maxCapacity;
-    private Double Health;
+    private Double health;
 
     @Enumerated(EnumType.STRING)
     private BatteryHealth batteryHealth;
