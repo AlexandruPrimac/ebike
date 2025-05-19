@@ -9,11 +9,10 @@ stages:
 
 # ----- shared variables (★ = set these in GitLab UI) ----------
 variables:
-  SSH_USER:       "artiom"              # change if needed
-  SSH_HOST:       "172.201.120.36"      # ★ VM IP / DNS
-  REMOTE_DIR:     "/opt/ebike"          # folder that contains docker-compose.yml
-  SSH_KEY_PATH:   "$CI_PROJECT_DIR/deploy_key"
-
+  SSH_USER:     "artiom"
+  SSH_HOST:     "172.201.120.36"
+  REMOTE_DIR:   "/home/artiom/ebike"   # ← changed
+  SSH_KEY_PATH: "$CI_PROJECT_DIR/deploy_key"
 # ----- build --------------------------------------------------
 build:
   stage: build
