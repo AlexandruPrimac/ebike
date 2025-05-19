@@ -58,26 +58,27 @@ deploy:
   extends: .ssh_template
   script:
     - |
-      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" '
+      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" "
         set -e
-        REPO_URL="'"$CI_REPOSITORY_URL"'"       # GitLab injects it
-        DIR="'"$REMOTE_DIR"'"
+        DIR=\"$REMOTE_DIR\"
+        REPO_URL=\"https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\"
 
-        if [ ! -d "$DIR/.git" ]; then
-          echo "► initial clone to $DIR"
-          mkdir -p "$DIR"
-          git clone --depth 1 "$REPO_URL" "$DIR"
+        if [ ! -d \"\$DIR/.git\" ]; then
+          echo '► first clone'
+          mkdir -p \"\$DIR\"
+          git clone --depth 1 \"\$REPO_URL\" \"\$DIR\"
         else
-          echo "► git pull"
-          cd "$DIR"
-          git pull
+          echo '► git pull'
+          cd \"\$DIR\"
+          # make sure remote URL contains the token (in case it was cloned earlier)
+          git remote set-url origin \"\$REPO_URL\"
+          git pull --ff-only
         fi
 
-        cd "$DIR"
-        echo "► docker compose restart"
+        cd \"\$DIR\"
         docker compose down
         docker compose up -d --build --remove-orphans
-      '
+      "
 
   when: manual
   only:
