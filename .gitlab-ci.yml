@@ -9,10 +9,9 @@ stages:
 
 # ----- shared variables (★ = set these in GitLab UI) ----------
 variables:
-  SSH_USER:     "artiom"                 # ★
-  SSH_HOST:     "68.219.176.15"          # ★
-  REMOTE_DIR:   "/home/artiom/ebike"
-  SSH_KEY_PATH: "$CI_PROJECT_DIR/deploy_key"
+  SSH_USER:   "artiom"            # ★
+  SSH_HOST:   "68.219.176.15"     # ★
+  REMOTE_DIR: "/home/artiom/ebike"
 
 # ----- build --------------------------------------------------
 build:
@@ -21,23 +20,20 @@ build:
   script:
     - gradle clean assemble -x test
   artifacts:
-    paths:
-      - build/libs/*.jar
+    paths: [build/libs/*.jar]
     expire_in: 1 week
 
 # ----- test ---------------------------------------------------
 test:
-  script:
-    - echo "Tested!"
+  script: [echo "Tested!"]
 
-# ----- SSH helper (shared by deploy & destroy) ----------------
+# ----- shared SSH helper -------------------------------------
 .ssh_template:
   image: alpine:3.20
   before_script:
-    - apk add --no-cache openssh-client
-    # write the FILE variable straight to disk (no base-64!)
-    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
-    - chmod 600 "$SSH_KEY_PATH"
+    - apk add --no-cache openssh-client git
+    # GitLab already put the private key on disk; $SSH_PRIVATE_KEY == *path*
+    - chmod 600 "$SSH_PRIVATE_KEY"
     - mkdir -p ~/.ssh && ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
 # ----- deploy -------------------------------------------------
@@ -45,7 +41,7 @@ deploy:
   stage: deploy
   extends: .ssh_template
   script: |
-    ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" "
+    ssh -i "$SSH_PRIVATE_KEY" "$SSH_USER@$SSH_HOST" "
       set -e
       DIR=\"$REMOTE_DIR\"
       REPO_URL=\"https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\"
@@ -76,7 +72,7 @@ destroy:
   stage: destroy
   extends: .ssh_template
   script: |
-    ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" "
+    ssh -i "$SSH_PRIVATE_KEY" "$SSH_USER@$SSH_HOST" "
       set -e
       cd \"$REMOTE_DIR\"
       echo '► docker compose down'
