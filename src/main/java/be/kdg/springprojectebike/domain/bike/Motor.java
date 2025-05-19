@@ -29,6 +29,7 @@ public class Motor {
     private Integer maxMotorPower;
     private Integer nominalMotorPower;
     private Integer motorTorque;
+    private Integer maxWheelPower;
 
     @OneToMany(mappedBy = "motor", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Bike> bikes = new ArrayList<>();
