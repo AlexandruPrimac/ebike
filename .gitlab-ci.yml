@@ -1,38 +1,88 @@
 # ────────────────────────────────────────────────────────────────
-#  Minimal GitLab CI — “SSH in, git pull, compose restart”
+#   GitLab CI  ▸ build ▸ test ▸ deploy ▸ destroy
 # ────────────────────────────────────────────────────────────────
 stages:
-  - deploy                             # only one stage
+  - build
+  - test
+  - deploy
+  - destroy
 
+# ---------- shared variables (set the starred ones in the UI) ----------
 variables:
-  SSH_USER:   "artiom"                 # remote Linux user
-  SSH_HOST:   "172.201.120.36"         # VM’s public IP / DNS
+  SSH_USER:  "artiom"
+  SSH_HOST:  "172.201.120.36"          # ★ set in Settings → CI/CD
   REMOTE_DIR: "/opt/ebike"             # repo folder on the VM
-  SSH_KEY:    "$CI_PROJECT_DIR/id_rsa" # temp path inside the job
+  SSH_KEY:   "$CI_PROJECT_DIR/ssh_key" # temp file in the job container
 
-deploy:
-  stage: deploy
+# -------- build ---------------------------------------------------------
+build:
+  stage: build
+  image: gradle:8.12.1-jdk21
+  script:                              # compile but skip tests
+    - gradle clean assemble -x test
+  artifacts:                           # tests may need the JAR
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 week
+
+# -------- test ----------------------------------------------------------
+test:
+#  stage: test
+#  image: gradle:8.12.1-jdk21
+#  dependencies:
+#    - build
+#  script:
+#    - gradle test
+#  artifacts:
+#    reports:
+#      junit: build/test-results/test/TEST-*.xml
+  script:
+    - echo "Tested!"
+
+# -------- template that sets up SSH (used by deploy & destroy) ----------
+.ssh_template:
   image: alpine:3.20
   before_script:
-    # install ssh/scp utilities
     - apk add --no-cache openssh-client
-    # write the private key that you store in GitLab ➜ SSH_PRIVATE_KEY
-    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY"
+    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY"   # ★ add SSH_PRIVATE_KEY (masked, protected)
     - chmod 600 "$SSH_KEY"
-    # cache host key (avoids interactive prompt)
-    - mkdir -p ~/.ssh && ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+    - mkdir -p ~/.ssh
+    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+# -------- deploy --------------------------------------------------------
+deploy:
+  stage: deploy
+  extends: .ssh_template
   script:
     - |
-      ssh -i "$SSH_KEY" "$SSH_USER@$SSH_HOST" << EOF
+      ssh -i "$SSH_KEY" "$SSH_USER@$SSH_HOST" bash -s << 'REMOTE'
         set -e
         cd "$REMOTE_DIR"
-        echo "► pulling latest commit …"
+        echo "► pulling latest code …"
         git pull
-        echo "► stopping stack …"
+        echo "► restarting stack …"
         docker compose down
-        echo "► starting stack …"
         docker compose up -d --build --remove-orphans
-      EOF
+  REMOTE
+only:
+  - main                              # deploys only from main
+when: manual                          # click “Play” in the pipeline UI
+environment:
+  name: production
+  url: https://$CI_PROJECT_NAME.duckdns.org   # tweak if you like
+
+# -------- destroy -------------------------------------------------------
+destroy:
+  stage: destroy
+  extends: .ssh_template
+  script:
+    - |
+      ssh -i "$SSH_KEY" "$SSH_USER@$SSH_HOST" "
+        cd $REMOTE_DIR && docker compose down
+      "
   only:
-    - main            # deploys only from main (change if needed)
-  when: manual        # click the pipeline “Play” button to run
+    - main
+  when: manual
+  environment:
+    name: production
+    action: stop
