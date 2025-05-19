@@ -14,10 +14,10 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import java.util.DoubleSummaryStatistics;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static be.kdg.springprojectebike.processor.ProcessUtility.calculateStatsBySearch;
 
 @Slf4j
 @Component
@@ -32,13 +32,13 @@ public class BatteryTestProcessor {
                 .flatMap(df -> df.getDataPoints().stream())
                 .collect(Collectors.toList());
 
-        double averageCurrent = calculateAverageBySearch(allPoints, "batteryCurrent");
-        double averageVoltage = calculateAverageBySearch(allPoints, "batteryVoltage");
-        double averageBatteryCapacity = calculateAverageBySearch(allPoints, "batteryCapacity");
+        double averageCurrent = calculateStatsBySearch(allPoints, "batteryCurrent").getAverage();
+        double averageVoltage = calculateStatsBySearch(allPoints, "batteryVoltage").getAverage();
+        double averageBatteryCapacity = calculateStatsBySearch(allPoints, "batteryCapacity").getAverage();
 
         double availableCapacity = calculateAvailableCapacity(averageCurrent, averageVoltage, averageBatteryCapacity);
 
-        double batteryHealth = calculateBatteryHealth(availableCapacity, battery.getCapacity());
+        double batteryHealth = calculateBatteryHealth(availableCapacity, battery.getMaxCapacity());
         int score = calculateScore(batteryHealth);
 
 
@@ -69,17 +69,6 @@ public class BatteryTestProcessor {
         batteryRepository.save(battery);
 
         return batteryTestMax;
-    }
-
-    private double calculateAverageBySearch(List<DataPoint> points, String search) {
-        DoubleSummaryStatistics stats = points.stream()
-                .filter(p -> p.getName().equals(search))
-                .mapToDouble(DataPoint::getValue)
-                .summaryStatistics();
-
-        log.debug("{} stats: {}", search, stats);
-
-        return stats.getAverage();
     }
 
     private double calculateAvailableCapacity(double current, double voltage, double capacity) {

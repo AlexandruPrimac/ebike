@@ -90,7 +90,9 @@ public class ReportService {
         TestPlannedTest testPlannedTest = report.getTestPlannedTest();
         List<DataFrame> dataFrames = testPlannedTest.getDataFrames();
 
-        ResultOverview resultOverview = resultOverviewProcessor.process(dataFrames);
+        Bike bike = testPlannedTest.getTest().getCustomerBike().getBike();
+
+        ResultOverview resultOverview = resultOverviewProcessor.process(dataFrames, bike);
         report.setResultOverview(resultOverview);
         reportRepository.save(report);
     }

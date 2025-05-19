@@ -24,6 +24,7 @@ public class Battery extends BaseEntity {
     private UUID uuid;
 
     private Double capacity;
+    private Double maxCapacity;
     private Double Health;
 
     @Enumerated(EnumType.STRING)
