@@ -42,10 +42,19 @@ test:
 .ssh_template:
   image: alpine:3.20
   before_script:
-    - apk add --no-cache openssh-client         # brings in ssh/scp
-    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH" # ★ add this variable (masked, protected)
+    - apk add --no-cache openssh-client
+    # ⬇ detect “File” vs “env” and handle both
+    - |
+      if [ -f "$SSH_PRIVATE_KEY" ]; then
+        # File variable → value is a path
+        cp "$SSH_PRIVATE_KEY" "$SSH_KEY_PATH"
+      else
+        # Normal / base64 variable → value is the key text
+        printf '%s\n' "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
+      fi
     - chmod 600 "$SSH_KEY_PATH"
     - mkdir -p ~/.ssh && ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
 
 # ----- deploy -------------------------------------------------
 deploy:
