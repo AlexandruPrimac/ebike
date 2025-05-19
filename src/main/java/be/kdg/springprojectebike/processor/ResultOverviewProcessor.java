@@ -30,17 +30,17 @@ public class ResultOverviewProcessor {
 
         OverviewBase motorPowerMax = calculateMotorPowerMax(allPoints, bike);
         OverviewBase motorTorqueMax = calculateMotorTorqueMax(allPoints, bike);
-        OverviewBase maxSUpport = calculateMaxSupport(motorPowerMax.getResult(), bike);
+        OverviewBase maxSupport = calculateMaxSupport(motorPowerMax.getResult(), bike);
         OverviewBase wheelPowerMax = calculateWheelPower(allPoints, bike);
 
         ResultOverview resultOverview = new ResultOverview();
         resultOverview.setMotorPowerMax(motorPowerMax);
         resultOverview.setMotorTorqueMax(motorTorqueMax);
-        resultOverview.setMaxSupport(maxSUpport);
+        resultOverview.setMaxSupport(maxSupport);
         resultOverview.setWheelPowerMax(wheelPowerMax);
 
         //To-do
-        resultOverview.setScore(92);
+        resultOverview.setScore(calculateScore(resultOverview));
 
         resultOverviewRepository.save(resultOverview);
         return resultOverview;
@@ -104,11 +104,20 @@ public class ResultOverviewProcessor {
         return assistPower;
     }
 
-    public double calculateDeviation(double measured, double promised) {
+    private double calculateDeviation(double measured, double promised) {
         if (promised == 0) return 0;
         double deviation = Math.abs((measured - promised) / promised) * 100.0;
         return Math.round(deviation * 10) / 10.0;
     }
 
+    private int calculateScore(ResultOverview resultOverview) {
+        double motorPowerMax = resultOverview.getMotorPowerMax().getDeviation();
+        double motorTorqueMax = resultOverview.getMotorTorqueMax().getDeviation();
+        double maxSupport = resultOverview.getMaxSupport().getDeviation();
+        double wheelPowerMax = resultOverview.getWheelPowerMax().getDeviation();
+
+
+        return (int) ((motorPowerMax + motorTorqueMax + wheelPowerMax + maxSupport) / 4);
+    }
 
 }

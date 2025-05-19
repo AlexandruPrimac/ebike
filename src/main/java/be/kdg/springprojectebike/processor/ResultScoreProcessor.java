@@ -16,16 +16,27 @@ public class ResultScoreProcessor {
 
     public Score process(int resultOverViewScore, int batterTestScore, int BearingTestScore, int nominalLoadTestScore){
 
-        //Do Process Later (add visual Inspection + Function Operation)
         int totalScore = (resultOverViewScore + batterTestScore + BearingTestScore + nominalLoadTestScore) / 4;
 
         Score score = new Score();
         score.setScore(totalScore);
-        score.setGrade(Grade.GOOD);
+        score.setGrade(calculateGrade(totalScore));
 
         scoreRepository.save(score);
 
         return score;
     }
+    
+    
+    private Grade calculateGrade(int score){
+        return
+            score >= 95 ? Grade.EXCELLENT :
+            score >= 80 ? Grade.VERY_GOOD :
+            score >= 60 ? Grade.GOOD :
+            score >= 40 ? Grade.AVERAGE :
+            score >= 30 ? Grade.BELOW_AVERAGE :
+            Grade.POOR;
+    }
+
 
 }
