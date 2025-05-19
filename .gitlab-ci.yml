@@ -1,73 +1,36 @@
 stages:
-  - build
-  - test
-  - deploy
-  - destroy
+  - deploy          # only one stage for simplicity
 
 variables:
-  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
-  AZURE_CREDENTIALS_FILE: "$CI_PROJECT_DIR/azure-credentials.json"
+  # Folder where the private key will be written inside the job container
+  SSH_KEY_PATH: "$CI_PROJECT_DIR/deploy_key"
 
-cache:
-  paths:
-    - .gradle/wrapper
-    - .gradle/caches
-
-# --------------------------- Build ---------------------------------
-build:
-  stage: build
-  image: gradle:8.12.1-jdk21
-  script:
-    - gradle build -x test
-  artifacts:
-    paths:
-      - build/libs/*.jar
-    expire_in: 1 week
-
-# --------------------------- Tests (commented) ---------------------
-# unit_tests:
-#   stage: test
-#   image: gradle:8.12.1-jdk21
-#   script:
-#     - gradle test
-#   artifacts:
-#     paths:
-#       - build/reports/tests/
-#     reports:
-#       junit: build/test-results/test/TEST-*.xml
-
-# --------------------------- Deploy template -----------------------
-.deploy_template:
-  image: mcr.microsoft.com/azure-cli:2.65.0
-  before_script:
-    - echo "$AZURE_SERVICE_PRINCIPAL" > "$AZURE_CREDENTIALS_FILE"
-    - az login --service-principal -u "$AZURE_APP_ID" -p "$AZURE_PASSWORD" --tenant "$AZURE_TENANT_ID"
-    - az account show -o table       # optional: proves login worked
-
-# --------------------------- Deploy job ----------------------------
+# -------------------------------------------------------------------
+# Deploy via SSH
+# -------------------------------------------------------------------
 deploy:
   stage: deploy
-  extends: .deploy_template
-  script:
-    - chmod +x ./deploy/deploy.sh
-    - ./deploy/deploy.sh
-  environment:
-    name: main
-    url: https://eval-ebike.duckdns.org
-  only:
-    - main
-  when: manual
+  image: alpine:3.20          # tiny image with openssh-client
+  before_script:
+    # 1) Write the private key to a file
+    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
+    - chmod 600 "$SSH_KEY_PATH"
 
-# --------------------------- Destroy job ---------------------------
-destroy:
-  stage: destroy
-  extends: .deploy_template
+    # 2) Add the target host to known_hosts (first connection only)
+    #    Replace YOUR.IP.HERE with your VM’s public IP or hostname.
+    - |
+      if ! ssh-keygen -F "$TARGET_HOST" > /dev/null; then
+        ssh-keyscan -H "$TARGET_HOST" >> /etc/ssh/ssh_known_hosts
+      fi
   script:
-    - chmod +x ./deploy/destroy.sh
-    - ./deploy/destroy.sh
-  environment:
-    name: main
-    action: stop
+    # Example: copy your app bundle & run docker-compose
+    - scp -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no build/libs/*.jar  "$TARGET_HOST":/opt/app/app.jar
+    # If you keep a compose.yml on the VM you can just trigger it:
+    - ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "$TARGET_HOST" "
+      cd /opt/app &&
+      docker compose pull &&
+      docker compose up -d --remove-orphans
+      "
   only:
-    - main
-  when: manual
+    - main             # change to whatever branch(s) should deploy
+  when: manual         # click the Play button to deploy
