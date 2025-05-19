@@ -14,6 +14,9 @@ import be.kdg.springprojectebike.webapi.dto.request.add.AddBikeDto;
 import be.kdg.springprojectebike.webapi.dto.request.patch.PatchBikeDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -130,6 +133,54 @@ public class BikeService {
 
         return bike;
     }
+
+    public List<String> findAllUniqueBrands() {
+        return bikeRepository.findAll()
+                .stream()
+                .map(Bike::getBrandName) // Adjust this if your model differs
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    public List<String> findAllUniqueModels() {
+        return bikeRepository.findAll()
+                .stream()
+                .map(Bike::getModelName)
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    public List<String> findAllUniqueDriveTypes() {
+        return bikeRepository.findAll()
+                .stream()
+                .map(bike -> bike.getDriveType().name()) // Assuming it's an enum
+                .distinct()
+                .sorted()
+                .toList();
+    }
+
+    public Page<Bike> findAllBikes(Pageable pageable) {
+        return bikeRepository.findAll(pageable);
+    }
+
+    public Page<Bike> findByFilters(String brand, String model, String drive, Pageable pageable) {
+        Specification<Bike> spec = Specification.where(null);
+
+        if (brand != null && !brand.isEmpty()) {
+            spec = spec.and((root, query, cb) -> cb.equal(root.get("brandName"), brand));
+        }
+        if (model != null && !model.isEmpty()) {
+            spec = spec.and((root, query, cb) -> cb.equal(root.get("modelName"), model));
+        }
+        if (drive != null && !drive.isEmpty()) {
+            spec = spec.and((root, query, cb) -> cb.equal(root.get("driveType"), drive));
+        }
+
+        return bikeRepository.findAll(spec, pageable);
+    }
+
 
 
 }

@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.service.test;
 
+import be.kdg.springprojectebike.controller.viewmodel.LocationViewModel;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.*;
@@ -249,5 +250,14 @@ public class TestService {
 
         test.setTestStatus(TestStatus.NOT_STARTED);
         testRepository.save(test);
+    }
+
+    public List<LocationViewModel> getAllTestLocations() {
+        return testRepository.findAll()
+                .stream()
+                .map(Test::getLocation)
+                .distinct()
+                .map(LocationViewModel::from)
+                .toList();
     }
 }
