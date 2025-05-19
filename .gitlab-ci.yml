@@ -1,36 +1,100 @@
+# --------------------------------------------------------------
+# GitLab CI pipeline — SSH-only flow
+# --------------------------------------------------------------
 stages:
-  - deploy          # only one stage for simplicity
+  - build
+  - test
+  - deploy
+  - destroy
 
+# ---------- global vars you’ll set in Settings → CI/CD ----------
 variables:
-  # Folder where the private key will be written inside the job container
-  SSH_KEY_PATH: "$CI_PROJECT_DIR/deploy_key"
+  TARGET_HOST:   ""           # e.g. azureuser@203.0.113.10   (protected variable)
+  REMOTE_DIR:    "/opt/ebike" # remote folder for jars and compose file
+  SSH_KEY_PATH:  "$CI_PROJECT_DIR/deploy_key"
+  # The private key that gives GitLab runner SSH access to the VM
+  # ➜ add as *masked* & *protected* variable named SSH_PRIVATE_KEY
 
-# -------------------------------------------------------------------
-# Deploy via SSH
-# -------------------------------------------------------------------
-deploy:
-  stage: deploy
-  image: alpine:3.20          # tiny image with openssh-client
+# --------------------------------------------------------------
+# Build — produce Spring Boot JAR
+# --------------------------------------------------------------
+build:
+  stage: build
+  image: gradle:8.12.1-jdk21
+  script:
+    - gradle clean assemble -x test    # jar ends up in build/libs/
+  artifacts:
+    when: always
+    paths:
+      - build/libs/*.jar               # forwarded to later stages
+    expire_in: 1 week
+
+# --------------------------------------------------------------
+# Test — run unit tests
+# --------------------------------------------------------------
+test:
+  stage: test
+  image: gradle:8.12.1-jdk21
+  script:
+    - gradle test
+  dependencies:
+    - build                            # download the JAR if tests need it
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/TEST-*.xml
+
+# --------------------------------------------------------------
+# Template that sets up SSH key & known-hosts
+# --------------------------------------------------------------
+.ssh_template:
+  image: alpine:3.20                   # tiny, has openssh-client
   before_script:
-    # 1) Write the private key to a file
     - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
     - chmod 600 "$SSH_KEY_PATH"
-
-    # 2) Add the target host to known_hosts (first connection only)
-    #    Replace YOUR.IP.HERE with your VM’s public IP or hostname.
+    # fingerprint caching – avoid interactive prompt
     - |
-      if ! ssh-keygen -F "$TARGET_HOST" > /dev/null; then
+      if ! ssh-keygen -F "$TARGET_HOST" >/dev/null; then
         ssh-keyscan -H "$TARGET_HOST" >> /etc/ssh/ssh_known_hosts
       fi
+
+# --------------------------------------------------------------
+# Deploy — copy artefacts & start stack on the VM
+# --------------------------------------------------------------
+deploy:
+  stage: deploy
+  extends: .ssh_template
   script:
-    # Example: copy your app bundle & run docker-compose
-    - scp -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no build/libs/*.jar  "$TARGET_HOST":/opt/app/app.jar
-    # If you keep a compose.yml on the VM you can just trigger it:
-    - ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no "$TARGET_HOST" "
-      cd /opt/app &&
+    # copy jar + compose file
+    - scp -i "$SSH_KEY_PATH" build/libs/*.jar              "$TARGET_HOST":"$REMOTE_DIR"/app.jar
+    - scp -i "$SSH_KEY_PATH" docker-compose.yml            "$TARGET_HOST":"$REMOTE_DIR"/docker-compose.yml
+    # pull latest images & (re)start stack
+    - ssh -i "$SSH_KEY_PATH" "$TARGET_HOST" "
+      cd $REMOTE_DIR &&
       docker compose pull &&
       docker compose up -d --remove-orphans
       "
+  environment:
+    name: production
+    url: https://$CI_PROJECT_NAME.duckdns.org        # tweak if you like
   only:
-    - main             # change to whatever branch(s) should deploy
-  when: manual         # click the Play button to deploy
+    - main
+  when: manual
+
+# --------------------------------------------------------------
+# Destroy — stop and clean stack on the VM
+# --------------------------------------------------------------
+destroy:
+  stage: destroy
+  extends: .ssh_template
+  script:
+    - ssh -i "$SSH_KEY_PATH" "$TARGET_HOST" "
+      cd $REMOTE_DIR &&
+      docker compose down --remove-orphans
+      "
+  environment:
+    name: production
+    action: stop
+  only:
+    - main
+  when: manual
