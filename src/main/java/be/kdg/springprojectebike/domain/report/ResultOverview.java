@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "result_overView")
+@Table(name = "result_overview")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,7 +24,7 @@ public class ResultOverview {
     private OverviewBase motorTorqueMax;
 
     @OneToOne(cascade = CascadeType.PERSIST)
-    private OverviewBase assistPower;
+    private OverviewBase maxSupport;
 
     @OneToOne(cascade = CascadeType.PERSIST)
     private OverviewBase wheelPowerMax;

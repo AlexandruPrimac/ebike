@@ -78,6 +78,7 @@ VALUES
     ('550e8400-e29b-41d4-a716-446655440003', 'Ghent Cycle Hub', 'Veldstraat 78', 'Ghent', 'Belgium', '9000', NOW(), NOW()),
     ('550e8400-e29b-41d4-a716-446655440004', 'Brussels Urban Bikes', 'Rue du Midi 146', 'Brussels', 'Belgium', '1000', NOW(), NOW());
 
+
 --Insert Scores
 INSERT INTO scores (uuid, score, grade)
 VALUES

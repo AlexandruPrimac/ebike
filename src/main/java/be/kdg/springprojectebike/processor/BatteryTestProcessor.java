@@ -76,9 +76,9 @@ public class BatteryTestProcessor {
         double pointCapacity = capacity / 100;
         double availableCapacity = watts * pointCapacity;
 
-        log.debug("Watts: {}", watts);
-        log.debug("pointCapacity: {}", pointCapacity);
-        log.debug("Available capacity: {}", availableCapacity);
+        log.info("Watts: {}", watts);
+        log.info("pointCapacity: {}", pointCapacity);
+        log.info("Available capacity: {}", availableCapacity);
 
         return Math.round(availableCapacity);
     }

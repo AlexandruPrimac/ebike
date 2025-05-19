@@ -28,28 +28,21 @@ public class ResultOverviewProcessor {
                 .flatMap(df -> df.getDataPoints().stream())
                 .toList();
 
-        //MotorPowerMax
         OverviewBase motorPowerMax = calculateMotorPowerMax(allPoints, bike);
-
-        //MotorTorqueMax
         OverviewBase motorTorqueMax = calculateMotorTorqueMax(allPoints, bike);
-
-        //AssistPower
-        OverviewBase assistPower = calculateAssistPower(allPoints, bike);
-
-        //WheelPowerMax
+        OverviewBase maxSUpport = calculateMaxSupport(motorPowerMax.getResult(), bike);
         OverviewBase wheelPowerMax = calculateWheelPower(allPoints, bike);
 
         ResultOverview resultOverview = new ResultOverview();
         resultOverview.setMotorPowerMax(motorPowerMax);
         resultOverview.setMotorTorqueMax(motorTorqueMax);
-        resultOverview.setAssistPower(assistPower);
+        resultOverview.setMaxSupport(maxSUpport);
         resultOverview.setWheelPowerMax(wheelPowerMax);
 
         //To-do
         resultOverview.setScore(92);
 
-        ResultOverview overview = resultOverviewRepository.save(resultOverview);
+        resultOverviewRepository.save(resultOverview);
         return resultOverview;
     }
 
@@ -84,8 +77,7 @@ public class ResultOverviewProcessor {
 
     private OverviewBase calculateWheelPower(List<DataPoint> points, Bike bike) {
         double wheelPowerWatt = calculateStatsBySearch(points, "wheelPowerWatt").getMax();
-        //Temp Value
-        double promisedMax = wheelPowerWatt + 25;
+        double promisedMax = bike.getMotor().getMaxWheelPower();
         double deviation = calculateDeviation(wheelPowerWatt, promisedMax);
 
 
@@ -98,17 +90,16 @@ public class ResultOverviewProcessor {
         return wheelPowerMax;
     }
 
-    private OverviewBase calculateAssistPower(List<DataPoint> points, Bike bike) {
-        //double maxSupport = calculateStatsBySearch(points, "wheelPowerWatt").getMax();
-        double maxSupport = 287;
-        double promisedMax = 300;
+    private OverviewBase calculateMaxSupport(double motorDeviation, Bike bike) {
+        double promisedMax = bike.getMotor().getMaxSupport();
+        double maxSupport = (promisedMax/(100+motorDeviation)) * 100;
         double deviation = calculateDeviation(maxSupport, promisedMax);
 
         OverviewBase assistPower = new OverviewBase();
-        assistPower.setTest(TestTypes.ASSIST_POWER);
-        assistPower.setResult(maxSupport);
+        assistPower.setTest(TestTypes.MAX_SUPPORT);
+        assistPower.setResult(Math.round(maxSupport * 10) / 10.0);
         assistPower.setDeviation(deviation);
-        assistPower.setUnit(Unit.WATT);
+        assistPower.setUnit(Unit.PERCENTAGE);
 
         return assistPower;
     }

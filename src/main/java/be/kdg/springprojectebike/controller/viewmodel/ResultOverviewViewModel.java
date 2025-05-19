@@ -16,10 +16,10 @@ public record ResultOverviewViewModel(
         Double motorTorqueMaxResult,
         Double motorTorqueMaxDeviation,
 
-        String assistPowerName,
-        String assistPowerUnit,
-        Double assistPowerResult,
-        Double assistPowerDeviation,
+        String maxSupportName,
+        String maxSupportUnit,
+        Double maxSupportResult,
+        Double maxSupportDeviation,
 
         String wheelPowerMaxName,
         String wheelPowerMaxUnit,
@@ -32,7 +32,7 @@ public record ResultOverviewViewModel(
 
         OverviewBase motorPowerMax = resultOverview.getMotorPowerMax();
         OverviewBase motorTorqueMax = resultOverview.getMotorTorqueMax();
-        OverviewBase assistPower = resultOverview.getAssistPower();
+        OverviewBase assistPower = resultOverview.getMaxSupport();
         OverviewBase wheelPowerMax = resultOverview.getWheelPowerMax();
 
         return new ResultOverviewViewModel(
