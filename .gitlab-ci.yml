@@ -1,31 +1,31 @@
-# ────────────────────────────────────────────────────────────────
-#   GitLab CI  ▸ build ▸ test ▸ deploy ▸ destroy
-# ────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────
+#  GitLab CI – build ▸ test ▸ deploy ▸ destroy (SSH only)
+# ─────────────────────────────────────────────────────────────
 stages:
   - build
   - test
   - deploy
   - destroy
 
-# ---------- shared variables (set the starred ones in the UI) ----------
+# ----- shared variables (★ = set these in GitLab UI) ----------
 variables:
-  SSH_USER:  "artiom"
-  SSH_HOST:  "172.201.120.36"          # ★ set in Settings → CI/CD
-  REMOTE_DIR: "/opt/ebike"             # repo folder on the VM
-  SSH_KEY:   "$CI_PROJECT_DIR/ssh_key" # temp file in the job container
+  SSH_USER:       "artiom"              # change if needed
+  SSH_HOST:       "172.201.120.36"      # ★ VM IP / DNS
+  REMOTE_DIR:     "/opt/ebike"          # folder that contains docker-compose.yml
+  SSH_KEY_PATH:   "$CI_PROJECT_DIR/deploy_key"
 
-# -------- build ---------------------------------------------------------
+# ----- build --------------------------------------------------
 build:
   stage: build
   image: gradle:8.12.1-jdk21
-  script:                              # compile but skip tests
+  script:
     - gradle clean assemble -x test
-  artifacts:                           # tests may need the JAR
+  artifacts:
     paths:
       - build/libs/*.jar
     expire_in: 1 week
 
-# -------- test ----------------------------------------------------------
+# ----- test ---------------------------------------------------
 test:
 #  stage: test
 #  image: gradle:8.12.1-jdk21
@@ -38,51 +38,52 @@ test:
 #      junit: build/test-results/test/TEST-*.xml
   script:
     - echo "Tested!"
-
-# -------- template that sets up SSH (used by deploy & destroy) ----------
+# ----- SSH helper (used by deploy & destroy) ------------------
 .ssh_template:
   image: alpine:3.20
   before_script:
-    - apk add --no-cache openssh-client
-    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY"   # ★ add SSH_PRIVATE_KEY (masked, protected)
-    - chmod 600 "$SSH_KEY"
-    - mkdir -p ~/.ssh
-    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+    - apk add --no-cache openssh-client         # brings in ssh/scp
+    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH" # ★ add this variable (masked, protected)
+    - chmod 600 "$SSH_KEY_PATH"
+    - mkdir -p ~/.ssh && ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
-# -------- deploy --------------------------------------------------------
+# ----- deploy -------------------------------------------------
 deploy:
   stage: deploy
   extends: .ssh_template
   script:
     - |
-      ssh -i "$SSH_KEY" "$SSH_USER@$SSH_HOST" bash -s << 'REMOTE'
+      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" '
         set -e
-        cd "$REMOTE_DIR"
-        echo "► pulling latest code …"
+        cd "'"$REMOTE_DIR"'"
+        echo "► git pull"
         git pull
-        echo "► restarting stack …"
+        echo "► docker compose restart"
         docker compose down
         docker compose up -d --build --remove-orphans
-  REMOTE
-only:
-  - main                              # deploys only from main
-when: manual                          # click “Play” in the pipeline UI
-environment:
-  name: production
-  url: https://$CI_PROJECT_NAME.duckdns.org   # tweak if you like
+      '
+  when: manual
+  only:
+    - main
+  environment:
+    name: production
+    url: https://$CI_PROJECT_NAME.duckdns.org        # adjust if you like
 
-# -------- destroy -------------------------------------------------------
+# ----- destroy ------------------------------------------------
 destroy:
   stage: destroy
   extends: .ssh_template
   script:
     - |
-      ssh -i "$SSH_KEY" "$SSH_USER@$SSH_HOST" "
-        cd $REMOTE_DIR && docker compose down
-      "
+      ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" '
+        set -e
+        cd "'"$REMOTE_DIR"'"
+        echo "► docker compose down"
+        docker compose down
+      '
+  when: manual
   only:
     - main
-  when: manual
   environment:
     name: production
     action: stop
