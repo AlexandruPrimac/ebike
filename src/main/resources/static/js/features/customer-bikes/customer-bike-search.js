@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 bikeResults.innerHTML = ""; // Clear previous results
 
                 if (data.length === 0) {
-                    bikeResults.innerHTML = `<li class="dropdown-item text-muted">No bikes found</li>`;
+                    bikeResults.innerHTML = `<li class="dropdown-item disabled text-muted text-center">No bikes found</li>`;
                 } else {
                     data.slice(0, 5).forEach(bike => { // Show only first 5 results
                         const item = document.createElement("li");

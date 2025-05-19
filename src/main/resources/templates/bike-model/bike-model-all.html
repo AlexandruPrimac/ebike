@@ -21,8 +21,6 @@
     <script src="/js/components/navbar.js" defer></script>
 </head>
 <body>
-
-<body>
 <!-- Navbar -->
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
@@ -32,11 +30,6 @@
     <div th:replace="~{fragments/all-bikes-fragment}"></div>
 </div>
 
-<!-- Base-URL helper -->
-<div id="bikeBaseUrl"
-     th:data-url="${#authorization.expression('hasRole(''SUPER_ADMIN'')') ? '/super-admin/bikes' :
-         (#authorization.expression('hasRole(''TECHNICIAN'')') ? '/technician/bikes' : '/admin/bikes')}">
-</div>
 
 <br><br><br>
 

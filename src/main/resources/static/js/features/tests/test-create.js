@@ -5,15 +5,18 @@ document.addEventListener("DOMContentLoaded", function () {
         const bikeId = document.getElementById("bikeId").value;
         const plannedTestIds = Array.from(document.querySelectorAll('input[name="plannedTests"]:checked'))
             .map(checkbox => checkbox.value);
+        const locationId = document.getElementById("locationId").value;
 
         console.log("Customer ID:", customerId);
         console.log("Bike ID:", bikeId);
         console.log("Planned Test IDs:", plannedTestIds);
+        console.log("Location Selected: ", locationId)
 
         return {
             customerId,
             bikeId,
             plannedTestIds,
+            locationId,
         };
     }
 
@@ -24,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const formData = getFormData();
 
         // Check if required values are selected
-        if (!formData.customerId || !formData.bikeId || formData.plannedTestIds.length === 0) {
+        if (!formData.customerId || !formData.bikeId || formData.plannedTestIds.length === 0 || !formData.locationId) {
             console.log("Please select all required fields.");
             alert("Please fill in all required fields.");
             return;
@@ -35,6 +38,7 @@ document.addEventListener("DOMContentLoaded", function () {
             customerId: formData.customerId,
             bikeId: formData.bikeId,
             plannedTestIds: formData.plannedTestIds,
+            locationId: formData.locationId,
         };
 
         // Send the POST request
@@ -55,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const testId = responseData.uuid;
                 if (testId) {
                     alert("Test created successfully!");
-                    window.location.href = `/technician/tests/${testId}`;
+                    window.location.href = `/tests/${testId}`;
                 } else {
                     throw new Error("Test ID not found in the response.");
                 }

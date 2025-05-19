@@ -46,7 +46,7 @@ async function startPlannedTest(button, plannedTestId, testId) {
         const result = await response.json();
         console.log('Test started successfully:', result);
 
-        fetch(`/technician/tests/${testId}/reload`)
+        fetch(`/tests/${testId}/reload`)
             .then(response => response.text())
             .then(html => {
                 document.getElementById('page-reload').innerHTML = html;

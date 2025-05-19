@@ -135,7 +135,7 @@
 
     <!-- Action Buttons - Technician Only -->
     <div class="d-flex gap-2 mt-4" sec:authorize="hasRole('TECHNICIAN')">
-        <a th:href="@{/technician/bikes/{uuid}/edit(uuid=${bike.uuid()})}" class="btn btn-primary">
+        <a th:href="@{/bikes/{uuid}/edit(uuid=${bike.uuid()})}" class="btn btn-primary">
             <i class="fas fa-edit"></i> Edit
         </a>
     </div>
