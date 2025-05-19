@@ -1,110 +1,38 @@
-# --------------------------------------------------------------
-# GitLab CI pipeline — SSH-only flow
-# --------------------------------------------------------------
+# ────────────────────────────────────────────────────────────────
+#  Minimal GitLab CI — “SSH in, git pull, compose restart”
+# ────────────────────────────────────────────────────────────────
 stages:
-  - build
-  - test
-  - deploy
-  - destroy
+  - deploy                             # only one stage
 
-# ---------- global vars you’ll set in Settings → CI/CD ----------
 variables:
-  TARGET_HOST:   ""           # e.g. azureuser@203.0.113.10   (protected variable)
-  REMOTE_DIR:    "/opt/ebike" # remote folder for jars and compose file
-  SSH_KEY_PATH:  "$CI_PROJECT_DIR/deploy_key"
-  # The private key that gives GitLab runner SSH access to the VM
-  # ➜ add as *masked* & *protected* variable named SSH_PRIVATE_KEY
+  SSH_USER:   "artiom"                 # remote Linux user
+  SSH_HOST:   "172.201.120.36"         # VM’s public IP / DNS
+  REMOTE_DIR: "/opt/ebike"             # repo folder on the VM
+  SSH_KEY:    "$CI_PROJECT_DIR/id_rsa" # temp path inside the job
 
-# --------------------------------------------------------------
-# Build — produce Spring Boot JAR
-# --------------------------------------------------------------
-build:
-  stage: build
-  image: gradle:8.12.1-jdk21
-  script:
-    - gradle clean assemble -x test    # jar ends up in build/libs/
-  artifacts:
-    when: always
-    paths:
-      - build/libs/*.jar               # forwarded to later stages
-    expire_in: 1 week
-
-# --------------------------------------------------------------
-# Test — run unit tests
-# --------------------------------------------------------------
-test:
-#  stage: test
-#  image: gradle:8.12.1-jdk21
-#  script:
-#    - gradle test
-  script:
-    - echo "Tested!"
-#  dependencies:
-#    - build                            # download the JAR if tests need it
-#  artifacts:
-#    when: always
-#    reports:
-#      junit: build/test-results/test/TEST-*.xml
-
-# --------------------------------------------------------------
-# Template that sets up SSH key & known-hosts
-# --------------------------------------------------------------
-.ssh_template:
-  image: alpine:3.20
-  before_script:
-    - apk add --no-cache openssh-client
-    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY_PATH"
-    - chmod 600 "$SSH_KEY_PATH"
-    - mkdir -p ~/.ssh && touch ~/.ssh/known_hosts
-
-    # --- NEW: strip 'user@' if present -----------------------------
-    - HOST_ONLY="${TARGET_HOST#*@}"          # e.g. artiom@ip -> ip
-    # ----------------------------------------------------------------
-
-    # cache the host key (safe even if it already exists)
-    - |
-      if ! ssh-keygen -F "$HOST_ONLY" >/dev/null; then
-        ssh-keyscan -H "$HOST_ONLY" >> ~/.ssh/known_hosts
-      fi
-
-
-# --------------------------------------------------------------
-# Deploy — copy artefacts & start stack on the VM
-# --------------------------------------------------------------
 deploy:
   stage: deploy
-  extends: .ssh_template
+  image: alpine:3.20
+  before_script:
+    # install ssh/scp utilities
+    - apk add --no-cache openssh-client
+    # write the private key that you store in GitLab ➜ SSH_PRIVATE_KEY
+    - echo "$SSH_PRIVATE_KEY" > "$SSH_KEY"
+    - chmod 600 "$SSH_KEY"
+    # cache host key (avoids interactive prompt)
+    - mkdir -p ~/.ssh && ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
   script:
-    # copy jar + compose file
-    - scp -i "$SSH_KEY_PATH" build/libs/*.jar              "$TARGET_HOST":"$REMOTE_DIR"/app.jar
-    - scp -i "$SSH_KEY_PATH" docker-compose.yml            "$TARGET_HOST":"$REMOTE_DIR"/docker-compose.yml
-    # pull latest images & (re)start stack
-    - ssh -i "$SSH_KEY_PATH" "$TARGET_HOST" "
-      cd $REMOTE_DIR &&
-      docker compose pull &&
-      docker compose up -d --remove-orphans
-      "
-  environment:
-    name: production
-    url: https://$CI_PROJECT_NAME.duckdns.org        # tweak if you like
+    - |
+      ssh -i "$SSH_KEY" "$SSH_USER@$SSH_HOST" << EOF
+        set -e
+        cd "$REMOTE_DIR"
+        echo "► pulling latest commit …"
+        git pull
+        echo "► stopping stack …"
+        docker compose down
+        echo "► starting stack …"
+        docker compose up -d --build --remove-orphans
+      EOF
   only:
-    - main
-  when: manual
-
-# --------------------------------------------------------------
-# Destroy — stop and clean stack on the VM
-# --------------------------------------------------------------
-destroy:
-  stage: destroy
-  extends: .ssh_template
-  script:
-    - ssh -i "$SSH_KEY_PATH" "$TARGET_HOST" "
-      cd $REMOTE_DIR &&
-      docker compose down --remove-orphans
-      "
-  environment:
-    name: production
-    action: stop
-  only:
-    - main
-  when: manual
+    - main            # deploys only from main (change if needed)
+  when: manual        # click the pipeline “Play” button to run
