@@ -61,13 +61,25 @@ deploy:
     - |
       ssh -i "$SSH_KEY_PATH" "$SSH_USER@$SSH_HOST" '
         set -e
-        cd "'"$REMOTE_DIR"'"
-        echo "► git pull"
-        git pull
+        REPO_URL="'"$CI_REPOSITORY_URL"'"       # GitLab injects it
+        DIR="'"$REMOTE_DIR"'"
+
+        if [ ! -d "$DIR/.git" ]; then
+          echo "► initial clone to $DIR"
+          mkdir -p "$DIR"
+          git clone --depth 1 "$REPO_URL" "$DIR"
+        else
+          echo "► git pull"
+          cd "$DIR"
+          git pull
+        fi
+
+        cd "$DIR"
         echo "► docker compose restart"
         docker compose down
         docker compose up -d --build --remove-orphans
       '
+
   when: manual
   only:
     - main
