@@ -16,23 +16,34 @@ document.addEventListener("DOMContentLoaded", function () {
             let response = await fetch(`/api/customers?email=${encodeURIComponent(query)}`);
             let customers = await response.json();
 
-            resultDropdown.innerHTML = customers.map(customer => `
-        <li>
-          <a class="dropdown-item" href="#" data-uuid="${customer.uuid}">${customer.firstName} ${customer.lastName} (${customer.email})</a>
-        </li>
-      `).join("");
+            if (customers.length === 0) {
+                resultDropdown.innerHTML = `
+                    <li class="dropdown-item disabled text-muted text-center">
+                        No customers found with that email or name
+                    </li>
+                `;
+            } else {
+                resultDropdown.innerHTML = customers.map(customer => `
+                    <li class="dropdown-item" href="#" data-uuid="${customer.uuid}">
+                          ${customer.firstName} ${customer.lastName} (${customer.email})
+                    </li>
+                `).join("");
+
+                document.querySelectorAll("#customerResults .dropdown-item").forEach(item => {
+                    if (!item.classList.contains("disabled")) {
+                        item.addEventListener("click", function (e) {
+                            e.preventDefault();
+                            searchInput.value = this.textContent;
+                            hiddenCustomerId.value = this.dataset.uuid;
+                            resultDropdown.innerHTML = "";
+                            resultDropdown.classList.remove("show");
+                        });
+                    }
+                });
+            }
 
             resultDropdown.classList.add("show");
 
-            document.querySelectorAll("#customerResults .dropdown-item").forEach(item => {
-                item.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    searchInput.value = this.textContent;
-                    hiddenCustomerId.value = this.dataset.uuid;
-                    resultDropdown.innerHTML = "";
-                    resultDropdown.classList.remove("show");
-                });
-            });
         } catch (error) {
             console.error("Error fetching customers:", error);
         }

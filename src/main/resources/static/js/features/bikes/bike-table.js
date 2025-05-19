@@ -1,10 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const bikeTableBody = document.querySelector("#bikeTable tbody");
 
-    // Get base URL from HTML element
-    const baseUrlElement = document.getElementById("bikeBaseUrl");
-    const baseUrl = baseUrlElement ? baseUrlElement.dataset.url : '/technician/bikes'; // Default fallback
-
     fetch('/api/bikes')
         .then(response => response.json())
         .then(data => {
@@ -18,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>${bike.modelName || '-'}</td>
                     <td>${bike.driveType.toLowerCase()|| '-'}</td>
                     <td>
-                        <a href="${baseUrl}/${bike.uuid}" class="btn btn-warning">View</a>
+                        <a href="bikes/${bike.uuid}" class="btn btn-warning">View</a>
                     </td>
                 `;
 

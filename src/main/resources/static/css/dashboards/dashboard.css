@@ -150,6 +150,34 @@ p {
     background: var(--secondary);
 }
 
+/* Add smooth transitions */
+.view-mode, .edit-mode {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Style the edit inputs */
+.edit-mode input {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.edit-mode input:focus {
+    background-color: white;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+/* Avatar animation on edit */
+.profile-avatar {
+    transition: all 0.3s ease;
+}
+
+.edit-mode .profile-avatar {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
 /* 📲 Responsive Tweaks */
 @media (max-width: 768px) {
     h1 {

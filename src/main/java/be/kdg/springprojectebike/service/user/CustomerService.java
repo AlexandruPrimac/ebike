@@ -1,16 +1,17 @@
 package be.kdg.springprojectebike.service.user;
 
 import be.kdg.springprojectebike.domain.user.Customer;
+import be.kdg.springprojectebike.domain.user.User;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.user.CustomerRepository;
-import be.kdg.springprojectebike.util.FieldUpdateUtil;
-import be.kdg.springprojectebike.webapi.dto.request.patch.PatchCustomerDto;
+import be.kdg.springprojectebike.repository.user.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -23,10 +24,12 @@ public class CustomerService {
 
     private final CustomerRepository customerRepository;
     private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
 
-    public CustomerService(CustomerRepository customerRepository, PasswordEncoder passwordEncoder) {
+    public CustomerService(CustomerRepository customerRepository, PasswordEncoder passwordEncoder, UserRepository userRepository) {
         this.customerRepository = customerRepository;
         this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
     }
 
     /**
@@ -73,23 +76,38 @@ public class CustomerService {
     /**
      * Updates an existing customer with the provided customer details.
      *
-     * @param id          the unique identifier of the customer to be updated
-     * @param patchCustomerDto the data transfer object containing the customer details to update
+     * @param id the unique identifier of the customer to be updated
      * @return the updated customer DTO after saving it to the repository
      */
-    public Customer updateCustomer(UUID id, PatchCustomerDto patchCustomerDto) {
+    public Customer updateCustomer(UUID id, String username, String firstName, String lastName, String email, String password) {
         Customer customer = findCustomerById(id);
 
-        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.username(), customer::setUsername);
-        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.firstName(), customer::setFirstName);
-        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.lastName(), customer::setLastName);
-        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.email(), customer::setEmail);
-        FieldUpdateUtil.updateFieldIfNotNull(patchCustomerDto.password(), customer::setPassword);
+        if (username != null) {
+            customer.setUsername(username);
+        }
 
-        logger.info("Successfully updated Customer with id: {} ", id);
-        customerRepository.save(customer);
+        if (firstName != null) {
+            customer.setFirstName(firstName);
+        }
 
-        return customer;
+        if (lastName != null) {
+            customer.setLastName(lastName);
+        }
+
+        if (email != null) {
+            customer.setEmail(email);
+        }
+
+        if (password != null) {
+            // Assuming you want to hash the password before saving
+            customer.setPassword(passwordEncoder.encode(password));
+        }
+
+        // Log the update
+        logger.info("Successfully updated Customer with id: {}", id);
+
+        // Save the updated customer
+        return customerRepository.save(customer);
     }
 
     public Customer add(String username, String firstName, String lastName, String email, String password) {
@@ -101,6 +119,16 @@ public class CustomerService {
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
         return customerRepository.save(user);
+    }
+
+    public User getUserById(UUID id) {
+        Optional<User> user = userRepository.findById(id);
+        if (user.isPresent()) {
+            logger.info("Found user with ID: {}", id);
+            return user.get();
+        } else {
+            throw new org.webjars.NotFoundException("User not found with ID: " + id);
+        }
     }
 
     public List<Customer> getAllCustomers() {

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head-fragment :: head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{testDetails.page_title}">Test Details</title>
+</head>
+<body>
+<div class="container mt-5">
+    <h2 class="mb-4" th:text="#{testDetails.header}">Test Details</h2>
+
+    <!-- QR Code Section -->
+    <div class="card mt-3" th:if="${test.qrCodeFilePath() != null}">
+        <div class="card-header" th:text="#{testDetails.qrcode_header}">QR Code</div>
+        <div class="card-body">
+            <img th:src="@{'/api/tests/' + ${test.uuid()} + '/qrcode'}"
+                 th:alt="#{testDetails.qrcode_alt}"
+                 class="img-fluid" />
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header" th:text="#{testDetails.general_info_header}">General Information</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_test_uuid}">Test UUID:</th>
+                    <td th:text="${test != null ? test.uuid() : #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_test_status}">Test Status:</th>
+                    <td th:text="${test != null ? test.testStatus() : #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_score}">Score:</th>
+                    <td th:text="${score != null ? score.score() : #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_grade}">Grade:</th>
+                    <td th:text="${score != null ? score.grade() : #{common.na}}">N/A</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mt-3" th:if="${location != null}">
+        <div class="card-header" th:text="#{testDetails.location_header}">Location</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_workshop_name}">Workshop Name:</th>
+                    <td th:text="${location.workshopName() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_address}">Address:</th>
+                    <td th:text="${location.address() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_city}">City:</th>
+                    <td th:text="${location.city() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_country}">Country:</th>
+                    <td th:text="${location.country() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_postal_code}">Postal Code:</th>
+                    <td th:text="${location.postalCode() ?: #{common.na}}">N/A</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mt-3" th:if="${technician != null}">
+        <div class="card-header" th:text="#{testDetails.technician_header}">Technician</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_technician_name}">Technician Name:</th>
+                    <td th:text="${technician.getFullName()}">N/A</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mt-3">
+        <div class="card-header" th:text="#{testDetails.customer_bike_header}">Customer Bike</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_frame_number}">Frame Number:</th>
+                    <td th:text="${customerBike.frameNumber() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_bike_name}">Bike Name:</th>
+                    <td th:text="${customerBike.bikeName() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_bike_size}">Bike Size:</th>
+                    <td th:text="${customerBike.bikeSize() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_odometer_reading}">Odometer Reading:</th>
+                    <td th:text="${customerBike.odometerReading() ?: #{common.na}}">N/A</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mt-3" th:if="${battery != null}">
+        <div class="card-header" th:text="#{testDetails.bike_battery_header}">Bike Battery</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_capacity}">Capacity:</th>
+                    <td th:text="${battery.capacity() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_health}">Health:</th>
+                    <td th:text="${battery.health() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_battery_health}">Battery Health:</th>
+                    <td th:text="${battery.batteryHealth() ?: #{common.na}}">N/A</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card mt-3" th:if="${motor != null}">
+        <div class="card-header" th:text="#{testDetails.motor_header}">Motor</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_motor_type}">Motor Type:</th>
+                    <td th:text="${motor.motorType() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_max_assistance}">Max Assistance:</th>
+                    <td th:text="${motor.maxAssistance() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_max_motor_power}">Max Motor Power:</th>
+                    <td th:text="${motor.maxMotorPower() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_nominal_motor_power}">Nominal Motor Power:</th>
+                    <td th:text="${motor.nominalMotorPower() ?: #{common.na}}">N/A</td>
+                </tr>
+                <tr>
+                    <th scope="row" th:text="#{testDetails.label_motor_torque}">Motor Torque:</th>
+                    <td th:text="${motor.motorTorque() ?: #{common.na}}">N/A</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -2,7 +2,9 @@ package be.kdg.springprojectebike.repository.test;
 
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.test.Test;
+import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -16,4 +18,9 @@ public interface TestRepository extends JpaRepository<Test, UUID> {
 
     List<Test> findTestByCustomerBike(CustomerBike customerBike);
 
+    List<Test> findByTestStatusNot(TestStatus status);
+
+    @Modifying
+    @Query("UPDATE Test t SET t.technician = NULL WHERE t.technician.uuid = :id")
+    void clearTechnicianReference(@Param("id") UUID id);
 }

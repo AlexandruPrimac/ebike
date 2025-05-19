@@ -211,6 +211,160 @@ section {
     display: block;
 }
 
+/* Locations Section */
+#locations {
+    background: linear-gradient(to bottom, #0f0224, #1a0135);
+    text-align: center;
+    padding: 50px 5%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#locations h2 {
+    font-size: 3rem;
+    margin-bottom: 50px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+}
+
+#locations h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+}
+
+/* Responsive map container */
+#map {
+    height: 500px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Optional: Style custom marker popups */
+.leaflet-popup-content {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #333;
+}
+
+/* Location Cards Container */
+.location-cards-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Location Card */
+.location-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(106, 17, 203, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.card-header {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    padding: 15px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-header i {
+    font-size: 1.5rem;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.card-body {
+    padding: 20px;
+    text-align: left;
+}
+
+.card-body p {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e0e0e0;
+    font-size: 0.95rem;
+}
+
+.card-body i {
+    width: 20px;
+    color: #6a11cb;
+}
+
+.card-footer {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.btn-location {
+    background: transparent;
+    border: 1px solid #6a11cb;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+    font-size: 0.9rem;
+}
+
+.btn-location:hover {
+    background: #6a11cb;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .map-container {
+        height: 300px;
+    }
+
+    .location-cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .location-card {
+        max-width: 100%;
+    }
+}
+
 /* Contact Section */
 #contact {
     background: url('../../assets/background.jpg') center/cover;

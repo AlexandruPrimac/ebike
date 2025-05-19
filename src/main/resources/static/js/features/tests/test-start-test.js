@@ -12,7 +12,7 @@ function startTest() {
         .then(response => response.json())
         .then(data => {
             if (data) {
-                fetch(`/technician/tests/${testId}/reload`)
+                fetch(`/tests/${testId}/reload`)
                     .then(response => response.text())
                     .then(html => {
                         document.getElementById('page-reload').innerHTML = html;

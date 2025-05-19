@@ -1,17 +1,21 @@
 package be.kdg.springprojectebike.service.test;
 
+import be.kdg.springprojectebike.controller.viewmodel.LocationViewModel;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
+import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.exceptions.NotFoundException;
 import be.kdg.springprojectebike.repository.bike.CustomerBikeRepository;
+import be.kdg.springprojectebike.repository.location.LocationRepository;
 import be.kdg.springprojectebike.repository.test.*;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -37,6 +41,7 @@ public class TestService {
     private final TestPlannedTestRepository testPlannedTestRepository;
     private final CheckRepository checkRepository;
     private final TestCheckRepository testCheckRepository;
+    private final LocationRepository locationRepository;
     private final QRCodeService qrCodeService;
 
     /**
@@ -51,11 +56,15 @@ public class TestService {
 
         // Fetch the technician and bike
         CustomerBike bike = customerBikeRepository.findById(addTestDto.bikeId())
-                .orElseThrow(() -> new IllegalArgumentException("Bike not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Bike not found!"));
+
+        Location location = locationRepository.findById(addTestDto.locationId())
+                .orElseThrow(() -> new IllegalArgumentException("Location not found!"));
 
         // Create a new Test object
         Test test = new Test();
         test.setCustomerBike(bike);
+        test.setLocation(location);
         test.setTestStatus(TestStatus.NOT_ASSIGNED);
 
         // Save the main test to generate the UUID
@@ -225,4 +234,30 @@ public class TestService {
         return test.getTestStatus();
     }
 
+    @Transactional
+    public void archiveTest(UUID testId) {
+        Test test = testRepository.findById(testId)
+                .orElseThrow(() -> new EntityNotFoundException("Test not found"));
+
+        test.setTestStatus(TestStatus.ARCHIVED);
+        testRepository.save(test);
+    }
+
+
+    public void unarchiveTest(UUID testId) {
+        Test test = testRepository.findById(testId)
+                .orElseThrow(() -> new EntityNotFoundException("Test not found"));
+
+        test.setTestStatus(TestStatus.NOT_STARTED);
+        testRepository.save(test);
+    }
+
+    public List<LocationViewModel> getAllTestLocations() {
+        return testRepository.findAll()
+                .stream()
+                .map(Test::getLocation)
+                .distinct()
+                .map(LocationViewModel::from)
+                .toList();
+    }
 }
