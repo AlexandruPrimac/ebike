@@ -21,6 +21,13 @@ public class BatterySeeder {
 
     @Transactional
     public void seed() {
+        List<Battery> batteries = batteryRepository.findAll();
+
+        if(!batteries.isEmpty()) {
+            log.info("Batteries already seeded, skipping.");
+        return;
+        }
+
         create(500.0, 500.0, 100.0, BatteryHealth.EXCELLENT);
         create(450.0, 450.0, 85.0, BatteryHealth.GOOD);
         create(400.0, 400.0, 60.0, BatteryHealth.FAIR);

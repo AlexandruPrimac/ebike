@@ -46,7 +46,6 @@ public class TestService {
     private final CheckRepository checkRepository;
     private final TestCheckRepository testCheckRepository;
     private final LocationRepository locationRepository;
-    private final QRCodeService qrCodeService;
 
     /**
      * Creates a new test with all associated entities and generates a QR code for it.
@@ -73,9 +72,6 @@ public class TestService {
 
         // Save the main test to generate the UUID
         test = testRepository.save(test);
-
-        // Generate the QR code for the test and save it
-        test.setQrCodeFilePath(qrCodeService.saveQRCode(test.getUuid()));
 
         // Fetch PlannedTests by UUID
         List<PlannedTest> plannedTests = plannedTestRepository.findAllById(addTestDto.plannedTestIds());

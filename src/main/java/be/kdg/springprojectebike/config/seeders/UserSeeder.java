@@ -21,10 +21,11 @@ public class UserSeeder {
     @Transactional
     public void seed() {
         createCustomer("bob", "sponge", "customer", "customer@example.com", "$2a$10$7KoHadmIhA78QNenXHtEeuOiLJLYbe35XdUU8dKBVaPgM9CfxnSEm");
+        createCustomer("tanguy", "geraedts", "tanguy", "tanguy.geraedts@student.kdg.be","$2a$12$7uKJwjQze3WEdiAHIhab5.0iluqZM77ika2TfBl2xyBAg8/coDS0y");
+
         createTechnician("star", "patrik", "technician", "technician@example.com", "$2a$10$rPfEM6LqOBakAcCjjbeiS.3meHjOTxsEyADgZ1.kepxEMQK7VRyPm");
         createAdmin("george", "lucas", "admin", "admin@example.com", "$2a$10$8N4IGRLlQxPoWz6fOB1Tn./nWLbodrZVcHoMZTMi9Xn2USlbENc3e");
         createSuperAdmin("man", "super", "superadmin", "superadmin@example.com", "$2a$10$PRilLH54M5rqaYPRjCAJEuV6U35TO/Lo4mAjBbdoFAluOTNm4LSoG");
-        createCustomer("jeff", "beer", "customer2", "customer2@example.com", "$2a$10$xCkJDcFjj7cUBscWiiBN1eH8NzVrpiyTrho2llLnEqrkP.FuSAzN.");
     }
 
     private void createCustomer(String firstName, String lastName, String username, String email, String password) {

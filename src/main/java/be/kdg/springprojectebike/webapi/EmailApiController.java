@@ -18,7 +18,7 @@ public class EmailApiController {
 
     @PostMapping("/html/{email}")
     public ResponseEntity<String> sendTestCompletedMail(@PathVariable String email) throws MessagingException {
-        mailService.sendTestCompletedMail(email);
+        //ailService.sendTestCompletedMail(email, );
         return ResponseEntity.ok("HTML email sent");
     }
 

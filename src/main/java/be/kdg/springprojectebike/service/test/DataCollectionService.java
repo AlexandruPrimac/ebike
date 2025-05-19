@@ -4,13 +4,16 @@ import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
+import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.repository.report.ReportRepository;
 import be.kdg.springprojectebike.repository.test.DataFrameRepository;
 import be.kdg.springprojectebike.repository.test.TestPlannedTestRepository;
 import be.kdg.springprojectebike.repository.test.TestRepository;
+import be.kdg.springprojectebike.service.report.ReportService;
 import be.kdg.springprojectebike.util.UnitMapper;
 import com.opencsv.CSVReader;
 import com.opencsv.exceptions.CsvException;
+import jakarta.mail.MessagingException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,7 +38,7 @@ public class DataCollectionService {
     private final DataFrameRepository dataFrameRepository;
     private final TestPlannedTestRepository testPlannedTestRepository;
     private final TestRepository testRepository;
-    private final ReportRepository reportRepository;
+    private final ReportService reportService;
 
     /**
      * Checks if all planned tests for a given test UUID are completed and updates the test status accordingly.
@@ -73,8 +76,7 @@ public class DataCollectionService {
      * @throws CsvException if there's an error parsing the CSV
      * @throws IllegalArgumentException if the planned test is not found or data is invalid
      */
-    @Transactional
-    public void processCSVData(String csvContent, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException {
+    public void processCSVData(String csvContent, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException, MessagingException {
         TestPlannedTest testPlannedTest = testPlannedTestRepository.findById(plannedTestUuid)
                 .orElseThrow(() -> new IllegalArgumentException("TestPlannedTest not found"));
 
@@ -109,8 +111,12 @@ public class DataCollectionService {
             testPlannedTest.setReport(report);
 
             testPlannedTestRepository.save(testPlannedTest);
-            log.info("Report UUID: {}", report.getUuid());
-            log.info("TestPlannedTest Report UUID: {}", testPlannedTest.getReport().getUuid());
+
+            //Fetch test again to get report with UUID
+            TestPlannedTest test = testPlannedTestRepository.findById(plannedTestUuid)
+                    .orElseThrow(() -> new IllegalArgumentException("TestPlannedTest not found"));
+
+            reportService.generateReport(test.getReport());
         }
 
     }

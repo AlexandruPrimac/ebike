@@ -9,7 +9,6 @@ import java.util.UUID;
 
 public record TestViewModel(
         UUID uuid,
-        String qrCodeFilePath,
         TestStatus testStatus,
         UUID customerBikeId,
         UUID technicianId,
@@ -20,7 +19,6 @@ public record TestViewModel(
     public static TestViewModel from(Test test) {
         return new TestViewModel(
                 test.getUuid(),
-                test.getQrCodeFilePath(),
                 test.getTestStatus(),
                 test.getCustomerBike() != null ? test.getCustomerBike().getUuid() : null,
                 test.getTechnician() != null ? test.getTechnician().getUuid() : null,

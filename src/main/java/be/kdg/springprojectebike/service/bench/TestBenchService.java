@@ -10,6 +10,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.opencsv.exceptions.CsvException;
+import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -123,6 +124,8 @@ public class TestBenchService {
             log.error("Failed to parse JSON", e);
         } catch (IOException | CsvException e) {
             throw new RuntimeException(e);
+        } catch (MessagingException e) {
+            throw new RuntimeException(e);
         }
     }
 
@@ -135,7 +138,7 @@ public class TestBenchService {
      * @throws IOException if there are communication errors
      * @throws CsvException if there are CSV parsing errors
      */
-    private void getTestBenchCSV(UUID apiTestUuid, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException {
+    private void getTestBenchCSV(UUID apiTestUuid, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException, MessagingException {
 
         String csvContent = webClient.get()
                 .uri("/api/test/" + apiTestUuid + "/report")

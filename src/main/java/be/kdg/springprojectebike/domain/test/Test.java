@@ -25,9 +25,6 @@ public class Test extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
-    @Column(name = "qr_code")
-    private String qrCodeFilePath;
-
     @Enumerated(EnumType.STRING)
     private TestStatus testStatus;
 

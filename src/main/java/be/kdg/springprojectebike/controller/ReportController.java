@@ -30,13 +30,6 @@ public class ReportController {
     public ModelAndView showTest(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("report/report");
 
-        //TEMP
-        reportService.generateBatteryTestMax(id);
-        reportService.generateNominalLoadTest(id);
-        reportService.generateBearingTest(id);
-        reportService.generateResultOverview(id);
-        reportService.generateTotalScore(id);
-
         Report report = reportService.getTestById(id);
         Test test = report.getTestPlannedTest().getTest();
 
