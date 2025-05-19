@@ -33,6 +33,12 @@ public class BikeController {
         final ModelAndView modelAndView = new ModelAndView("bike-model/bike-model-all");
 
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        // Fetch dynamic filter values from service
+        modelAndView.addObject("brands", bikeService.findAllUniqueBrands());
+        modelAndView.addObject("models", bikeService.findAllUniqueModels());
+        modelAndView.addObject("driveTypes", bikeService.findAllUniqueDriveTypes());
+
         return modelAndView;
     }
 
