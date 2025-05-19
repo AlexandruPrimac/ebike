@@ -128,7 +128,7 @@ EOF
 echo "▶ Copying Spring Boot JAR to VM"
 scp -o StrictHostKeyChecking=no $JAR_FILE azureuser@"$VM_IP":/opt/evalebike/app.jar
 
-# ------------------------------------------------------------------
+  # ------------------------------------------------------------------
 # 7. systemd service + DuckDNS cron
 # ------------------------------------------------------------------
 echo "▶ Creating systemd service and cron job"
