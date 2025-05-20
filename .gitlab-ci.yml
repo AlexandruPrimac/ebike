@@ -40,7 +40,7 @@ deploy:
   stage: deploy
   extends: .ssh_template
   script: |
-    ssh -i "$SSH_PRIVATE_KEY" "$SSH_USER@$SSH_HOST" "
+#    ssh -i "$SSH_PRIVATE_KEY" "$SSH_USER@$SSH_HOST" "
       set -e
       DIR=\"$REMOTE_DIR\"
       REPO_URL=\"https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\"
