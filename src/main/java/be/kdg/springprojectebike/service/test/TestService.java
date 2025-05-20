@@ -2,6 +2,7 @@ package be.kdg.springprojectebike.service.test;
 
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
+import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
 import be.kdg.springprojectebike.domain.test.enums.FunctionStatus;
@@ -203,10 +204,8 @@ public class TestService {
 
         String currentUserRole = userDetails.getAuthorities().iterator().next().getAuthority();
 
-        CustomerBike customerBike = customerBikeRepository.findById(customerBikeId)
-                .orElseThrow(() -> new NotFoundException("CustomerBike not found with id: " + customerBikeId));
-
-        List<Test> tests = testRepository.findTestByCustomerBike(customerBike);
+        List<Test> tests = testRepository.findByBikeIdWithPlannedTests(customerBikeId);
+        log.info("Found {} tests", tests.size());
 
         return tests.stream()
                 .filter(test -> {
