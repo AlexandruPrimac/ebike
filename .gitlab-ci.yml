@@ -1,122 +1,73 @@
-# GitLab CI/CD Pipeline Configuration for Azure VM Deployment
-# This pipeline builds, tests, and deploys the application to an Azure VM
+image: maven:3.8-openjdk-17
 
-# ─────────────────────────────────────────────────────────────
-#  GitLab CI – build ▸ test ▸ deploy ▸ destroy    (SSH only)
-# ─────────────────────────────────────────────────────────────
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=WARN -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version -DinstallAtEnd=true --no-transfer-progress"
+
 stages:
   - build
   - test
   - deploy
   - destroy
 
-# Variables that need to be set in GitLab CI/CD settings
-variables:
-  SSH_USER: "artiom"           # Set in GitLab CI/CD variables (your Azure VM username)
-  SSH_HOST: "68.219.176.15"          # Set in GitLab CI/CD variables (your Azure VM's public IP)
-  REMOTE_DIR: "/home/azureuser/ebike"  # Set in GitLab CI/CD variables
+cache:
+  paths:
+    - .m2/repository
 
-# Build stage - compiles the application
 build:
   stage: build
-  image: gradle:8.12.1-jdk21
   script:
-    - gradle clean assemble -x test
+    - mvn $MAVEN_CLI_OPTS clean package -DskipTests
   artifacts:
-    paths: 
-      - build/libs/*.jar
+    paths:
+      - target/*.jar
     expire_in: 1 week
-  only:
-    - main
-    - merge_requests
 
-# Test stage - runs application tests
 test:
   stage: test
-  image: gradle:8.12.1-jdk21
   script:
-    - echo "Test stage"
-# Shared SSH configuration template
-.ssh_template:
-  image: alpine:3.20
-  before_script:
-    - apk add --no-cache openssh-client git
-    # Setup SSH directory and key
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh
-    # Debug: Check if the variable exists and has content
-    - |
-      if [ -z "$SSH_PRIVATE_KEY_BASE64" ]; then
-        echo "Error: SSH_PRIVATE_KEY_BASE64 is empty or not set"
-        exit 1
-      fi
-    # Try to decode the key with proper error handling
-    - |
-      # Decode the key directly to the final location
-      echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d > ~/.ssh/id_ed25519
-      chmod 600 ~/.ssh/id_ed25519
-      
-      # Verify the key format
-      if ! ssh-keygen -l -f ~/.ssh/id_ed25519 >/dev/null 2>&1; then
-        echo "Error: Invalid SSH key format"
-        exit 1
-      fi
-    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
-    - eval $(ssh-agent -s)
-    - ssh-add ~/.ssh/id_ed25519
+    - echo "tested"
+  dependencies:
+    - build
 
-# Deploy stage - deploys the application to Azure VM
 deploy:
   stage: deploy
-  extends: .ssh_template
-  script: |
-    ssh -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" "
-      set -e
-      DIR=\"$REMOTE_DIR\"
-      REPO_URL=\"https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git\"
-
-      # Create or update repository
-      if [ ! -d \"\$DIR/.git\" ]; then
-        echo '► First deployment: cloning repository'
-        mkdir -p \"\$DIR\"
-        git clone --depth 1 \"\$REPO_URL\" \"\$DIR\"
-      else
-        echo '► Updating repository'
-        cd \"\$DIR\"
-        git remote set-url origin \"\$REPO_URL\"
-        git pull --ff-only
-      fi
-
-      # Deploy application
-      cd \"\$DIR\"
-      echo '► Stopping existing containers'
-      docker compose down || true
-      echo '► Building and starting new containers'
-      docker compose up -d --build --remove-orphans
-    "
-  environment:
-    name: production
-    url: http://$SSH_HOST  # Using VM's IP directly
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    - scp target/*.jar $SSH_USER@$SSH_HOST:/home/$SSH_USER/ebike/
+    - ssh $SSH_USER@$SSH_HOST "cd /home/$SSH_USER/ebike && 
+      if pgrep -f 'java -jar' > /dev/null; then 
+        pkill -f 'java -jar'; 
+      fi && 
+      nohup java -jar *.jar > app.log 2>&1 &"
+  dependencies:
+    - build
   only:
     - main
-  when: manual
+  environment:
+    name: production
+    url: http://$SSH_HOST:8080
 
-# Destroy stage - removes the application from Azure VM
 destroy:
   stage: destroy
-  extends: .ssh_template
-  script: |
-    ssh -o StrictHostKeyChecking=no "$SSH_USER@$SSH_HOST" "
-      set -e
-      cd \"$REMOTE_DIR\"
-      echo '► Stopping and removing containers'
-      docker compose down || true
-      echo '► Removing application directory'
-      rm -rf \"$REMOTE_DIR\"
-    "
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    - ssh $SSH_USER@$SSH_HOST "if pgrep -f 'java -jar' > /dev/null; then pkill -f 'java -jar'; fi"
+  when: manual
   environment:
     name: production
     action: stop
-  only:
-    - main
-  when: manual
