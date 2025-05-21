@@ -1,5 +1,5 @@
-# GitLab CI/CD Pipeline Configuration
-# This pipeline builds, tests, and deploys the application to a remote server
+# GitLab CI/CD Pipeline Configuration for Azure VM Deployment
+# This pipeline builds, tests, and deploys the application to an Azure VM
 
 # ─────────────────────────────────────────────────────────────
 #  GitLab CI – build ▸ test ▸ deploy ▸ destroy    (SSH only)
@@ -12,9 +12,9 @@ stages:
 
 # Variables that need to be set in GitLab CI/CD settings
 variables:
-  SSH_USER: "your-username"        # Set in GitLab CI/CD variables
-  SSH_HOST: "your-server-ip"       # Set in GitLab CI/CD variables
-  REMOTE_DIR: "/path/to/app"       # Set in GitLab CI/CD variables
+  SSH_USER: "artiom"           # Set in GitLab CI/CD variables (your Azure VM username)
+  SSH_HOST: "68.219.176.15"          # Set in GitLab CI/CD variables (your Azure VM's public IP)
+  REMOTE_DIR: "/home/azureuser/ebike"  # Set in GitLab CI/CD variables
 
 # Build stage - compiles the application
 build:
@@ -35,8 +35,7 @@ test:
   stage: test
   image: gradle:8.12.1-jdk21
   script:
-    - echo "tested"
-
+    - echo "Test stage"
 # Shared SSH configuration template
 .ssh_template:
   image: alpine:3.20
@@ -51,45 +50,22 @@ test:
         echo "Error: SSH_PRIVATE_KEY_BASE64 is empty or not set"
         exit 1
       fi
-    # Try to decode the key with proper error handling and format checking
+    # Try to decode the key with proper error handling
     - |
-      # First, decode the key to a temporary file
-      echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d > ~/.ssh/temp_key
+      # Decode the key directly to the final location
+      echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d > ~/.ssh/id_ed25519
+      chmod 600 ~/.ssh/id_ed25519
       
-      # Check if the file starts with the correct header
-      if ! grep -q "BEGIN OPENSSH PRIVATE KEY" ~/.ssh/temp_key; then
-        echo "Error: Key does not contain 'BEGIN OPENSSH PRIVATE KEY' header"
-        echo "First few characters of decoded key:"
-        head -c 50 ~/.ssh/temp_key
-        exit 1
-      fi
-      
-      # Check if the file ends with the correct footer
-      if ! grep -q "END OPENSSH PRIVATE KEY" ~/.ssh/temp_key; then
-        echo "Error: Key does not contain 'END OPENSSH PRIVATE KEY' footer"
-        echo "Last few characters of decoded key:"
-        tail -c 50 ~/.ssh/temp_key
-        exit 1
-      fi
-      
-      # If all checks pass, move the key to the final location
-      mv ~/.ssh/temp_key ~/.ssh/id_ed25519
-    - chmod 600 ~/.ssh/id_ed25519
-    # Verify the key format with more detailed output
-    - |
-      echo "Checking key format..."
-      ssh-keygen -l -f ~/.ssh/id_ed25519 || {
+      # Verify the key format
+      if ! ssh-keygen -l -f ~/.ssh/id_ed25519 >/dev/null 2>&1; then
         echo "Error: Invalid SSH key format"
-        echo "Key file contents (first few lines):"
-        head -n 3 ~/.ssh/id_ed25519
         exit 1
-      }
+      fi
     - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
     - eval $(ssh-agent -s)
-    # Add key with verbose output for debugging
-    - ssh-add -v ~/.ssh/id_ed25519
+    - ssh-add ~/.ssh/id_ed25519
 
-# Deploy stage - deploys the application to the server
+# Deploy stage - deploys the application to Azure VM
 deploy:
   stage: deploy
   extends: .ssh_template
@@ -114,18 +90,18 @@ deploy:
       # Deploy application
       cd \"\$DIR\"
       echo '► Stopping existing containers'
-      docker compose down
+      docker compose down || true
       echo '► Building and starting new containers'
       docker compose up -d --build --remove-orphans
     "
   environment:
     name: production
-    url: https://$CI_PROJECT_NAME.duckdns.org
+    url: http://$SSH_HOST  # Using VM's IP directly
   only:
     - main
   when: manual
 
-# Destroy stage - removes the application from the server
+# Destroy stage - removes the application from Azure VM
 destroy:
   stage: destroy
   extends: .ssh_template
@@ -134,7 +110,7 @@ destroy:
       set -e
       cd \"$REMOTE_DIR\"
       echo '► Stopping and removing containers'
-      docker compose down
+      docker compose down || true
       echo '► Removing application directory'
       rm -rf \"$REMOTE_DIR\"
     "
