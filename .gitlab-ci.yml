@@ -1,3 +1,7 @@
+image: gradle:8.5-jdk21
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 stages:
   - build
@@ -5,18 +9,19 @@ stages:
   - deploy
   - destroy
 
+cache:
+  paths:
+    - .gradle/
+    - build/
+
 build:
   stage: build
-  image: gradle:8.12.1-jdk21
   script:
-    - gradle clean assemble -x test
+    - ./gradlew build -x test
   artifacts:
-    paths: 
+    paths:
       - build/libs/*.jar
     expire_in: 1 week
-  only:
-    - main
-    - merge_requests
 
 test:
   stage: test
@@ -36,7 +41,7 @@ deploy:
     - chmod 700 ~/.ssh
     - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
   script:
-    - scp target/*.jar $SSH_USER@$SSH_HOST:/home/$SSH_USER/ebike/
+    - scp build/libs/*.jar $SSH_USER@$SSH_HOST:/home/$SSH_USER/ebike/
     - ssh $SSH_USER@$SSH_HOST "cd /home/$SSH_USER/ebike && 
       if pgrep -f 'java -jar' > /dev/null; then 
         pkill -f 'java -jar'; 
@@ -65,7 +70,4 @@ destroy:
   when: manual
   environment:
     name: production
-    action: stop
-
-
-    
+    action: stop 
