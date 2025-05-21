@@ -35,17 +35,18 @@ test:
   stage: test
   image: gradle:8.12.1-jdk21
   script:
-    - echo "Tested"
+    - echo "tested"
 
 # Shared SSH configuration template
 .ssh_template:
   image: alpine:3.20
   before_script:
     - apk add --no-cache openssh-client git
-    # Decode and setup SSH key
+    # Setup SSH directory and key
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
     - echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d > ~/.ssh/id_ed25519
     - chmod 600 ~/.ssh/id_ed25519
-    - mkdir -p ~/.ssh
     - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
     - eval $(ssh-agent -s)
     - ssh-add ~/.ssh/id_ed25519
