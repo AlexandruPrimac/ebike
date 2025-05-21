@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.ebike</groupId>
+    <groupId>be.kdg</groupId>
     <artifactId>spring-project-ebike</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>spring-project-ebike</name>
@@ -72,4 +72,4 @@
             </plugin>
         </plugins>
     </build>
-</project>
+</project> 
