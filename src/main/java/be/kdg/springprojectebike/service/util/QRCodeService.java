@@ -2,12 +2,10 @@ package be.kdg.springprojectebike.service.util;
 
 import be.kdg.springprojectebike.util.QRCodeGenerator;
 import com.google.zxing.WriterException;
-import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.FileSystemResource;
-import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileCopyUtils;
 
@@ -20,9 +18,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class QRCodeService {
-    private static final Logger logger = LoggerFactory.getLogger(QRCodeService.class);
     private static final String QR_CODE_DIRECTORY = "qr-codes";
     private static final String QR_CODE_PREFIX = "test-";
     private static final String QR_CODE_EXTENSION = ".png";
@@ -42,10 +40,10 @@ public class QRCodeService {
             Path directoryPath = Paths.get(QR_CODE_DIRECTORY);
             if (!Files.exists(directoryPath)) {
                 Files.createDirectories(directoryPath);
-                logger.info("Created QR code storage directory at: {}", directoryPath.toAbsolutePath());
+                log.info("Created QR code storage directory at: {}", directoryPath.toAbsolutePath());
             }
         } catch (IOException e) {
-            logger.error("Failed to initialize QR code storage directory", e);
+            log.error("Failed to initialize QR code storage directory", e);
             throw new RuntimeException("Failed to initialize QR code storage directory", e);
         }
     }
@@ -63,10 +61,10 @@ public class QRCodeService {
             File qrCodeFile = new File(filePath);
             ImageIO.write(qrCodeImage, "PNG", qrCodeFile);
 
-            logger.debug("QR code saved to {}", qrCodeFile.getAbsolutePath());
+            log.debug("QR code saved to {}", qrCodeFile.getAbsolutePath());
             return filePath;
         } catch (WriterException | IOException e) {
-            logger.error("Failed to generate or save QR code for UUID: {}", uuid, e);
+            log.error("Failed to generate or save QR code for UUID: {}", uuid, e);
             throw new RuntimeException("Failed to generate or save QR code", e);
         }
     }
@@ -76,7 +74,7 @@ public class QRCodeService {
         Path filePath = Paths.get(QR_CODE_DIRECTORY, fileName);
 
         if (!Files.exists(filePath)) {
-            logger.warn("QR code not found for UUID: {}", uuid);
+            log.warn("QR code not found for UUID: {}", uuid);
             throw new IOException("QR code not found for UUID: " + uuid);
         }
 
