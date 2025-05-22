@@ -76,7 +76,7 @@ public class DataCollectionService {
      * @throws CsvException if there's an error parsing the CSV
      * @throws IllegalArgumentException if the planned test is not found or data is invalid
      */
-    public void processCSVData(String csvContent, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException, MessagingException {
+    public void processCSVData(String csvContent, UUID plannedTestUuid, UUID testUuid) throws Exception {
         TestPlannedTest testPlannedTest = testPlannedTestRepository.findById(plannedTestUuid)
                 .orElseThrow(() -> new IllegalArgumentException("TestPlannedTest not found"));
 

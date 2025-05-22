@@ -122,9 +122,7 @@ public class TestBenchService {
             testPlannedTestRepository.save(testPlannedTest);
         } catch (JsonProcessingException e) {
             log.error("Failed to parse JSON", e);
-        } catch (IOException | CsvException e) {
-            throw new RuntimeException(e);
-        } catch (MessagingException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
@@ -138,7 +136,7 @@ public class TestBenchService {
      * @throws IOException if there are communication errors
      * @throws CsvException if there are CSV parsing errors
      */
-    private void getTestBenchCSV(UUID apiTestUuid, UUID plannedTestUuid, UUID testUuid) throws IOException, CsvException, MessagingException {
+    private void getTestBenchCSV(UUID apiTestUuid, UUID plannedTestUuid, UUID testUuid) throws Exception {
 
         String csvContent = webClient.get()
                 .uri("/api/test/" + apiTestUuid + "/report")

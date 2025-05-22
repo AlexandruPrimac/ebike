@@ -13,6 +13,7 @@ import be.kdg.springprojectebike.repository.test.FunctionalOperationTestReposito
 import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.test.VisualInspectionTestRepository;
 import be.kdg.springprojectebike.service.email.MailService;
+import be.kdg.springprojectebike.service.pdf.PdfService;
 import be.kdg.springprojectebike.service.util.QRCodeService;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +39,7 @@ public class ReportService {
 
     private final QRCodeService qrCodeService;
     private final MailService mailService;
+    private final PdfService pdfService;
 
     public Report getTestById(UUID id) {
         Report report = reportRepository.findById(id)
@@ -46,7 +48,7 @@ public class ReportService {
         return report;
     }
 
-    public void generateReport(Report report) throws MessagingException {
+    public void generateReport(Report report) throws Exception {
         log.info("Generating report with id {}", report.getUuid());
 
         generateBatteryTestMax(report);
@@ -58,6 +60,9 @@ public class ReportService {
         report.setQrCodeFilePath(qrCodeService.saveQRCode(report.getUuid()));
         reportRepository.save(report);
 
+        pdfService.generatePdf(report.getUuid());
+
+        //Final Step - Send mail
         mailService.sendTestCompletedMail(report);
     }
 

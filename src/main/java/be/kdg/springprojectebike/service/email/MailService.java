@@ -46,14 +46,22 @@ public class MailService {
         helper.setText(htmlContent, true);
 
         String imagePath = report.getQrCodeFilePath();
+        String pdfPath = "pdfs/report-" + report.getUuid() + ".pdf";
 
-        //Attach image
+        //Attach QR
         FileSystemResource file = new FileSystemResource(new File(imagePath));
         if(!file.exists()) {
             throw new MessagingException("File not found: " + imagePath);
         }
 
+        //Attach PDF report
+        FileSystemResource reportPdf = new FileSystemResource(new File(pdfPath));
+        if(!reportPdf.exists()) {
+            throw new MessagingException("File not found: " + pdfPath);
+        }
+
         helper.addAttachment("qrcode.png", file);
+        helper.addAttachment("report.pdf", reportPdf);
 
         mailSender.send(message);
         log.info("Email sent successfully to {}", customer.getEmail());
