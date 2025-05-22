@@ -59,7 +59,6 @@ public class ReportService {
         reportRepository.save(report);
 
         mailService.sendTestCompletedMail(report);
-
     }
 
 

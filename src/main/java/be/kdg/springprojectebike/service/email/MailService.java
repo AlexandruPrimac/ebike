@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
+import java.io.File;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,9 +45,17 @@ public class MailService {
         helper.setSubject("Test Completed " + report.getUuid());
         helper.setText(htmlContent, true);
 
+        String imagePath = report.getQrCodeFilePath();
+
+        //Attach image
+        FileSystemResource file = new FileSystemResource(new File(imagePath));
+        if(!file.exists()) {
+            throw new MessagingException("File not found: " + imagePath);
+        }
+
+        helper.addAttachment("qrcode.png", file);
 
         mailSender.send(message);
-
         log.info("Email sent successfully to {}", customer.getEmail());
     }
 
