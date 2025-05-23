@@ -8,10 +8,14 @@ import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.domain.report.ResultOverview;
 import be.kdg.springprojectebike.domain.test.FunctionalOperationTest;
 import be.kdg.springprojectebike.domain.test.VisualInspectionTest;
+import be.kdg.springprojectebike.repository.pdf.PdfReportRepository;
 import be.kdg.springprojectebike.repository.report.ReportRepository;
 import be.kdg.springprojectebike.repository.test.FunctionalOperationTestRepository;
 import be.kdg.springprojectebike.repository.test.VisualInspectionTestRepository;
+import jakarta.mail.MessagingException;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
@@ -21,9 +25,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,39 +34,28 @@ import java.util.UUID;
 
 @Slf4j
 @Service
-public class PdfService {
+@RequiredArgsConstructor
+public class PdfReportService {
 
-    private static final String PDF_DIRECTORY = "pdfs";
-    private static final String PDF_PREFIX = "report-";
-    private static final String PDF_EXTENSION = ".pdf";
     private static final String TEMPLATE_NAME = "pdf/pdf-report-template";
 
+
     private final TemplateEngine templateEngine;
+    private final PdfReportRepository pdfReportRepository;
 
     //Temp
     private final ReportRepository reportRepository;
     private final VisualInspectionTestRepository visualInspectionTestRepository;
     private final FunctionalOperationTestRepository functionalOperationRepository;
 
-    public PdfService(TemplateEngine templateEngine, ReportRepository reportRepository, VisualInspectionTestRepository visualInspectionTestRepository, FunctionalOperationTestRepository functionalOperationRepository) {
-        this.templateEngine = templateEngine;
-        this.reportRepository = reportRepository;
-        this.visualInspectionTestRepository = visualInspectionTestRepository;
-        this.functionalOperationRepository = functionalOperationRepository;
-        initializeStorageDirectory();
+
+    public FileSystemResource getReportAsResource(UUID uuid) throws MessagingException {
+        return  pdfReportRepository.getReportAsResource(uuid);
     }
 
-    private void initializeStorageDirectory() {
-        try {
-            Path directoryPath = Paths.get(PDF_DIRECTORY);
-            if (!Files.exists(directoryPath)) {
-                Files.createDirectories(directoryPath);
-                log.info("Created PDF storage directory at: {}", directoryPath.toAbsolutePath());
-            }
-        } catch (IOException e) {
-            log.error("Failed to initialize PDF code storage directory", e);
-            throw new RuntimeException("Failed to initialize PDF storage directory", e);
-        }
+
+    public byte[] getReportBytesById(UUID uuid) throws IOException, MessagingException {
+        return pdfReportRepository.getReportAsBytes(uuid);
     }
 
     public void generatePdf(UUID uuid) throws Exception {
@@ -75,10 +66,7 @@ public class PdfService {
         Context context = getContext(report);
 
         String html = templateEngine.process(TEMPLATE_NAME, context);
-
-        String fileName = PDF_PREFIX + report.getUuid() + PDF_EXTENSION;
-
-        Path outputPath = Paths.get(PDF_DIRECTORY, fileName);
+        Path outputPath = pdfReportRepository.getReportPdfPath(report.getUuid());
 
         try (OutputStream os = new FileOutputStream(outputPath.toFile())) {
             ITextRenderer renderer = new ITextRenderer();

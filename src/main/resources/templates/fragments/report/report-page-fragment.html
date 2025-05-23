@@ -10,8 +10,21 @@ bearingTest,
 resultOverview,
 visualInspections,
 reportHeader,
-functionalOperations
+functionalOperations,
+reportUuid
 )" class="data-page container py-5">
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-center pb-3">
+        <a th:href="@{'/api/reports/' + ${reportUuid} + '/qrcode'}" class="btn btn-sm btn-primary ms-2" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-qrcode"></i> View QR Code
+        </a>
+
+        <a th:href="@{'/api/reports/' + ${reportUuid} + '/pdf'}" class="btn btn-sm btn-primary ms-2" download>
+            <i class="fas fa-file-pdf"></i> Download PDF
+        </a>
+    </div>
+
 
     <!-- Report Header -->
     <div th:replace="~{fragments/report/report-header :: report-header(reportHeader=${reportHeader})}"></div>

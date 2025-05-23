@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.service.email.MailService;
-import be.kdg.springprojectebike.service.pdf.PdfService;
+import be.kdg.springprojectebike.service.pdf.PdfReportService;
 import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,7 +18,7 @@ import java.util.UUID;
 public class EmailApiController {
 
     private final MailService mailService;
-    private final PdfService pdfService;
+    private final PdfReportService pdfReportService;
 
     @PostMapping("/html/{email}")
     public ResponseEntity<String> sendTestCompletedMail(@PathVariable String email) throws MessagingException {
@@ -28,7 +28,7 @@ public class EmailApiController {
 
     @PostMapping("/pdf/{uuid}")
     public ResponseEntity<String> sendTestCompletedMail(@PathVariable UUID uuid) throws Exception {
-        pdfService.generatePdf(uuid);
+        pdfReportService.generatePdf(uuid);
         return ResponseEntity.ok("PDF generated sent");
     }
 

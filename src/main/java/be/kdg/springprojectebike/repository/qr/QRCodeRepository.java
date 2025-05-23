@@ -1,12 +1,11 @@
-package be.kdg.springprojectebike.service.util;
+package be.kdg.springprojectebike.repository.qr;
 
 import be.kdg.springprojectebike.util.QRCodeGenerator;
 import com.google.zxing.WriterException;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.stereotype.Repository;
 import org.springframework.util.FileCopyUtils;
 
 import javax.imageio.ImageIO;
@@ -19,19 +18,17 @@ import java.nio.file.Paths;
 import java.util.UUID;
 
 @Slf4j
-@Service
-public class QRCodeService {
+@Repository
+public class QRCodeRepository {
+
     private static final String QR_CODE_DIRECTORY = "qr-codes";
     private static final String QR_CODE_PREFIX = "test-";
     private static final String QR_CODE_EXTENSION = ".png";
 
-    private final QRCodeGenerator qrCodeGenerator;
-
     @Value("${app.base-url}")
     private String baseUrl;
 
-    public QRCodeService(QRCodeGenerator qrCodeGenerator) {
-        this.qrCodeGenerator = qrCodeGenerator;
+    public QRCodeRepository() {
         initializeStorageDirectory();
     }
 
@@ -55,7 +52,7 @@ public class QRCodeService {
             String filePath = QR_CODE_DIRECTORY + File.separator + fileName;
 
             // Generate the QR code image
-            BufferedImage qrCodeImage = qrCodeGenerator.generateQRCodeImage(url, 250, 250);
+            BufferedImage qrCodeImage = QRCodeGenerator.generateQRCodeImage(url, 250, 250);
 
             // Save the QR code image
             File qrCodeFile = new File(filePath);
@@ -69,7 +66,23 @@ public class QRCodeService {
         }
     }
 
-    public byte[] getQRCodeBytes(String uuid) throws IOException {
+    public byte[] getQRCodeBytes(UUID uuid) throws IOException {
+        Path filePath = getQRCodePathIfExists(uuid);
+        return Files.readAllBytes(filePath);
+    }
+
+    public FileSystemResource getQRCodeResource(UUID uuid) throws IOException {
+        Path qrCodePath = getQRCodePathIfExists(uuid);
+        FileSystemResource resource = new FileSystemResource(qrCodePath.toFile());
+
+        if (!resource.exists()) {
+            throw new IOException("QR Code file not found: " + qrCodePath.toAbsolutePath());
+        }
+
+        return resource;
+    }
+
+    private Path getQRCodePathIfExists(UUID uuid) throws IOException {
         String fileName = QR_CODE_PREFIX + uuid + QR_CODE_EXTENSION;
         Path filePath = Paths.get(QR_CODE_DIRECTORY, fileName);
 
@@ -78,6 +91,6 @@ public class QRCodeService {
             throw new IOException("QR code not found for UUID: " + uuid);
         }
 
-        return FileCopyUtils.copyToByteArray(filePath.toFile());
+        return filePath;
     }
 }

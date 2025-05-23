@@ -34,6 +34,7 @@ public class ReportController {
         Test test = report.getTestPlannedTest().getTest();
 
         CustomerBike customerBike = report.getTestPlannedTest().getTest().getCustomerBike();
+        modelAndView.addObject("reportUuid", report.getUuid());
         modelAndView.addObject("customerBike", CustomerBikeViewModel.from(customerBike));
         modelAndView.addObject("bikeModel", BikeViewModel.from(customerBike.getBike()));
         modelAndView.addObject("battery", BatteryViewModel.from(customerBike.getBattery()));

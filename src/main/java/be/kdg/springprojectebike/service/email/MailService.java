@@ -2,6 +2,9 @@ package be.kdg.springprojectebike.service.email;
 
 import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.domain.user.Customer;
+import be.kdg.springprojectebike.repository.pdf.PdfReportRepository;
+import be.kdg.springprojectebike.service.pdf.PdfReportService;
+import be.kdg.springprojectebike.service.qr.QRCodeService;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +18,10 @@ import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
 import java.io.File;
+import java.io.IOException;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 @Slf4j
 @Service
@@ -30,9 +33,11 @@ public class MailService {
 
     private final JavaMailSender mailSender;
     private final TemplateEngine templateEngine;
+    private final PdfReportService pdfReportService;
+    private final QRCodeService qrCodeService;
 
     public void sendTestCompletedMail(Report report)
-            throws MessagingException {
+            throws MessagingException, IOException {
         MimeMessage message = mailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
@@ -42,23 +47,14 @@ public class MailService {
         String htmlContent = templateEngine.process("email/email-test-completed", context);
 
         helper.setTo(customer.getEmail());
-        helper.setSubject("Test Completed " + report.getUuid());
+        helper.setSubject("Test Completed for" + report.getTestPlannedTest().getTest().getCustomerBike().getBikeName());
         helper.setText(htmlContent, true);
 
-        String imagePath = report.getQrCodeFilePath();
-        String pdfPath = "pdfs/report-" + report.getUuid() + ".pdf";
-
         //Attach QR
-        FileSystemResource file = new FileSystemResource(new File(imagePath));
-        if(!file.exists()) {
-            throw new MessagingException("File not found: " + imagePath);
-        }
+        FileSystemResource file = qrCodeService.getQRCodeResource(report.getUuid());
 
         //Attach PDF report
-        FileSystemResource reportPdf = new FileSystemResource(new File(pdfPath));
-        if(!reportPdf.exists()) {
-            throw new MessagingException("File not found: " + pdfPath);
-        }
+        FileSystemResource reportPdf = pdfReportService.getReportAsResource(report.getUuid());
 
         helper.addAttachment("qrcode.png", file);
         helper.addAttachment("report.pdf", reportPdf);

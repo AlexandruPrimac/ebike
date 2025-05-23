@@ -2,7 +2,6 @@ package be.kdg.springprojectebike.service.test;
 
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
-import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.domain.test.*;
 import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
 import be.kdg.springprojectebike.domain.test.enums.FunctionStatus;
@@ -15,7 +14,6 @@ import be.kdg.springprojectebike.repository.location.LocationRepository;
 import be.kdg.springprojectebike.repository.test.*;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
-import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

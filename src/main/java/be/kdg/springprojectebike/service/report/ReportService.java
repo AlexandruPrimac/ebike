@@ -5,17 +5,13 @@ import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.report.*;
 import be.kdg.springprojectebike.domain.test.*;
-import be.kdg.springprojectebike.domain.user.Customer;
 import be.kdg.springprojectebike.processor.*;
 import be.kdg.springprojectebike.repository.report.ReportRepository;
-import be.kdg.springprojectebike.repository.test.FunctionalOperationRepository;
 import be.kdg.springprojectebike.repository.test.FunctionalOperationTestRepository;
-import be.kdg.springprojectebike.repository.test.TestRepository;
 import be.kdg.springprojectebike.repository.test.VisualInspectionTestRepository;
 import be.kdg.springprojectebike.service.email.MailService;
-import be.kdg.springprojectebike.service.pdf.PdfService;
-import be.kdg.springprojectebike.service.util.QRCodeService;
-import jakarta.mail.MessagingException;
+import be.kdg.springprojectebike.service.pdf.PdfReportService;
+import be.kdg.springprojectebike.service.qr.QRCodeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -39,7 +35,7 @@ public class ReportService {
 
     private final QRCodeService qrCodeService;
     private final MailService mailService;
-    private final PdfService pdfService;
+    private final PdfReportService pdfReportService;
 
     public Report getTestById(UUID id) {
         Report report = reportRepository.findById(id)
@@ -60,7 +56,7 @@ public class ReportService {
         report.setQrCodeFilePath(qrCodeService.saveQRCode(report.getUuid()));
         reportRepository.save(report);
 
-        pdfService.generatePdf(report.getUuid());
+        pdfReportService.generatePdf(report.getUuid());
 
         //Final Step - Send mail
         mailService.sendTestCompletedMail(report);
