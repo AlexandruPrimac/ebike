@@ -18,9 +18,7 @@ public interface TestRepository extends JpaRepository<Test, UUID> {
 
     List<Test> findTestByCustomerBike(CustomerBike customerBike);
 
-    List<Test> findByTestStatusNot(TestStatus status);
+    @Query("SELECT t FROM Test t LEFT JOIN FETCH t.plannedTests WHERE t.customerBike.uuid = :bikeId")
+    List<Test> findByBikeIdWithPlannedTests(@Param("bikeId") UUID bikeId);
 
-    @Modifying
-    @Query("UPDATE Test t SET t.technician = NULL WHERE t.technician.uuid = :id")
-    void clearTechnicianReference(@Param("id") UUID id);
 }

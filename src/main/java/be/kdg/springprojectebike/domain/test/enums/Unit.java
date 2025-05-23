@@ -4,17 +4,15 @@ import lombok.Getter;
 
 @Getter
 public enum Unit {
-    // Battery-related units
     VOLT("Volt", "V"),
     AMPERE("Ampere", "A"),
     PERCENTAGE("Percentage", "%"),
     CELSIUS("Celsius", "°C"),
-
-    // Other parameters
     NEWTON_METER("Newton meter", "Nm"),
     KM_PER_HOUR("Kilometer per hour", "km/h"),
     RPM("Revolutions per minute", "rpm"),
     WATT("Watt", "W"),
+    WATT_HOUR("Watt hour", "Wh"),
     HERTZ("Hertz", "Hz"),
     NEWTON("Newton", "N"),
     DEGREE("Degree", ""),

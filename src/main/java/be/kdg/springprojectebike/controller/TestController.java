@@ -28,26 +28,6 @@ public class TestController {
     private final TestService testService;
     private final TechnicianService technicianService;
 
-    @GetMapping("/{id}/report")
-    public ModelAndView getTestDetails(@PathVariable UUID id, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        final ModelAndView modelAndView = new ModelAndView("tests/test-report");
-
-        Test test = testService.getTestById(id);
-        modelAndView.addObject("test", TestViewModel.from(test));
-        modelAndView.addObject("technician", TechnicianViewModel.from(test.getTechnician()));
-        modelAndView.addObject("customerBike", CustomerBikeViewModel.from(test.getCustomerBike()));
-        modelAndView.addObject("bike", BikeViewModel.from(test.getCustomerBike().getBike()));
-        modelAndView.addObject("motor", MotorViewModel.from(test.getCustomerBike().getBike().getMotor()));
-        modelAndView.addObject("gearSystem", GearSystemViewModel.from(test.getCustomerBike().getBike().getGearSystem()));
-        modelAndView.addObject("battery", BatteryViewModel.from(test.getCustomerBike().getBattery()));
-        modelAndView.addObject("location", LocationViewModel.from(test.getLocation()));
-        modelAndView.addObject("score", ScoreViewModel.from(test.getScore()));
-        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
-
-        return modelAndView;
-    }
-
-
     @GetMapping
     public ModelAndView technicianTests(@AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("tests/test-all");

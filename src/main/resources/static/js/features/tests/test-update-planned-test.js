@@ -39,6 +39,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
                         clearInterval(intervalId);
                         pollingMap.delete(testUuid);
+
+                        loadVisualInspections(testId);
+                        loadFunctionalOperations(testId)
                     }
                 } catch (error) {
                     console.error(`Error checking status for ${testUuid}:`, error);
