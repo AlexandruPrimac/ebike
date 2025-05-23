@@ -24,12 +24,4 @@ public class FunctionalOperation {
     private UUID uuid;
 
     private String name;
-
-    private ConditionStatus status;
-
-    private String remarks;
-
-    @ManyToOne
-    @JoinColumn(name = "test_uuid")
-    private Test test;
 }

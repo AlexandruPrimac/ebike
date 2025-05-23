@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.domain.bike;
 
 import jakarta.persistence.*;
+import jakarta.persistence.criteria.CriteriaBuilder;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,16 +25,13 @@ public class GearSystem {
 
     private String gearName;
     private String gearType;
-    private Integer frontGears;
-    private Integer backGears;
+    private int frontGears;
+    private int backGears;
 
     @OneToMany(mappedBy = "gearSystem", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Bike> bikes = new ArrayList<>();
 
-
-
     public Integer getTotalGears(){
         return frontGears * backGears;
     }
-
 }

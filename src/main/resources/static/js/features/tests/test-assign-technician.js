@@ -27,6 +27,8 @@ function testAssignTechnician(event) {
                     .then(response => response.text())
                     .then(html => {
                         document.getElementById('page-reload').innerHTML = html;
+                        loadVisualInspections(testId);
+                        loadFunctionalOperations(testId)
                     });
             } else {
                 throw new Error('Assignment failed');

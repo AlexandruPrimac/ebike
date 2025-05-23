@@ -23,8 +23,9 @@ public class Battery extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID uuid;
 
-    private Integer capacity;
-    private Integer Health;
+    private Double capacity;
+    private Double maxCapacity;
+    private Double health;
 
     @Enumerated(EnumType.STRING)
     private BatteryHealth batteryHealth;
