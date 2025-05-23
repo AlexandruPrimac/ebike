@@ -37,7 +37,7 @@ function loadFunctionalOperations(testId) {
                 statusOptions.forEach(option => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `btn btn-outline-secondary ${operation.status === option.value ? 'active' : ''}`;
+                    btn.className = `btn btn-outline-secondary ${operation.functionStatus === option.value ? 'active' : ''}`;
                     btn.textContent = option.label;
                     btn.dataset.value = option.value;
                     btn.dataset.operationId = operation.uuid;

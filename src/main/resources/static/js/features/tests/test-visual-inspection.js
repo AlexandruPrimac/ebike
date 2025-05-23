@@ -40,7 +40,7 @@ function loadVisualInspections(testId) {
                 conditions.forEach(condition => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = `btn btn-outline-secondary ${inspection.status === condition.value ? 'active' : ''}`;
+                    btn.className = `btn btn-outline-secondary ${inspection.conditionStatus === condition.value ? 'active' : ''}`;
                     btn.textContent = condition.label;
                     btn.dataset.value = condition.value;
                     btn.dataset.inspectionId = inspection.uuid;
