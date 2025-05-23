@@ -11,10 +11,10 @@
                 <label for="brandFilter" class="form-label" th:text="#{filters.brand}">Brand Name:</label>
                 <select id="brandFilter" class="form-select form-control-lg">
                     <option value="" th:text="#{filters.all}">All</option>
-                    <option value="Trek">Trek</option>
-                    <option value="Specialized">Specialized</option>
-                    <option value="Canyon">Canyon</option>
-                    <option value="Haibike">Haibike</option>
+                    <option th:each="brand : ${brands}"
+                            th:value="${brand}"
+                            th:text="${brand}">
+                    </option>
                 </select>
             </div>
 
@@ -23,10 +23,10 @@
                 <label for="modelFilter" class="form-label" th:text="#{filters.model}">Model Name:</label>
                 <select id="modelFilter" class="form-select form-control-lg">
                     <option value="" th:text="#{filters.all}">All</option>
-                    <option value="Allant+ 7">Allant+ 7</option>
-                    <option value="Turbo Vado 4.0">Turbo Vado 4.0</option>
-                    <option value="Pathlite:ON 7">Pathlite:ON 7</option>
-                    <option value="Trekking">Trekking</option>
+                    <option th:each="model : ${models}"
+                            th:value="${model}"
+                            th:text="${model}">
+                    </option>
                 </select>
             </div>
 
@@ -35,8 +35,10 @@
                 <label for="driveFilter" class="form-label" th:text="#{filters.drive}">Drive Type:</label>
                 <select id="driveFilter" class="form-select form-control-lg">
                     <option value="" th:text="#{filters.all}">All</option>
-                    <option value="CHAIN">CHAIN</option>
-                    <option value="BELT">BELT</option>
+                    <option th:each="drive : ${driveTypes}"
+                            th:value="${drive}"
+                            th:text="${drive}">
+                    </option>
                 </select>
             </div>
         </div>
@@ -59,16 +61,6 @@
                 </tr>
                 </thead>
                 <tbody>
-                <!-- Static example rows -->
-                <tr>
-                    <td>Trek</td>
-                    <td>Allant+ 7</td>
-                    <td>CHAIN</td>
-                    <td>
-                        <a href="#" class="btn btn-warning" th:text="#{table.view}"></a>
-                    </td>
-                </tr>
-                <!-- Repeat for other rows -->
                 </tbody>
             </table>
         </div>

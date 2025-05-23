@@ -9,7 +9,8 @@ public enum TestStatus {
     NOT_STARTED("Not Started"),
     PRE_TEST("Pre-Test"),
     TESTING("Testing"),
-    COMPLETED("Completed");
+    COMPLETED("Completed"),
+    ARCHIVED("Archived");
 
     private final String displayName;
 

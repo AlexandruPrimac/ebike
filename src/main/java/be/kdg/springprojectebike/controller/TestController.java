@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -32,6 +33,13 @@ public class TestController {
         final ModelAndView modelAndView = new ModelAndView("tests/test-all");
 
         modelAndView.addObject("tests", TestViewModel.fromList(testService.findAllTests()));
+
+        modelAndView.addObject("statuses", List.of(
+                "Not_Started", "Pre_Test", "Testing", "Completed", "Not_Assigned", "Archived"
+        ));
+        modelAndView.addObject("technicians", technicianService.getAllTechnicians()); // Returns List<TechnicianViewModel>
+        modelAndView.addObject("locations", testService.getAllTestLocations()); // You'll need to implement this
+
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
 
         return modelAndView;

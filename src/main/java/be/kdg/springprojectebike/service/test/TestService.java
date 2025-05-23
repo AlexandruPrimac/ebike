@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.service.test;
 
+import be.kdg.springprojectebike.controller.viewmodel.LocationViewModel;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.*;
@@ -15,6 +16,7 @@ import be.kdg.springprojectebike.repository.test.*;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -257,4 +259,30 @@ public class TestService {
         return test.getTestStatus();
     }
 
+    @Transactional
+    public void archiveTest(UUID testId) {
+        Test test = testRepository.findById(testId)
+                .orElseThrow(() -> new EntityNotFoundException("Test not found"));
+
+        test.setTestStatus(TestStatus.ARCHIVED);
+        testRepository.save(test);
+    }
+
+
+    public void unarchiveTest(UUID testId) {
+        Test test = testRepository.findById(testId)
+                .orElseThrow(() -> new EntityNotFoundException("Test not found"));
+
+        test.setTestStatus(TestStatus.NOT_STARTED);
+        testRepository.save(test);
+    }
+
+    public List<LocationViewModel> getAllTestLocations() {
+        return testRepository.findAll()
+                .stream()
+                .map(Test::getLocation)
+                .distinct()
+                .map(LocationViewModel::from)
+                .toList();
+    }
 }
