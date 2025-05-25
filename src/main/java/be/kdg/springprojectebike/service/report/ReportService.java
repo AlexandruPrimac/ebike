@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -139,5 +140,9 @@ public class ReportService {
 
         List<FunctionalOperationTest> functionalOperationTests = functionalOperationTestRepository.findByTestUuid(testUuid);
         return functionalOperationTests;
+    }
+
+    public List<Report> getAllReportsExcludingDb(UUID excludedReportId) {
+        return reportRepository.findByUuidNot(excludedReportId);
     }
 }

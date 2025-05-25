@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Compare Select</title>
+
+    <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
+    <link rel="stylesheet" th:href="@{/css/bikes/bike-details.css}">
+    <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/general/footer.css}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/components/footer.js" defer></script>
+    <script src="/js/components/navbar.js" defer></script>
+    <script src="/js/pages/report-compare-search.js" defer></script>
+</head>
+<body>
+<div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
+
+<div th:replace="~{fragments/report/report-compare-select}"></div>
+
+<div th:replace="~{fragments/footer-fragment :: footer}"></div>
+</body>
+</html>
