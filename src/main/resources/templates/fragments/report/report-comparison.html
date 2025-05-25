@@ -1,0 +1,46 @@
+<div th:fragment="comparison-report(
+customerBike,
+bikeModel,
+battery,
+motor,
+gearSystem,
+batteryTestMax,
+nominalLoadTest,
+bearingTest,
+resultOverview,
+visualInspections,
+reportHeader,
+functionalOperations
+)" class="comparison-report">
+
+    <!-- Report Header -->
+    <div th:replace="~{fragments/report/report-header :: report-header(reportHeader=${reportHeader})}"></div>
+
+    <!-- Bike Information -->
+    <div th:replace="~{fragments/report/report-bike-fragment :: report-bike(
+        customerBike=${customerBike},
+        bikeModel=${bikeModel},
+        battery=${battery},
+        motor=${motor},
+        gearSystem=${gearSystem}
+    )}"></div>
+
+    <!-- Visual Inspection -->
+    <div th:replace="~{fragments/report/report-visual-inspection :: report-visual-inspection(visualInspections=${visualInspections})}"></div>
+
+    <!-- Result Overview -->
+    <div th:replace="~{fragments/report/report-test-overview :: report-overview-test(resultOverview=${resultOverview})}"></div>
+
+    <!-- Battery Test -->
+    <div th:replace="~{fragments/report/report-test-battery :: report-battery-test(batteryTestMax=${batteryTestMax})}"></div>
+
+    <!-- Nominal Test -->
+    <div th:replace="~{fragments/report/report-test-nominal :: report-nominal-test(nominalLoadTest=${nominalLoadTest})}"></div>
+
+    <!-- Bearing Test -->
+    <div th:replace="~{fragments/report/report-test-bearing :: report-bearing-test(bearingTest=${bearingTest})}"></div>
+
+    <!-- Functional Operations -->
+    <div th:replace="~{fragments/report/report-functional-operations :: report-functional-operations(functionalOperations=${functionalOperations})}"></div>
+
+</div>

@@ -23,6 +23,14 @@ body {
     background: linear-gradient(135deg, #eef2f3, #dfe9f3);
 }
 
+h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    font-weight: 600;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
 /* ✨ Welcome Section */
 .container.text-center {
     text-align: center;

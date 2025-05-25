@@ -1,350 +1,349 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #f9fafb;
-      color: #333;
-      margin: 0;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    h1 {
-      color: #2c3e50;
-      border-bottom: 3px solid #3498db;
-      padding-bottom: 10px;
-      margin-bottom: 25px;
-    }
-    h3 {
-      color: #34495e;
-      margin-bottom: 12px;
-      border-left: 4px solid #3498db;
-      padding-left: 8px;
-    }
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f9fafb;
+            color: #333;
+            margin: 0;
+            padding: 40px;
+            line-height: 1.6;
+        }
 
-    /* Container for sections */
-    div {
-      background: white;
-      padding: 15px 20px;
-      margin-bottom: 25px;
-      border-radius: 8px;
-      box-shadow: 0 1px 5px rgb(0 0 0 / 0.1);
-    }
-    p {
-      margin: 6px 0;
-      font-size: 14.5px;
-    }
-    p strong {
-      color: #2980b9;
-    }
-    .qr-container {
-      text-align: center;
-    }
-    img.qr {
-      width: 120px;
-      height: 120px;
-      object-fit: contain;
-      border: 2px solid #ddd;
-      border-radius: 12px;
-      padding: 6px;
-      background: #fff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
+        .report-container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
 
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-    thead tr {
-      background: #3498db;
-      color: white;
-      font-weight: 600;
-      text-align: left;
-    }
-    tbody tr:nth-child(even) {
-      background: #f4f6f8;
-    }
-    tbody tr:hover {
-      background: #d6eaff;
-    }
-    th, td {
-      padding: 10px 12px;
-      border: 1px solid #ddd;
-    }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 35px;
+            font-size: 28px;
+        }
 
-    /* Checkbox table for visual inspection and functional operations */
-    .checkbox-table th, .checkbox-table td {
-      text-align: center;
-      padding: 8px;
-    }
-    .checkbox-table td:first-child {
-      text-align: left;
-      font-weight: 600;
-    }
-    input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      cursor: not-allowed;
-    }
+        h3 {
+            color: #34495e;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 5px solid #3498db;
+            padding-left: 12px;
+            font-size: 20px;
+        }
 
-    /* Responsive */
-    @media (max-width: 700px) {
-      body {
-        padding: 10px;
-      }
-      table, thead, tbody, th, td, tr {
-        display: block;
-      }
-      thead tr {
-        display: none;
-      }
-      tbody tr {
-        margin-bottom: 20px;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        padding: 10px;
-        background: white;
-      }
-      tbody td {
-        border: none;
-        padding: 6px 10px;
-        position: relative;
-        padding-left: 50%;
-        text-align: left;
-      }
-      tbody td:before {
-        content: attr(data-label);
-        position: absolute;
-        left: 12px;
-        top: 8px;
-        font-weight: 600;
-        color: #3498db;
-      }
-      .checkbox-table td {
-        text-align: left;
-        padding-left: 30px;
-      }
-      .checkbox-table td:before {
-        left: 12px;
-      }
-    }
-  </style>
+        p {
+            margin: 5px 0;
+            font-size: 15px;
+        }
+
+        p strong {
+            color: #2980b9;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .info-pair {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .info-pair p {
+            width: 48%;
+        }
+
+        .qr-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        img.qr {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 6px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        thead tr {
+            background: #3498db;
+            color: white;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f4f6f8;
+        }
+
+        tbody tr:hover {
+            background: #e8f4ff;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+
+        .checkbox-table th,
+        .checkbox-table td {
+            text-align: center;
+            padding: 8px;
+        }
+
+        .checkbox-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: not-allowed;
+        }
+
+        /* Responsive (PDF-safe) */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .report-container {
+                box-shadow: none;
+                border: none;
+            }
+        }
+    </style>
 </head>
 <body>
 <h1>Bike Report</h1>
 
 <div class="container my-4">
-  <div class="row align-items-center">
-    <!-- General Info -->
-    <div class="col-md-8">
-      <h3>General Info</h3>
-      <p>UUID: <span th:text="${uuid}"></span></p>
-      <p>Location: <span th:text="${location}"></span></p>
-      <p>Date: <span th:text="${date}"></span></p>
-      <p>Grade: <span th:text="${grade}"></span></p>
-      <p><strong>Score:</strong> <span th:text="${score}">90</span></p>
+    <div class="row align-items-center">
+        <!-- General Info -->
+        <div class="col-md-8">
+            <h3>General Info</h3>
+            <p><strong>UUID:</strong> <span th:text="${uuid}"></span></p>
+            <p><strong>Location:</strong> <span th:text="${location}"></span></p>
+            <p><strong>Date:</strong> <span th:text="${date}"></span></p>
+            <p><strong>Grade:</strong> <span th:text="${grade}"></span></p>
+            <p><strong>Score:</strong> <span th:text="${score}">90</span></p>
+        </div>
+
+        <!-- QR Code -->
+        <div class="col-md-4 text-center">
+            <h3>QR Code</h3>
+            <img th:src="@{${qrCode}}" alt="QR Code" class="img-fluid" style="max-width: 150px;"/>
+        </div>
     </div>
-
-    <!-- QR Code -->
-    <div class="col-md-4 text-center">
-      <h3>QR Code</h3>
-      <img th:src="@{${qrCode}}" alt="QR Code" class="img-fluid" style="max-width: 150px;" />
-    </div>
-  </div>
 </div>
 
 <div>
-  <h3>Identification</h3>
-  <p>brand: <span th:text="${brand}"></span></p>
-  <p>type: <span th:text="${type}"></span></p>
-  <p>frameNumber: <span th:text="${frameNumber}"></span></p>
-  <p>bikeSize: <span th:text="${bikeSize}"></span></p>
-  <p>mileage: <span th:text="${mileage}"></span></p>
-  <p>driveType: <span th:text="${driveType}"></span></p>
-  <p>gearName: <span th:text="${gearName}"></span></p>
-  <p>gearType: <span th:text="${gearType}"></span></p>
-  <p>motorType: <span th:text="${motorType}"></span></p>
-  <p>maxAssist: <span th:text="${maxAssist}"></span></p>
-  <p>nominalMotorPower: <span th:text="${nominalMotorPower}"></span></p>
-  <p>maxPower: <span th:text="${maxPower}"></span></p>
-  <p>motorTorque: <span th:text="${motorTorque}"></span></p>
-  <p>batteryCapacity: <span th:text="${batteryCapacity}"></span></p>
+    <h3>Identification</h3>
+    <p><strong>Brand:</strong> <span th:text="${brand}"></span></p>
+    <p><strong>Type:</strong> <span th:text="${type}"></span></p>
+    <p><strong>frameNumber:</strong> <span th:text="${frameNumber}"></span></p>
+    <p><strong>bikeSize:</strong> <span th:text="${bikeSize}"></span></p>
+    <p><strong>mileage:</strong> <span th:text="${mileage}"></span></p>
+    <p><strong>driveType:</strong> <span th:text="${driveType}"></span></p>
+    <p><strong>gearName:</strong> <span th:text="${gearName}"></span></p>
+    <p><strong>gearType:</strong> <span th:text="${gearType}"></span></p>
+    <p><strong>motorType:</strong> <span th:text="${motorType}"></span></p>
+    <p><strong>maxAssist:</strong> <span th:text="${maxAssist}"></span></p>
+    <p><strong>nominalMotorPower:</strong> <span th:text="${nominalMotorPower}"></span></p>
+    <p><strong>maxPower:</strong> <span th:text="${maxPower}"></span></p>
+    <p><strong>motorTorque:</strong> <span th:text="${motorTorque}"></span></p>
+    <p><strong>batteryCapacity:</strong> <span th:text="${batteryCapacity}"></span></p>
 </div>
 
 <div>
-  <h3>Visual Inspection</h3>
-  <table class="checkbox-table">
-    <thead>
-    <tr>
-      <th>Inspection Item</th>
-      <th>Very Poor</th>
-      <th>Poor</th>
-      <th>Neutral</th>
-      <th>Good</th>
-      <th>Good as New</th>
-      <th>N/A</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="item : ${visualInspection}">
-      <td th:text="${item.name}">Front Suspension</td>
-      <td><input type="checkbox" th:checked="${item.status == 'Very Poor'}" disabled="disabled" /></td>
-      <td><input type="checkbox" th:checked="${item.status == 'Poor'}" disabled="disabled" /></td>
-      <td><input type="checkbox" th:checked="${item.status == 'Neutral'}" disabled="disabled" /></td>
-      <td><input type="checkbox" th:checked="${item.status == 'Good'}" disabled="disabled" /></td>
-      <td><input type="checkbox" th:checked="${item.status == 'Good as New'}" disabled="disabled" /></td>
-      <td><input type="checkbox" th:checked="${item.status == 'N/A'}" disabled="disabled" /></td>
-    </tr>
-    </tbody>
-  </table>
+    <h3>Visual Inspection</h3>
+    <table class="checkbox-table">
+        <thead>
+        <tr>
+            <th>Inspection Item</th>
+            <th>Very Poor</th>
+            <th>Poor</th>
+            <th>Neutral</th>
+            <th>Good</th>
+            <th>Good as New</th>
+            <th>N/A</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${visualInspection}">
+            <td th:text="${item.name}">Front Suspension</td>
+            <td><input type="checkbox" th:checked="${item.status == 'Very Poor'}" disabled="disabled"/></td>
+            <td><input type="checkbox" th:checked="${item.status == 'Poor'}" disabled="disabled"/></td>
+            <td><input type="checkbox" th:checked="${item.status == 'Neutral'}" disabled="disabled"/></td>
+            <td><input type="checkbox" th:checked="${item.status == 'Good'}" disabled="disabled"/></td>
+            <td><input type="checkbox" th:checked="${item.status == 'Good as New'}" disabled="disabled"/></td>
+            <td><input type="checkbox" th:checked="${item.status == 'N/A'}" disabled="disabled"/></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<br/>
+<div>
+    <h3>Test Results Overview</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Test</th>
+            <th>Value</th>
+            <th>Deviation</th>
+            <th>Unit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Motor Power (Max)</td>
+            <td th:text="${resultOverview.motorPowerMax.result}">200.0</td>
+            <td th:text="${resultOverview.motorPowerMax.deviation + ' %'}">20.0 %</td>
+            <td th:text="${resultOverview.motorPowerMax.unit}">W</td>
+        </tr>
+        <tr>
+            <td>Motor Torque (Max)</td>
+            <td th:text="${resultOverview.motorTorqueMax.result}">50.0</td>
+            <td th:text="${resultOverview.motorTorqueMax.deviation + ' %'}">28.6 %</td>
+            <td th:text="${resultOverview.motorTorqueMax.unit}">Nm</td>
+        </tr>
+        <tr>
+            <td>Maximum Support</td>
+            <td th:text="${resultOverview.maxSupport.result}">106.7</td>
+            <td th:text="${resultOverview.maxSupport.deviation + ' %'}">66.7 %</td>
+            <td th:text="${resultOverview.maxSupport.unit}">%</td>
+        </tr>
+        <tr>
+            <td>Wheel Power (Max)</td>
+            <td th:text="${resultOverview.wheelPowerMax.result}">100.0</td>
+            <td th:text="${resultOverview.wheelPowerMax.deviation + ' %'}">25.0 %</td>
+            <td th:text="${resultOverview.wheelPowerMax.unit}">W</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Score:</strong> <span th:text="${resultOverview.score}">35</span></p>
 </div>
 
 <div>
-  <h3>Test Results Overview</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Test</th>
-      <th>Value</th>
-      <th>Deviation</th>
-      <th>Unit</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>Motor Power (Max)</td>
-      <td th:text="${resultOverview.motorPowerMax.result}">200.0</td>
-      <td th:text="${resultOverview.motorPowerMax.deviation + ' %'}">20.0 %</td>
-      <td th:text="${resultOverview.motorPowerMax.unit}">W</td>
-    </tr>
-    <tr>
-      <td>Motor Torque (Max)</td>
-      <td th:text="${resultOverview.motorTorqueMax.result}">50.0</td>
-      <td th:text="${resultOverview.motorTorqueMax.deviation + ' %'}">28.6 %</td>
-      <td th:text="${resultOverview.motorTorqueMax.unit}">Nm</td>
-    </tr>
-    <tr>
-      <td>Maximum Support</td>
-      <td th:text="${resultOverview.maxSupport.result}">106.7</td>
-      <td th:text="${resultOverview.maxSupport.deviation + ' %'}">66.7 %</td>
-      <td th:text="${resultOverview.maxSupport.unit}">%</td>
-    </tr>
-    <tr>
-      <td>Wheel Power (Max)</td>
-      <td th:text="${resultOverview.wheelPowerMax.result}">100.0</td>
-      <td th:text="${resultOverview.wheelPowerMax.deviation + ' %'}">25.0 %</td>
-      <td th:text="${resultOverview.wheelPowerMax.unit}">W</td>
-    </tr>
-    </tbody>
-  </table>
+    <h3>Battery Test</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Test</th>
+            <th>Value</th>
+            <th>Unit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Available Capacity</td>
+            <td th:text="${batteryTest.availableCapacity.result}">75.0</td>
+            <td th:text="${batteryTest.availableCapacity.unit}">Ah</td>
+        </tr>
+        <tr>
+            <td>Battery Health</td>
+            <td th:text="${batteryTest.batteryHealth.result}">85.0</td>
+            <td th:text="${batteryTest.batteryHealth.unit}">%</td>
+        </tr>
+        </tbody>
+    </table>
 
-  <p><strong>Score:</strong> <span th:text="${resultOverview.score}">35</span></p>
+    <p><strong>Score:</strong> <span th:text="${batteryTest.score}">80</span></p>
 </div>
 
 <div>
-  <h3>Battery Test</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Test</th>
-      <th>Value</th>
-      <th>Unit</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>Available Capacity</td>
-      <td th:text="${batteryTest.availableCapacity.result}">75.0</td>
-      <td th:text="${batteryTest.availableCapacity.unit}">Ah</td>
-    </tr>
-    <tr>
-      <td>Battery Health</td>
-      <td th:text="${batteryTest.batteryHealth.result}">85.0</td>
-      <td th:text="${batteryTest.batteryHealth.unit}">%</td>
-    </tr>
-    </tbody>
-  </table>
+    <h3>Nominal Load Test</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Test</th>
+            <th>Value</th>
+            <th>Unit</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Continuous Load</td>
+            <td th:text="${nominalLoadTest.continuousLoad.result}">120.0</td>
+            <td th:text="${nominalLoadTest.continuousLoad.unit}">A</td>
+        </tr>
+        <tr>
+            <td>Temperature Increase</td>
+            <td th:text="${nominalLoadTest.temperatureIncrease.result}">45.0</td>
+            <td th:text="${nominalLoadTest.temperatureIncrease.unit}">°C</td>
+        </tr>
+        </tbody>
+    </table>
 
-  <p><strong>Score:</strong> <span th:text="${batteryTest.score}">80</span></p>
+    <p><strong>Score:</strong> <span th:text="${nominalLoadTest.score}">90</span></p>
+</div>
+<br/> <br/> <br/> <br/> <br/> <br/> <br/>
+<div>
+    <h3>Bearing Test</h3>
+    <table>
+        <thead>
+        <tr>
+            <th>Part</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td th:text="${bearingTest.axles.part.displayName}">Axles</td>
+            <td th:text="${bearingTest.axles.status.displayName}">Good</td>
+        </tr>
+        <tr>
+            <td th:text="${bearingTest.motor.part.displayName}">Motor</td>
+            <td th:text="${bearingTest.motor.status.displayName}">Warning</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Score:</strong> <span th:text="${bearingTest.score}">90</span></p>
 </div>
 
 <div>
-  <h3>Nominal Load Test</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Test</th>
-      <th>Value</th>
-      <th>Unit</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td>Continuous Load</td>
-      <td th:text="${nominalLoadTest.continuousLoad.result}">120.0</td>
-      <td th:text="${nominalLoadTest.continuousLoad.unit}">A</td>
-    </tr>
-    <tr>
-      <td>Temperature Increase</td>
-      <td th:text="${nominalLoadTest.temperatureIncrease.result}">45.0</td>
-      <td th:text="${nominalLoadTest.temperatureIncrease.unit}">°C</td>
-    </tr>
-    </tbody>
-  </table>
-
-  <p><strong>Score:</strong> <span th:text="${nominalLoadTest.score}">90</span></p>
+    <h3>Functional Operations</h3>
+    <table class="checkbox-table">
+        <thead>
+        <tr>
+            <th>Operation</th>
+            <th>Working</th>
+            <th>Not Working</th>
+            <th>N/A</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="operation : ${functionalOperations}">
+            <td th:text="${operation.name}">Operation Name</td>
+            <td><input type="checkbox" th:checked="${operation.status == 'Yes'}" disabled="disabled"/></td>
+            <td><input type="checkbox" th:checked="${operation.status == 'No'}" disabled="disabled"/></td>
+            <td><input type="checkbox" th:checked="${operation.status == 'N/A'}" disabled="disabled"/></td>
+        </tr>
+        </tbody>
+    </table>
 </div>
-
-<div>
-  <h3>Bearing Test</h3>
-  <table>
-    <thead>
-    <tr>
-      <th>Part</th>
-      <th>Status</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-      <td th:text="${bearingTest.axles.part.displayName}">Axles</td>
-      <td th:text="${bearingTest.axles.status.displayName}">Good</td>
-    </tr>
-    <tr>
-      <td th:text="${bearingTest.motor.part.displayName}">Motor</td>
-      <td th:text="${bearingTest.motor.status.displayName}">Warning</td>
-    </tr>
-    </tbody>
-  </table>
-
-  <p><strong>Score:</strong> <span th:text="${bearingTest.score}">90</span></p>
-</div>
-
-<div>
-  <h3>Functional Operations</h3>
-  <table class="checkbox-table">
-    <thead>
-    <tr>
-      <th>Operation</th>
-      <th>Working</th>
-      <th>Not Working</th>
-      <th>N/A</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="operation : ${functionalOperations}">
-      <td th:text="${operation.name}">Operation Name</td>
-      <td><input type="checkbox" th:checked="${operation.status == 'Yes'}" disabled="disabled" /></td>
-      <td><input type="checkbox" th:checked="${operation.status == 'No'}" disabled="disabled" /></td>
-      <td><input type="checkbox" th:checked="${operation.status == 'N/A'}" disabled="disabled" /></td>
-    </tr>
-    </tbody>
-  </table>
-</div>
-
 
 </body>
 </html>
