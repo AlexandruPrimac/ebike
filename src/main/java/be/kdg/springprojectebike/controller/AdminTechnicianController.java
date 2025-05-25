@@ -31,12 +31,6 @@ public class AdminTechnicianController {
 
     @GetMapping("/create-technician")
     public String showCreateTechnicianForm(Model model, @AuthenticationPrincipal CustomUserDetails userDetails) {
-        final ModelAndView modelAndView = new ModelAndView("/accounts/create-technician");
-
-        modelAndView.addObject("profileEntity", AdminViewModel.from(adminService.findAdminById(userDetails.getId())));
-
-        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
-
         model.addAttribute("technician", new Technician());
         return "accounts/create-technician";
     }
