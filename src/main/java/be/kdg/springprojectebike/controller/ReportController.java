@@ -51,7 +51,9 @@ public class ReportController {
         modelAndView.addObject("visualInspections", VisualInspectionTestViewModel.fromList(reportService.getVisualInspection(id)));
         modelAndView.addObject("functionalOperations", FunctionalOperationTestViewModel.fromList(reportService.getFunctionalOperation(id)));
 
-        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+        if (userDetails != null) {
+            SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+        }
 
         return modelAndView;
     }
