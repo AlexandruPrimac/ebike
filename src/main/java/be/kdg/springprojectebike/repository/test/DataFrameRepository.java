@@ -28,7 +28,7 @@ public interface DataFrameRepository extends JpaRepository<DataFrame, UUID> {
                     dp.value
             FROM data_frames  df
             JOIN data_points  dp  ON dp.data_frame_uuid = df.uuid
-            WHERE df.test_uuid = :testId
+            WHERE df.test_planed_test_uuid = :testId
         ) AS points
         GROUP BY bucket
         ORDER BY bucket
