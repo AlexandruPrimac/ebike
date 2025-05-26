@@ -1,14 +1,11 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.domain.report.Report;
 import be.kdg.springprojectebike.domain.test.Test;
 import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.test.TestService;
 import be.kdg.springprojectebike.webapi.dto.response.ReportDto;
-import be.kdg.springprojectebike.webapi.dto.response.TestDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.ReportMapper;
-import be.kdg.springprojectebike.webapi.dto.response.mapper.TestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -19,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/customer-bikes")
