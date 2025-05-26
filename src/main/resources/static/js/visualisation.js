@@ -1,14 +1,5 @@
 /* global Chart, TEST_ID */
 
-// Register Luxon adapter if using CDN
-if (typeof Chart !== "undefined" && window.luxon) {
-    try {
-        Chart.register(window['chartjs-adapter-luxon']);
-    } catch (e) {
-        console.warn("Luxon adapter registration failed or already registered:", e);
-    }
-}
-
 /**
  * Query the backend for the current UI state.
  * @returns {Promise<{metrics:string[], data:Object[], norm:boolean}>}
@@ -41,8 +32,8 @@ async function loadMetrics() {
 function buildDatasets(metrics, data, norm) {
     return metrics.map((m, i) => ({
         label: m,
-        data: data.map(d => ({
-            x: new Date(d.ts),
+        data: data.map((d, idx) => ({
+            x: idx.toString(), // Use index as category label
             y: d.values[m]
         })),
         yAxisID: norm ? "y" : `y${i}`,
@@ -56,13 +47,12 @@ function rebuildChart(ctx, metrics, data, norm) {
     if (window.measureChart) {
         try {
             window.measureChart.destroy();
-            window.measureChart = null;
+            delete window.measureChart;
         } catch (e) {
             console.warn("Chart destroy failed:", e);
         }
     }
 
-    // Delay slightly to avoid "canvas already in use" errors
     setTimeout(() => {
         try {
             const axes = norm
@@ -93,9 +83,8 @@ function rebuildChart(ctx, metrics, data, norm) {
                     interaction: { mode: "nearest", axis: "x", intersect: false },
                     scales: {
                         x: {
-                            type: "time",
-                            time: { tooltipFormat: "HH:mm:ss" },
-                            title: { display: true, text: "Time" }
+                            type: "category", // 💡 use fallback instead of time
+                            title: { display: true, text: "Sample Index" }
                         },
                         ...axes
                     },

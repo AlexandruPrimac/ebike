@@ -20,7 +20,7 @@ import java.util.UUID;
  *       ?metrics=batteryVoltage,motorPower&interval=PT10S&normalised=true
  */
 @RestController
-@RequestMapping("/api/tests/{id}/measurements")
+@RequestMapping("/api/tests/{id:[0-9a-fA-F\\-]{36}}/measurements") // Only match valid UUIDs
 @RequiredArgsConstructor
 public class VisualisationController {
 

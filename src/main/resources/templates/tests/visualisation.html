@@ -6,9 +6,10 @@
     <title>Test Bench Visual</title>
 
     <!-- hart.js and its Luxon adapter (from CDN, avoids MIME issues) -->
-    <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.4.1/dist/chartjs-adapter-luxon.umd.js"></script>
+
 
     <!-- Optional: zoom/pan plugin -->
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.umd.min.js"></script>
@@ -57,7 +58,9 @@
     </div>
 
     <!-- chart -->
-    <canvas id="measure-chart" class="mt-4 w-100" style="height: 420px;"></canvas>
+    <div class="mt-4" style="height: 420px;">
+        <canvas id="measure-chart" class="w-100 h-100"></canvas>
+    </div>
 </div>
 
 <!-- expose the test UUID to JS -->
