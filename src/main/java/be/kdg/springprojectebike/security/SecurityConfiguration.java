@@ -53,10 +53,10 @@ public class SecurityConfiguration {
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
 
-                        // 👇 Add this line to allow PATCH for testing without login
                         .requestMatchers(HttpMethod.PATCH, "/api/customers/**").permitAll()
 
                         .requestMatchers("/api/customers").permitAll()
+                        .requestMatchers("/api/reports/**").permitAll()
                         .requestMatchers("/api/locations").hasAnyRole("TECHNICIAN","ADMIN","SUPER_ADMIN")
                         .requestMatchers("errorlog/list").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated()
