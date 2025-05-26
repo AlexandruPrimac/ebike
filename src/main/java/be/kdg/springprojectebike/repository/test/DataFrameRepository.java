@@ -9,17 +9,17 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * DataFrame access plus an aggregation query for visualisation.
+ * Data-frame access plus a bucket-level aggregation used by the chart.
  */
 public interface DataFrameRepository extends JpaRepository<DataFrame, UUID> {
 
-    /* ── bucket-level aggregation used by the chart ───────────────── */
+    /* ── aggregation query ───────────────────────────────────────── */
     @Query(value = """
         SELECT bucket,
-               AVG(value) FILTER (WHERE name = 'battery_voltage') AS batteryVoltage,
-               AVG(value) FILTER (WHERE name = 'battery_current') AS batteryCurrent,
-               AVG(value) FILTER (WHERE name = 'motor_power')     AS motorPower,
-               AVG(value) FILTER (WHERE name = 'speed')           AS speed
+               COALESCE(AVG(value) FILTER (WHERE dp.name = 'battery_voltage'), 0) AS batteryVoltage,
+               COALESCE(AVG(value) FILTER (WHERE dp.name = 'battery_current'), 0) AS batteryCurrent,
+               COALESCE(AVG(value) FILTER (WHERE dp.name = 'motor_power')    , 0) AS motorPower,
+               COALESCE(AVG(value) FILTER (WHERE dp.name = 'speed')          , 0) AS speed
         FROM (
             SELECT  date_trunc('second', df.timestamp) -
                     (extract(epoch FROM df.timestamp)::int % :bucket) * interval '1 second'
@@ -28,6 +28,7 @@ public interface DataFrameRepository extends JpaRepository<DataFrame, UUID> {
                     dp.value
             FROM data_frames  df
             JOIN data_points  dp  ON dp.data_frame_uuid = df.uuid
+            /* real column name has ONE ’n’ */
             WHERE df.test_planed_test_uuid = :testId
         ) AS points
         GROUP BY bucket
@@ -35,7 +36,4 @@ public interface DataFrameRepository extends JpaRepository<DataFrame, UUID> {
         """, nativeQuery = true)
     List<Object[]> fetchAggregated(@Param("testId") UUID testId,
                                    @Param("bucket") long bucketSeconds);
-
-    /* ── simple finder other parts of the app may rely on ─────────── */
-    List<DataFrame> findByUuid(UUID uuid);
 }

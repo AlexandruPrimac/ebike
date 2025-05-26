@@ -2,31 +2,15 @@ package be.kdg.springprojectebike.visualisation.util;
 
 import be.kdg.springprojectebike.visualisation.dto.MeasurementDTO;
 
-import java.util.DoubleSummaryStatistics;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import java.util.*;
+import java.util.stream.*;
 
 /**
  * Utility for min-max normalising the time-series metrics.
- *
- * <p>Usage:</p>
- * <pre>{@code
- * Map<String,DoubleSummaryStatistics> stats =
- *         NormalisationUtil.stats(dtoStream, metrics);
- *
- * List<MeasurementDTO> normalised =
- *         NormalisationUtil.apply(rawList, stats);
- * }</pre>
  */
 public final class NormalisationUtil {
 
-    /**
-     * Compute min-max statistics for each metric.
-     */
+    /* ── 1. compute min / max for every metric ───────────────────── */
     public static Map<String, DoubleSummaryStatistics> stats(Stream<MeasurementDTO> stream,
                                                              Set<String> metrics) {
 
@@ -39,10 +23,7 @@ public final class NormalisationUtil {
                 ));
     }
 
-    /**
-     * Return a new list where every value is scaled to [0, 1] using the stats
-     * map produced by {@link #stats}.
-     */
+    /* ── 2. apply those stats to produce a 0-1 range list ────────── */
     public static List<MeasurementDTO> apply(List<MeasurementDTO> raw,
                                              Map<String, DoubleSummaryStatistics> stats) {
 
@@ -60,8 +41,13 @@ public final class NormalisationUtil {
                 .toList();
     }
 
-    /** Static-only utility class. */
-    private NormalisationUtil() {
-        throw new AssertionError("No instances");
+    /* ── 3. convenience wrapper used by the service ─────────────── */
+    public static List<MeasurementDTO> normalise(List<MeasurementDTO> raw) {
+        if (raw.isEmpty()) return raw;
+        Set<String> metrics = raw.getFirst().values().keySet();
+        Map<String, DoubleSummaryStatistics> s = stats(raw.stream(), metrics);
+        return apply(raw, s);
     }
+
+    private NormalisationUtil() { /* static-only */ }
 }

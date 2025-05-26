@@ -1,134 +1,92 @@
 /* global Chart, TEST_ID */
 
-/**
- * Query the backend for the current UI state.
- * @returns {Promise<{metrics:string[], data:Object[], norm:boolean}>}
- */
+/*  (the UMD bundle self-registers the Luxon adapter – no manual call) */
+
+/* ---------- data fetch ------------------------------------------------- */
 async function loadMetrics() {
-    const metrics = [...document.querySelectorAll(".metric-chk:checked")]
+    const metrics  = [...document.querySelectorAll(".metric-chk:checked")]
         .map(cb => cb.dataset.metric);
     const interval = document.getElementById("bucket-select").value;
-    const norm = document.getElementById("norm-btn").dataset.mode === "norm";
+    const norm     = document.getElementById("norm-btn").dataset.mode === "norm";
 
-    const params = new URLSearchParams({
-        interval,
-        normalised: norm
-    });
+    const params = new URLSearchParams({ interval, normalised: norm });
     if (metrics.length) params.set("metrics", metrics.join(","));
 
-    const url = `/api/tests/${TEST_ID}/measurements?${params.toString()}`;
     try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
+        const res  = await fetch(`/api/tests/${TEST_ID}/measurements?${params}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
         return { metrics, data, norm };
-    } catch (err) {
-        console.error("Failed to fetch chart data:", err);
+    } catch (e) {
+        console.error("Failed to fetch chart data:", e);
         return { metrics, data: [], norm };
     }
 }
 
-/** Build one Chart.js dataset per metric. */
+/* ---------- chart helpers --------------------------------------------- */
 function buildDatasets(metrics, data, norm) {
+    const palette = ["#2196f3", "#e91e63", "#ff9800", "#ffc107"];
     return metrics.map((m, i) => ({
         label: m,
-        data: data.map((d, idx) => ({
-            x: idx.toString(), // Use index as category label
-            y: d.values[m]
-        })),
+        data: data.map((d, idx) => ({ x: idx, y: d.values[m] })),
+        borderColor: palette[i % palette.length],
+        backgroundColor: palette[i % palette.length],
         yAxisID: norm ? "y" : `y${i}`,
-        pointRadius: 0,
-        tension: 0.15
+        tension: 0.15,
+        pointRadius: 0
     }));
 }
 
-/** (Re)create the chart in the given canvas-context. */
 function rebuildChart(ctx, metrics, data, norm) {
-    if (window.measureChart) {
-        try {
-            window.measureChart.destroy();
-            delete window.measureChart;
-        } catch (e) {
-            console.warn("Chart destroy failed:", e);
-        }
-    }
+    window.measureChart?.destroy();
 
-    setTimeout(() => {
-        try {
-            const axes = norm
-                ? {
-                    y: {
-                        type: "linear",
-                        position: "left",
-                        title: { text: "normalised", display: true }
-                    }
-                }
-                : Object.fromEntries(
-                    metrics.map((m, i) => [
-                        `y${i}`,
-                        {
-                            type: "linear",
-                            position: i % 2 ? "right" : "left",
-                            title: { text: m, display: true },
-                            grid: { drawOnChartArea: i === 0 }
-                        }
-                    ])
-                );
+    const axes = norm
+        ? { y: { type: "linear", title: { display: true, text: "normalised" } } }
+        : Object.fromEntries(metrics.map((m, i) => [
+            `y${i}`, {
+                type: "linear",
+                position: i % 2 ? "right" : "left",
+                title: { display: true, text: m },
+                grid:  { drawOnChartArea: i === 0 }
+            }
+        ]));
 
-            window.measureChart = new Chart(ctx, {
-                type: "line",
-                data: { datasets: buildDatasets(metrics, data, norm) },
-                options: {
-                    responsive: true,
-                    interaction: { mode: "nearest", axis: "x", intersect: false },
-                    scales: {
-                        x: {
-                            type: "category", // 💡 use fallback instead of time
-                            title: { display: true, text: "Sample Index" }
-                        },
-                        ...axes
-                    },
-                    plugins: {
-                        legend: { display: true },
-                        tooltip: { mode: 'index', intersect: false }
-                    }
-                }
-            });
-        } catch (err) {
-            console.error("Chart rendering failed:", err);
+    window.measureChart = new Chart(ctx, {
+        type: "line",
+        data: { datasets: buildDatasets(metrics, data, norm) },
+        options: {
+            responsive: true,
+            interaction: { mode: "nearest", axis: "x", intersect: false },
+            scales: {
+                x: { type: "category", title: { display: true, text: "Sample Index" } },
+                ...axes
+            }
         }
-    }, 10);
+    });
 }
 
-/** Pull data from server and redraw chart. */
+/* ---------- refresh & bootstrap --------------------------------------- */
 async function refresh() {
     const { metrics, data, norm } = await loadMetrics();
-
     const canvas = document.getElementById("measure-chart");
-    if (!canvas) {
-        console.warn("Canvas element #measure-chart not found.");
-        return;
-    }
-    const ctx = canvas.getContext("2d");
-    rebuildChart(ctx, metrics, data, norm);
+    if (!canvas) return;
+    rebuildChart(canvas.getContext("2d"), metrics, data, norm);
 }
 
-/* ---------- bootstrap ---------- */
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".metric-chk, .form-select")
         .forEach(el => el.addEventListener("change", refresh));
 
-    const normBtn = document.getElementById("norm-btn");
-    normBtn.dataset.mode = "raw";
-    normBtn.addEventListener("click", () => {
-        normBtn.dataset.mode = normBtn.dataset.mode === "raw" ? "norm" : "raw";
-        normBtn.textContent = normBtn.dataset.mode === "raw"
+    const btn = document.getElementById("norm-btn");
+    btn.dataset.mode = "raw";
+    btn.addEventListener("click", () => {
+        btn.dataset.mode = btn.dataset.mode === "raw" ? "norm" : "raw";
+        btn.textContent  = btn.dataset.mode === "raw"
             ? "Raw ▸ Normalised"
             : "Normalised ▸ Raw";
         refresh();
     });
 
     window.addEventListener("resize", () => window.measureChart?.resize());
-
-    refresh(); // Initial render
+    refresh();
 });
