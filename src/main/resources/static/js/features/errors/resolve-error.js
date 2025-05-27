@@ -4,24 +4,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resolveBtn.addEventListener('click', async () => {
         const errorId = resolveBtn.getAttribute('data-id');
-        const csrfMeta = document.querySelector('meta[name="_csrf"]');
-        const csrfToken = csrfMeta ? csrfMeta.content : null;
-
-        if (!csrfToken) {
-            console.error('CSRF token not found.');
-            alert('CSRF token missing. Action cannot be completed.');
-            return;
-        }
 
         resolveBtn.disabled = true;
         resolveBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Resolving...`;
 
         try {
-            const response = await fetch(`/errorlog/${errorId}/resolve`, {
+            const response = await fetch(`/api/error-logs/${errorId}/resolve`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken
+                    'Accept': 'application/json'
                 }
             });
 

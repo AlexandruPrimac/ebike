@@ -5,6 +5,7 @@ import be.kdg.springprojectebike.domain.errorlog.ErrorLog;
 import be.kdg.springprojectebike.domain.errorlog.Severity;
 import be.kdg.springprojectebike.service.errorlog.ErrorLogService;
 import be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.ErrorLogMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -12,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -20,10 +22,14 @@ import java.util.List;
 public class ErrorLogApiController {
 
     private final ErrorLogService errorLogService;
+    private final ErrorLogMapper errorLogMapper;
 
     @GetMapping
     public List<ErrorLogDto> getAllErrorLogs() {
-        return errorLogService.getAll();
+        List<ErrorLog> errorLogs = errorLogService.getAll();
+        return errorLogs.stream()
+                .map(errorLogMapper::toDto)
+                .toList();
     }
 
     @GetMapping("/{id}")

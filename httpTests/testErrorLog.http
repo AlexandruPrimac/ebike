@@ -1,0 +1,8 @@
+@base_url = http://localhost/api
+@id = 13
+
+### Update a Test Check
+POST {{base_url}}/error-logs/{{id}}/resolve
+Content-Type: application/json
+Cookie: JSESSIONID=6E6297951BABCBF18CFF6A04218EAB70
+

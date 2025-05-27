@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.UUID;
+
 @ControllerAdvice
 @RequiredArgsConstructor
 public class GlobalExceptionHandler {
@@ -15,7 +17,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ResponseBody
     public String handleGeneric(Exception ex) {
-        errorLogService.logException(ex, "GENERIC_BENCH");
+        errorLogService.logException(ex, "N/A");
         return "Unexpected error occurred. Logged for review.";
     }
 }

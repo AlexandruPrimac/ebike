@@ -27,9 +27,14 @@ public class ErrorLogService {
     private final ErrorCategoryRepository categoryRepo;
     private final ErrorLogMapper errorLogMapper;
 
-    @Transactional(readOnly = true)
-    public List<ErrorLogDto> getAll() {
-        return errorRepo.findAllProjected();
+//    @Transactional(readOnly = true)
+//    public List<ErrorLogDto> getAll() {
+//        return errorRepo.findAllProjected();
+//    }
+
+    @Transactional
+    public List<ErrorLog> getAll(){
+        return errorRepo.findAllWithCategory();
     }
 
     @Transactional(readOnly = true)
@@ -57,20 +62,30 @@ public class ErrorLogService {
 
         ErrorLog errorLog = new ErrorLog();
         errorLog.setCategory(category);
-        errorLog.setSeverity(Severity.CRITICAL);
         errorLog.setErrorCode("EX-" + ex.getClass().getSimpleName());
+        //If Error log = NoResourceFoundException Not Cirital
+        errorLog.setSeverity(getSeverity(errorLog.getErrorCode()));
         errorLog.setDescription(getStackTrace(ex));
         errorLog.setTimestamp(LocalDateTime.now());
         errorLog.setTestBenchId(testBenchId);
         errorLog.setResolved(false);
 
         errorRepo.save(errorLog);
-        log.error("Logged exception: {}", ex.getMessage(), ex);
+        //log.error("Logged exception: {}", ex.getMessage(), ex);
     }
 
     private String getStackTrace(Exception ex) {
         StringWriter sw = new StringWriter();
         ex.printStackTrace(new PrintWriter(sw));
         return sw.toString();
+    }
+
+    private Severity getSeverity(String severity) {
+        //Logic here
+        if(severity.contains("NoResourceFoundException")) {
+            return Severity.MINIMAL;
+        } else{
+            return Severity.CRITICAL;
+        }
     }
 }

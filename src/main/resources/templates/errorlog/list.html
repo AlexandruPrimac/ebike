@@ -79,7 +79,7 @@
                       class="badge bg-secondary">UNKNOWN</span>
             </td>
                 <td th:text="${#temporals.format(error.timestamp, 'yyyy-MM-dd HH:mm')}">2025-04-28 10:00</td>
-                <td th:text="${error.testBenchId}">GENERIC_BENCH</td>
+                <td th:text="${error.testBenchId}"></td>
                 <td>
                     <span th:if="${error.resolved}" class="badge bg-success">Resolved</span>
                     <span th:unless="${error.resolved}" class="badge bg-danger">Unresolved</span>

@@ -1,6 +1,7 @@
 package be.kdg.springprojectebike.repository.errorlog;
 
 import be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
@@ -11,23 +12,15 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ErrorLogRepository extends CrudRepository<ErrorLog, Long> {
+public interface ErrorLogRepository extends JpaRepository<ErrorLog, Long> {
 
     @Query("""
-        SELECT new be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto(
-            e.id,
-            e.category.name,
-            e.severity,
-            e.errorCode,
-            e.description,
-            e.timestamp,
-            e.testBenchId,
-            e.resolved,
-            e.resolutionTime
-        )
-        FROM ErrorLog e
+    SELECT e
+    FROM ErrorLog e
+    JOIN FETCH e.category
     """)
-    List<ErrorLogDto> findAllProjected();
+    List<ErrorLog> findAllWithCategory();
+
 
     @Query("""
         SELECT new be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto(
