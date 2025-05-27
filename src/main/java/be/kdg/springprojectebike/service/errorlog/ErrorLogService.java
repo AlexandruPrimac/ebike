@@ -1,11 +1,20 @@
 package be.kdg.springprojectebike.service.errorlog;
 
+import be.kdg.springprojectebike.domain.errorlog.ErrorCategory;
 import be.kdg.springprojectebike.domain.errorlog.ErrorLog;
+import be.kdg.springprojectebike.domain.errorlog.Severity;
+import be.kdg.springprojectebike.exceptions.NotFoundException;
+import be.kdg.springprojectebike.repository.errorlog.ErrorCategoryRepository;
 import be.kdg.springprojectebike.repository.errorlog.ErrorLogRepository;
+import be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto;
+import be.kdg.springprojectebike.webapi.dto.response.mapper.ErrorLogMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -14,26 +23,54 @@ import java.util.List;
 @Slf4j
 public class ErrorLogService {
 
-    private final ErrorLogRepository errorLogRepository;
+    private final ErrorLogRepository errorRepo;
+    private final ErrorCategoryRepository categoryRepo;
+    private final ErrorLogMapper errorLogMapper;
 
-    public List<ErrorLog> getAllErrorLogs() {
-        return errorLogRepository.findAll();
+    @Transactional(readOnly = true)
+    public List<ErrorLogDto> getAll() {
+        return errorRepo.findAllProjected();
     }
 
-    public ErrorLog getErrorLog(Long id) {
-        return errorLogRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("ErrorLog with id " + id + " not found"));
+    @Transactional(readOnly = true)
+    public ErrorLogDto getById(Long id) {
+        return errorRepo.findProjectedById(id)
+                .orElseThrow(() -> new NotFoundException("ErrorLog with ID " + id + " not found"));
     }
 
-    public List<ErrorLog> filterBySeverity(String severity) {
-        return errorLogRepository.findBySeverity(severity);
+    @Transactional
+    public void markAsResolved(Long id) {
+        ErrorLog error = errorRepo.findById(id)
+                .orElseThrow(() -> new NotFoundException("ErrorLog with ID " + id + " not found"));
+        error.setResolved(true);
+        error.setResolutionTime(LocalDateTime.now());
+        errorRepo.save(error);
     }
 
-    public List<ErrorLog> filterByTestBenchId(String testBenchId) {
-        return errorLogRepository.findByTestBenchId(testBenchId);
+    public void logException(Exception ex, String testBenchId) {
+        ErrorCategory category = categoryRepo.findByNameIgnoreCase("Unhandled Exception")
+                .orElseGet(() -> {
+                    ErrorCategory newCategory = new ErrorCategory();
+                    newCategory.setName("Unhandled Exception");
+                    return categoryRepo.save(newCategory);
+                });
+
+        ErrorLog errorLog = new ErrorLog();
+        errorLog.setCategory(category);
+        errorLog.setSeverity(Severity.CRITICAL);
+        errorLog.setErrorCode("EX-" + ex.getClass().getSimpleName());
+        errorLog.setDescription(getStackTrace(ex));
+        errorLog.setTimestamp(LocalDateTime.now());
+        errorLog.setTestBenchId(testBenchId);
+        errorLog.setResolved(false);
+
+        errorRepo.save(errorLog);
+        log.error("Logged exception: {}", ex.getMessage(), ex);
     }
 
-    public List<ErrorLog> filterByDateRange(LocalDateTime start, LocalDateTime end) {
-        return errorLogRepository.findByTimestampBetween(start, end);
+    private String getStackTrace(Exception ex) {
+        StringWriter sw = new StringWriter();
+        ex.printStackTrace(new PrintWriter(sw));
+        return sw.toString();
     }
 }

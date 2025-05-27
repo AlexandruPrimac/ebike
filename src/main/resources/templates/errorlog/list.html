@@ -5,18 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Error Logs</title>
 
+    <!-- Bootstrap & Styling -->
     <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
     <link rel="stylesheet" th:href="@{/css/pages/errorlog.css}">
     <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
     <link rel="stylesheet" th:href="@{/css/general/footer.css}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/js/components/footer.js" defer></script>
     <script src="/js/components/navbar.js" defer></script>
 </head>
 
 <body>
+<!-- Navbar Fragment -->
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-5">
@@ -49,7 +52,7 @@
 
     <!-- ERROR LOGS TABLE -->
     <div class="table-responsive card p-4">
-        <table class="table table-striped table-bordered errorlog-table">
+        <table class="table table-striped table-bordered errorlog-table align-middle text-center">
             <thead class="table-light">
             <tr>
                 <th>Error Code</th>
@@ -57,21 +60,30 @@
                 <th>Severity</th>
                 <th>Timestamp</th>
                 <th>Test Bench ID</th>
-                <th>Actions</th>
+                <th>Status</th>
+                <th> </th>
             </tr>
             </thead>
             <tbody>
             <tr th:if="${errors.isEmpty()}">
-                <td colspan="6" class="text-center">🎉 No Error Logs Found. System is Healthy!</td>
+                <td colspan="6" class="text-center text-success">🎉 No Error Logs Found. System is Healthy!</td>
             </tr>
             <tr th:each="error : ${errors}">
                 <td th:text="${error.errorCode}">ERR123</td>
-                <td th:text="${error.category}">Hardware</td>
-                <td th:text="${error.severity}" th:class="'error-severity-' + ${error.severity.toLowerCase()}">
-                    Critical
-                </td>
+                <td th:text="${error.category}">Unhandled Exception</td>
+                <<td>
+                <span th:if="${error.severity.name() == 'INFO'}" class="badge bg-info" th:text="${error.severity.name()}">INFO</span>
+                <span th:if="${error.severity.name() == 'WARNING'}" class="badge bg-warning text-dark" th:text="${error.severity.name()}">WARNING</span>
+                <span th:if="${error.severity.name() == 'CRITICAL'}" class="badge bg-danger" th:text="${error.severity.name()}">CRITICAL</span>
+                <span th:if="${error.severity == null or (error.severity.name() != 'INFO' and error.severity.name() != 'WARNING' and error.severity.name() != 'CRITICAL')}"
+                      class="badge bg-secondary">UNKNOWN</span>
+            </td>
                 <td th:text="${#temporals.format(error.timestamp, 'yyyy-MM-dd HH:mm')}">2025-04-28 10:00</td>
-                <td th:text="${error.testBenchId}">TB-001</td>
+                <td th:text="${error.testBenchId}">GENERIC_BENCH</td>
+                <td>
+                    <span th:if="${error.resolved}" class="badge bg-success">Resolved</span>
+                    <span th:unless="${error.resolved}" class="badge bg-danger">Unresolved</span>
+                </td>
                 <td>
                     <a th:href="@{'/errorlog/' + ${error.id}}" class="btn btn-info btn-sm">View Details</a>
                 </td>
@@ -81,7 +93,7 @@
     </div>
 </div>
 
+<!-- Footer Fragment -->
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
-
 </body>
 </html>

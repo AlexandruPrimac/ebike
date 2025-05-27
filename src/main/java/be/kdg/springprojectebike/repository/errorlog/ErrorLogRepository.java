@@ -1,18 +1,48 @@
 package be.kdg.springprojectebike.repository.errorlog;
 
-import be.kdg.springprojectebike.domain.errorlog.ErrorLog;
-import org.springframework.data.jpa.repository.JpaRepository;
+import be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import be.kdg.springprojectebike.domain.errorlog.ErrorLog;
 
-import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public interface ErrorLogRepository extends JpaRepository<ErrorLog, Long> {
+public interface ErrorLogRepository extends CrudRepository<ErrorLog, Long> {
 
-    List<ErrorLog> findBySeverity(String severity);
+    @Query("""
+        SELECT new be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto(
+            e.id,
+            e.category.name,
+            e.severity,
+            e.errorCode,
+            e.description,
+            e.timestamp,
+            e.testBenchId,
+            e.resolved,
+            e.resolutionTime
+        )
+        FROM ErrorLog e
+    """)
+    List<ErrorLogDto> findAllProjected();
 
-    List<ErrorLog> findByTestBenchId(String testBenchId);
-
-    List<ErrorLog> findByTimestampBetween(LocalDateTime start, LocalDateTime end);
+    @Query("""
+        SELECT new be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto(
+            e.id,
+            e.category.name,
+            e.severity,
+            e.errorCode,
+            e.description,
+            e.timestamp,
+            e.testBenchId,
+            e.resolved,
+            e.resolutionTime
+        )
+        FROM ErrorLog e
+        WHERE e.id = :id
+    """)
+    Optional<ErrorLogDto> findProjectedById(@Param("id") Long id);
 }
