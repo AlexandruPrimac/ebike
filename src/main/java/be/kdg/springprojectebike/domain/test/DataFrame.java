@@ -24,7 +24,7 @@ public class DataFrame {
 
     private Instant timestamp;
 
-    @OneToMany(mappedBy = "dataFrame", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "dataFrame", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     private List<DataPoint> dataPoints;
 
     @ManyToOne

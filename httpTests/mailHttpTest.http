@@ -1,0 +1,12 @@
+@base_url = http://localhost/api
+@uuid = ce3ac805-4ff9-4cda-a560-493216c9dcc4
+
+### Log in as an user
+POST {{base_url}}/mail/html/tanguy.geraedts@student.kdg.be
+Content-Type: application/json
+Cookie: JSESSIONID=19772E7FEA3CDF5EBDD017BD39F0369F
+
+### PDF TEST
+POST {{base_url}}/mail/pdf/{{uuid}}
+Content-Type: application/json
+Cookie: JSESSIONID=F17681E42F19BF229452DFB4B59794D9

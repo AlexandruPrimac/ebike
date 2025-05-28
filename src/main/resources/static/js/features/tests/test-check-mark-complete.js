@@ -37,6 +37,8 @@ function markComplete(event) {
                     .then(response => response.text())
                     .then(html => {
                         document.getElementById('page-reload').innerHTML = html;
+                        loadVisualInspections(testId);
+                        loadFunctionalOperations(testId)
                     });
             }
         })

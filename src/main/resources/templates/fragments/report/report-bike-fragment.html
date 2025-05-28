@@ -1,0 +1,65 @@
+<div th:fragment="report-bike(customerBike, bikeModel, battery, motor, gearSystem)">
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Identification</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                <tr>
+                    <th scope="row">Brand</th>
+                    <td th:text="${bikeModel.brandName}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Type</th>
+                    <td th:text="${bikeModel.modelName}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Frame Number</th>
+                    <td th:text="${customerBike.frameNumber}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Size</th>
+                    <td th:text="${customerBike.bikeSize}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Km Stand (mileage)</th>
+                    <td th:text="${customerBike.odometerReading + ' km'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Drive Type</th>
+                    <td th:text="${bikeModel.driveType}">Belt</td>
+                </tr>
+                <tr>
+                    <th scope="row">Gear Type</th>
+                    <td th:text="${gearSystem.gearType}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Motor Type</th>
+                    <td th:text="${motor.motorType}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Max Assist Level</th>
+                    <td th:text="${motor.maxAssistance + '%'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Battery Capacity</th>
+                    <td th:text="${battery.capacity + ' Wh'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Nominal Motor Power</th>
+                    <td th:text="${motor.nominalMotorPower + ' W'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Max Motor Power</th>
+                    <td th:text="${motor.maxMotorPower + ' W'}"></td>
+                </tr>
+                <tr>
+                    <th scope="row">Max Motor Torque</th>
+                    <td th:text="${motor.motorTorque + ' Nm'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

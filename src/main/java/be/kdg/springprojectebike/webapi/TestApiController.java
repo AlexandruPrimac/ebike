@@ -2,19 +2,23 @@ package be.kdg.springprojectebike.webapi;
 
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.security.CustomUserDetails;
+import be.kdg.springprojectebike.service.pdf.PdfReportService;
 import be.kdg.springprojectebike.service.test.PlannedTestService;
 import be.kdg.springprojectebike.service.test.TestService;
-import be.kdg.springprojectebike.service.util.QRCodeService;
+import be.kdg.springprojectebike.service.qr.QRCodeService;
 import be.kdg.springprojectebike.util.AuthComponent;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.PlannedTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.TestDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.PlannedTestMapper;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.TestMapper;
+import jakarta.mail.MessagingException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -26,16 +30,15 @@ import java.io.IOException;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/tests")
 @RequiredArgsConstructor
 public class TestApiController {
 
     //Services
-    private static final Logger logger = LoggerFactory.getLogger(TestApiController.class);
     private final TestService testService;
     private final PlannedTestService plannedTestService;
-    private final QRCodeService qrCodeService;
 
     //Auth
     private final AuthComponent authComponent;
@@ -116,24 +119,8 @@ public class TestApiController {
     @PostMapping()
     @PreAuthorize("hasRole('TECHNICIAN')")
     public ResponseEntity<TestDto> createTest(@Valid @RequestBody AddTestDto addTestDto) {
-        logger.info("🚀 AddTestDto received:");
-        logger.info("bikeId: {}", addTestDto.bikeId());
-        logger.info("locationId: {}", addTestDto.locationId());
-        logger.info("plannedTestIds: {}", addTestDto.plannedTestIds());
         TestDto createdTest = testMapper.toTestDto(testService.createTest(addTestDto));
 
         return ResponseEntity.ok(createdTest);
-    }
-
-    @GetMapping("/{uuid}/qrcode")
-    public ResponseEntity<byte[]> getQRCode(@PathVariable UUID uuid) {
-        try {
-            byte[] qrCode = qrCodeService.getQRCodeBytes(uuid.toString());
-            return ResponseEntity.ok()
-                    .contentType(MediaType.IMAGE_PNG)
-                    .body(qrCode);
-        } catch (IOException e) {
-            return ResponseEntity.notFound().build();
-        }
     }
 }

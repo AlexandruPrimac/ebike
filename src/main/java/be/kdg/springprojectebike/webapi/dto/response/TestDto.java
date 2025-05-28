@@ -11,7 +11,6 @@ public record TestDto(
         UUID customerBikeId,
         UUID technicianId,
         UUID locationId,
-        UUID scoreId,
         Instant createdAt,
         Instant updatedAt
 ) {
