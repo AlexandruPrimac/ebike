@@ -9,9 +9,7 @@ public record ErrorLogDto(
         String category,
         Severity severity,
         String errorCode,
-        String description,
         LocalDateTime timestamp,
-        String testBenchId,
         boolean resolved,
         LocalDateTime resolutionTime
 ) {

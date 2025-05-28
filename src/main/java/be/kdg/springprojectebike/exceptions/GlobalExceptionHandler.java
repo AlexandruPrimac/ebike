@@ -17,7 +17,18 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     @ResponseBody
     public String handleGeneric(Exception ex) {
-        errorLogService.logException(ex, "N/A");
+        // Log to console or application logs
+        System.err.println("Unhandled exception caught:");
+        ex.printStackTrace(); // Optional: log.error("Unhandled exception", ex);
+
+        try {
+            errorLogService.logException(ex);
+        } catch (Exception loggingEx) {
+            // If logging to DB fails, log that too!
+            System.err.println("Failed to log error to DB:");
+            loggingEx.printStackTrace();
+        }
+
         return "Unexpected error occurred. Logged for review.";
     }
 }

@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -25,16 +26,26 @@ public class ErrorLogService {
 
     private final ErrorLogRepository errorRepo;
     private final ErrorCategoryRepository categoryRepo;
+    private final ErrorLogRepository errorLogRepository;
     private final ErrorLogMapper errorLogMapper;
 
-//    @Transactional(readOnly = true)
-//    public List<ErrorLogDto> getAll() {
-//        return errorRepo.findAllProjected();
-//    }
-
-    @Transactional
-    public List<ErrorLog> getAll(){
+    public List<ErrorLog> getFullEntities() {
         return errorRepo.findAllWithCategory();
+    }
+
+    public List<ErrorLogDto> getAll() {
+        List<ErrorLogDto> list = errorRepo.findAllProjected();
+        return list.stream()
+                .map(dto -> new ErrorLogDto(
+                        dto.id(),
+                        dto.category(),
+                        dto.severity(),
+                        dto.errorCode(),
+                        dto.timestamp(),
+                        dto.resolved(),
+                        dto.resolutionTime()
+                ))
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -52,26 +63,33 @@ public class ErrorLogService {
         errorRepo.save(error);
     }
 
-    public void logException(Exception ex, String testBenchId) {
-        ErrorCategory category = categoryRepo.findByNameIgnoreCase("Unhandled Exception")
-                .orElseGet(() -> {
-                    ErrorCategory newCategory = new ErrorCategory();
-                    newCategory.setName("Unhandled Exception");
-                    return categoryRepo.save(newCategory);
-                });
+    @Transactional
+    public void markAllAsResolved() {
+        errorLogRepository.resolveAll();
+    }
 
-        ErrorLog errorLog = new ErrorLog();
-        errorLog.setCategory(category);
-        errorLog.setErrorCode("EX-" + ex.getClass().getSimpleName());
-        //If Error log = NoResourceFoundException Not Cirital
-        errorLog.setSeverity(getSeverity(errorLog.getErrorCode()));
-        errorLog.setDescription(getStackTrace(ex));
-        errorLog.setTimestamp(LocalDateTime.now());
-        errorLog.setTestBenchId(testBenchId);
-        errorLog.setResolved(false);
+    public void logException(Exception ex) {
+        try {
+            ErrorCategory category = categoryRepo.findByNameIgnoreCase("Unhandled Exception")
+                    .orElseGet(() -> {
+                        ErrorCategory newCategory = new ErrorCategory();
+                        newCategory.setName("Unhandled Exception");
+                        return categoryRepo.save(newCategory);
+                    });
 
-        errorRepo.save(errorLog);
-        //log.error("Logged exception: {}", ex.getMessage(), ex);
+            ErrorLog errorLog = new ErrorLog();
+            errorLog.setCategory(category);
+            errorLog.setErrorCode("EX-" + ex.getClass().getSimpleName());
+            errorLog.setSeverity(getSeverity(errorLog.getErrorCode()));
+            errorLog.setDescription(getStackTrace(ex));
+            errorLog.setTimestamp(LocalDateTime.now());
+            errorLog.setResolved(false);
+
+            errorRepo.save(errorLog);
+        } catch (Exception e) {
+            System.err.println("Failed to log exception: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 
     private String getStackTrace(Exception ex) {
@@ -80,12 +98,32 @@ public class ErrorLogService {
         return sw.toString();
     }
 
-    private Severity getSeverity(String severity) {
-        //Logic here
-        if(severity.contains("NoResourceFoundException")) {
-            return Severity.MINIMAL;
-        } else{
-            return Severity.CRITICAL;
+    private Severity getSeverity(String exceptionName) {
+        if (exceptionName == null || exceptionName.isBlank()) {
+            return Severity.INFO;
         }
+
+        exceptionName = exceptionName.toLowerCase();
+
+        if (exceptionName.contains("noresourcefound") || exceptionName.contains("notfound")) {
+            return Severity.MINIMAL;
+        } else if (exceptionName.contains("illegalargument") || exceptionName.contains("invalid")) {
+            return Severity.WARNING;
+        } else if (exceptionName.contains("nullpointer") || exceptionName.contains("system") || exceptionName.contains("jpa")) {
+            return Severity.CRITICAL;
+        } else {
+            return Severity.INFO;
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public List<ErrorLogDto> filter(String severity, Boolean resolved, LocalDateTime start, LocalDateTime end) {
+        return errorRepo.findAllProjected().stream()
+                .filter(error -> severity == null || severity.isBlank() || error.severity().name().equalsIgnoreCase(severity))
+                .filter(error -> resolved == null || error.resolved() == resolved)
+                .filter(error -> start == null || !error.timestamp().isBefore(start))
+                .filter(error -> end == null || !error.timestamp().isAfter(end))
+                .sorted(Comparator.comparing(ErrorLogDto::timestamp).reversed()) // 🔥 Add this line
+                .toList();
     }
 }

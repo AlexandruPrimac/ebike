@@ -25,6 +25,7 @@ public class ErrorLog {
 
     private String errorCode;
     @Lob
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
     private LocalDateTime timestamp;
     private String testBenchId;

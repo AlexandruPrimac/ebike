@@ -37,23 +37,17 @@
 
     <div class="mb-3">
       <h5><i class="fas fa-exclamation-circle"></i> Severity:</h5>
-      <div class="ms-3">
-        <span th:if="${error.severity == null or (error.severity.name() != 'INFO' and error.severity.name() != 'WARNING' and error.severity.name() != 'CRITICAL')}"
-              class="badge bg-secondary">UNKNOWN</span>
-        <span th:if="${error.severity?.name() == 'INFO'}" class="badge bg-info text-dark">INFO</span>
-        <span th:if="${error.severity?.name() == 'WARNING'}" class="badge bg-warning text-dark">WARNING</span>
-        <span th:if="${error.severity?.name() == 'CRITICAL'}" class="badge bg-danger">CRITICAL</span>
-      </div>
+      <span th:if="${error.severity?.name() == 'INFO'}" class="badge bg-info">INFO</span>
+      <span th:if="${error.severity?.name() == 'WARNING'}" class="badge bg-warning text-dark">WARNING</span>
+      <span th:if="${error.severity?.name() == 'CRITICAL'}" class="badge bg-danger">CRITICAL</span>
+      <span th:if="${error.severity?.name() == 'MINIMAL'}" class="badge bg-secondary text-dark">MINIMAL</span>
+      <span th:if="${error.severity == null or (error.severity?.name() != 'INFO' and error.severity?.name() != 'WARNING' and error.severity?.name() != 'CRITICAL' and error.severity?.name() != 'MINIMAL')}"
+            class="badge bg-secondary">UNKNOWN</span>
     </div>
 
     <div class="mb-3">
       <h5><i class="fas fa-clock"></i> Timestamp:</h5>
       <p class="ms-3" th:text="${#temporals.format(error.timestamp, 'yyyy-MM-dd HH:mm')}">2025-04-28 10:00</p>
-    </div>
-
-    <div class="mb-3">
-      <h5><i class="fas fa-cogs"></i> Test Bench ID:</h5>
-      <p class="ms-3" th:text="${error.testBenchId}">TB-001</p>
     </div>
 
     <!-- Toggle Button or Badge -->
