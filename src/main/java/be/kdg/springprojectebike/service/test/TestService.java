@@ -4,6 +4,8 @@ import be.kdg.springprojectebike.controller.viewmodel.LocationViewModel;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.location.Location;
 import be.kdg.springprojectebike.domain.test.*;
+import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
+import be.kdg.springprojectebike.domain.test.enums.FunctionStatus;
 import be.kdg.springprojectebike.domain.test.enums.PlannedTestStatus;
 import be.kdg.springprojectebike.domain.test.enums.TestStatus;
 import be.kdg.springprojectebike.domain.user.Technician;
@@ -13,7 +15,6 @@ import be.kdg.springprojectebike.repository.location.LocationRepository;
 import be.kdg.springprojectebike.repository.test.*;
 import be.kdg.springprojectebike.repository.user.TechnicianRepository;
 import be.kdg.springprojectebike.security.CustomUserDetails;
-import be.kdg.springprojectebike.service.util.QRCodeService;
 import be.kdg.springprojectebike.webapi.dto.request.add.AddTestDto;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -39,10 +40,13 @@ public class TestService {
     private final CustomerBikeRepository customerBikeRepository;
     private final PlannedTestRepository plannedTestRepository;
     private final TestPlannedTestRepository testPlannedTestRepository;
+    private final VisualInspectionRepository visualInspectionRepository;
+    private final VisualInspectionTestRepository visualInspectionTestRepository;
+    private final FunctionalOperationRepository functionalOperationRepository;
+    private final FunctionalOperationTestRepository functionalOperationTestRepository;
     private final CheckRepository checkRepository;
     private final TestCheckRepository testCheckRepository;
     private final LocationRepository locationRepository;
-    private final QRCodeService qrCodeService;
 
     /**
      * Creates a new test with all associated entities and generates a QR code for it.
@@ -70,9 +74,6 @@ public class TestService {
         // Save the main test to generate the UUID
         test = testRepository.save(test);
 
-        // Generate the QR code for the test and save it
-        test.setQrCodeFilePath(qrCodeService.saveQRCode(test.getUuid()));
-
         // Fetch PlannedTests by UUID
         List<PlannedTest> plannedTests = plannedTestRepository.findAllById(addTestDto.plannedTestIds());
 
@@ -93,6 +94,32 @@ public class TestService {
 
         //Save all TestCheck associations
         testCheckRepository.saveAll(testChecks);
+
+        // Create VisualInspectionTest records for all default inspections
+        List<VisualInspection> defaultInspections = visualInspectionRepository.findAll();
+        List<VisualInspectionTest> inspectionTests = defaultInspections.stream()
+                .map(inspection -> {
+                    VisualInspectionTest inspectionTest = new VisualInspectionTest();
+                    inspectionTest.setVisualInspection(inspection);
+                    inspectionTest.setTest(finalTest);
+                    inspectionTest.setStatus(ConditionStatus.NOT_CHECKED);
+                    return inspectionTest;
+                })
+                .collect(Collectors.toList());
+        visualInspectionTestRepository.saveAll(inspectionTests);
+
+        // Create FunctionOperationTest records for all default operations
+        List<FunctionalOperation> defaultOperations = functionalOperationRepository.findAll();
+        List<FunctionalOperationTest> operationTests = defaultOperations.stream()
+                .map(operation -> {
+                    FunctionalOperationTest operationTest = new FunctionalOperationTest();
+                    operationTest.setFunctionalOperation(operation);
+                    operationTest.setTest(finalTest);
+                    operationTest.setStatus(FunctionStatus.NOT_CHECKED);
+                    return operationTest;
+                })
+                .collect(Collectors.toList());
+        functionalOperationTestRepository.saveAll(operationTests);
 
         // Save the test again after setting QR code
         testRepository.save(test);
@@ -177,10 +204,8 @@ public class TestService {
 
         String currentUserRole = userDetails.getAuthorities().iterator().next().getAuthority();
 
-        CustomerBike customerBike = customerBikeRepository.findById(customerBikeId)
-                .orElseThrow(() -> new NotFoundException("CustomerBike not found with id: " + customerBikeId));
-
-        List<Test> tests = testRepository.findTestByCustomerBike(customerBike);
+        List<Test> tests = testRepository.findByBikeIdWithPlannedTests(customerBikeId);
+        log.info("Found {} tests", tests.size());
 
         return tests.stream()
                 .filter(test -> {

@@ -2,10 +2,7 @@ package be.kdg.springprojectebike.domain.test;
 
 import be.kdg.springprojectebike.domain.test.enums.Unit;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.UUID;
 
@@ -15,6 +12,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
 public class DataPoint {
 
     @Id

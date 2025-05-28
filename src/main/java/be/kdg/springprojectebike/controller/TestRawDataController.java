@@ -37,6 +37,7 @@ public class TestRawDataController {
 
         modelAndView.addObject("testPlannedTest", TestPlannedTestViewModel.from(testPlannedTest));
         modelAndView.addObject("testUuid", testPlannedTest.getTest().getUuid());
+        modelAndView.addObject("reportUuid", testPlannedTest.getReport().getUuid());
         modelAndView.addObject("headers", extractHeaders(dataFrames));
         modelAndView.addObject("dataFrames", DataFrameViewModel.fromList(testPlannedTest.getDataFrames()));
         SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");

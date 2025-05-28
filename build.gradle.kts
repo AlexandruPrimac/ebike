@@ -71,6 +71,13 @@ dependencies {
 	implementation("com.google.zxing:core:3.5.2")
 	implementation("com.google.zxing:javase:3.5.2")
 
+	// PDF
+	implementation("org.xhtmlrenderer:flying-saucer-pdf-openpdf:9.1.22")
+	implementation("com.github.librepdf:openpdf:1.3.30")
+
+	// Email System
+	implementation("org.springframework.boot:spring-boot-starter-mail")
+
 	// Development Tools
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")

@@ -46,16 +46,17 @@ public class SecurityConfiguration {
 
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/auth/login", "/auth/register").permitAll()
+                        .requestMatchers("/reports/**").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**", "/favicon/**", "/video/**").permitAll()
                         .requestMatchers("/super-admin/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/technician/**").hasRole("TECHNICIAN")
                         .requestMatchers("/customer/**").hasRole("CUSTOMER")
 
-                        // 👇 Add this line to allow PATCH for testing without login
                         .requestMatchers(HttpMethod.PATCH, "/api/customers/**").permitAll()
 
                         .requestMatchers("/api/customers").permitAll()
+                        .requestMatchers("/api/reports/**").permitAll()
                         .requestMatchers("/api/locations").hasAnyRole("TECHNICIAN","ADMIN","SUPER_ADMIN")
                         .requestMatchers("errorlog/list").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated()
