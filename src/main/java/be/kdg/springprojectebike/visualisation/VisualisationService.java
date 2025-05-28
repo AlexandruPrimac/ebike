@@ -1,23 +1,53 @@
 package be.kdg.springprojectebike.visualisation;
 
+import be.kdg.springprojectebike.domain.test.DataFrame;
+import be.kdg.springprojectebike.domain.test.DataPoint;
+import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.repository.test.DataFrameRepository;
+import be.kdg.springprojectebike.repository.test.TestPlannedTestRepository;
 import be.kdg.springprojectebike.visualisation.dto.MeasurementDTO;
 import be.kdg.springprojectebike.visualisation.util.NormalisationUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class VisualisationService {
 
     private final DataFrameRepository repo;
+    private final TestPlannedTestRepository testPlannedRepo;
 
-    private static final List<String> ALL_METRICS =
-            List.of("batteryVoltage", "batteryCurrent", "motorPower", "speed");
+    private static final List<String> ALL_METRICS = List.of("batteryVoltage", "batteryCurrent", "motorPower", "speed");
+
+
+    //Make This the DTO
+    public Map<String, List<Double>> getMetricData(UUID testUuid) {
+        TestPlannedTest testPlannedTest = testPlannedRepo.findByIdWithDataFrames(testUuid)
+                .orElseThrow(() -> new IllegalArgumentException("TestPlannedTest not found"));
+
+        // Initialize result map
+        Map<String, List<Double>> metricValues = new HashMap<>();
+        for (String metric : ALL_METRICS) {
+            metricValues.put(metric, new ArrayList<>());
+        }
+
+        // Iterate over each DataFrame and collect metric values
+        for (DataFrame dataFrame : testPlannedTest.getDataFrames()) {
+            for (DataPoint dataPoint : dataFrame.getDataPoints()) {
+                if (ALL_METRICS.contains(dataPoint.getName()) && dataPoint.getValue() != null) {
+                    metricValues.get(dataPoint.getName()).add(dataPoint.getValue());
+                }
+            }
+        }
+
+        return metricValues;
+    }
 
     public List<MeasurementDTO> getSeries(UUID testId,
                                           Set<String> metrics,

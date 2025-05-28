@@ -28,6 +28,7 @@ public class TestController {
     private final TestService testService;
     private final TechnicianService technicianService;
 
+
     @GetMapping
     public ModelAndView technicianTests(@AuthenticationPrincipal CustomUserDetails userDetails) {
         final ModelAndView modelAndView = new ModelAndView("tests/test-all");
