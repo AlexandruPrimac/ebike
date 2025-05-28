@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.controller;
 
+import be.kdg.springprojectebike.domain.errorlog.Severity;
 import be.kdg.springprojectebike.service.errorlog.ErrorLogService;
 import be.kdg.springprojectebike.webapi.dto.response.ErrorLogDto;
 import jakarta.servlet.http.HttpServletRequest;
@@ -31,7 +32,7 @@ public class ErrorLogController {
     ) {
         List<ErrorLogDto> logs = errorLogService.filter(severity, resolved, start, end);
         model.addAttribute("errors", logs);
-        model.addAttribute("severity", severity);
+        model.addAttribute("severities", Severity.values());
         model.addAttribute("resolved", resolved);
         model.addAttribute("start", start);
         model.addAttribute("end", end);

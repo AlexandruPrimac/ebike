@@ -29,7 +29,14 @@
         <form method="get" action="/errorlog/list" class="row g-3 card p-4">
             <div class="col-md-3">
                 <label for="severity" class="form-label">Severity:</label>
-                <input type="text" id="severity" name="severity" class="form-control" th:value="${severity}">
+                <select id="severity" name="severity" class="form-select">
+                    <option value="" th:selected="${severity == null or severity == ''}">All</option>
+                    <option th:each="sev : ${severities}"
+                            th:value="${sev.name()}"
+                            th:text="${sev.name()}"
+                            th:selected="${sev.name() == severity}">
+                    </option>
+                </select>
             </div>
 
             <div class="col-md-3">
