@@ -30,7 +30,6 @@ public class HomeController {
             modelAndView.addObject("roles", "None");
         }
 
-        // 🆕 Add locations to the model
         modelAndView.addObject("locations", locationService.findAll());
 
         return modelAndView;
