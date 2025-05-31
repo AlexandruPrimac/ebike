@@ -28,11 +28,11 @@ function buildDatasets(metrics, data, norm) {
     const palette = ["#2196f3", "#e91e63", "#ff9800", "#ffc107"];
     return metrics.map((m, i) => ({
         label: m,
-        data: data.map((d, idx) => ({ x: idx, y: d.values[m] })),
+        data: data.map(d => ({ x: d.ts, y: d.values[m] })),
         borderColor: palette[i % palette.length],
         backgroundColor: palette[i % palette.length],
         yAxisID: norm ? "y" : `y${i}`,
-        tension: 0.15,
+        tension: 0.3,
         pointRadius: 0
     }));
 }
@@ -41,7 +41,15 @@ function rebuildChart(ctx, metrics, data, norm) {
     window.measureChart?.destroy();
 
     const axes = norm
-        ? { y: { type: "linear", title: { display: true, text: "normalised" } } }
+        ? {
+            y: {
+                type: "linear",
+                position: "left",
+                min: 0,
+                max: 1,
+                title: { display: true, text: "Normalized Value" }
+            }
+        }
         : Object.fromEntries(metrics.map((m, i) => [
             `y${i}`, {
                 type: "linear",
@@ -57,8 +65,22 @@ function rebuildChart(ctx, metrics, data, norm) {
         options: {
             responsive: true,
             interaction: { mode: "nearest", axis: "x", intersect: false },
+            plugins: {
+                legend: { position: 'bottom' }
+            },
             scales: {
-                x: { type: "category", title: { display: true, text: "Sample Index" } },
+                x: {
+                    type: "time",
+                    time: {
+                        tooltipFormat: 'HH:mm:ss',
+                        displayFormats: {
+                            second: 'HH:mm:ss',
+                            minute: 'HH:mm',
+                            hour: 'HH:mm'
+                        }
+                    },
+                    title: { display: true, text: "Time" }
+                },
                 ...axes
             }
         }
