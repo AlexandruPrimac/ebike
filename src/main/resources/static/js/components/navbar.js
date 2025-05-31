@@ -1,8 +1,19 @@
 function loadNavbar() {
-    fetch('navbar.html')
-        .then(response => response.text())
+    const container = document.getElementById('navbar-container');
+    if (!container) {
+        console.warn("Navbar container not found on this page.");
+        return;
+    }
+
+    fetch('/fragments/navbar.html')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Failed to fetch navbar: HTTP ${response.status}`);
+            }
+            return response.text();
+        })
         .then(data => {
-            document.getElementById('navbar-container').innerHTML = data;
+            container.innerHTML = data;
             initializeNavbar(); // Initialize after loading
         })
         .catch(error => console.error('Error loading navbar:', error));
@@ -17,7 +28,7 @@ function initializeNavbar() {
 
     // Prevent default behavior for dropdown toggles
     document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
-        toggle.addEventListener('click', function(e) {
+        toggle.addEventListener('click', function (e) {
             e.preventDefault();
         });
     });
