@@ -10,10 +10,14 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class ErrorCategory {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String name;
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

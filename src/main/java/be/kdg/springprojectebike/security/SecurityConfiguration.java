@@ -43,12 +43,9 @@ public class SecurityConfiguration {
                         .requestMatchers("/api/customers").permitAll()
 
                         .requestMatchers("/api/reports/**").permitAll()
-                        .requestMatchers("/api/locations").hasAnyRole("TECHNICIAN", "ADMIN", "SUPER_ADMIN")
-
-                        // ✅ This line is NEW: grant access to the chart data endpoint for authenticated users
-                        .requestMatchers("/api/tests/**").authenticated()
-
-                        .requestMatchers("errorlog/list").hasAnyRole("ADMIN", "SUPER_ADMIN")
+                        .requestMatchers("/api/locations").hasAnyRole("TECHNICIAN","ADMIN","SUPER_ADMIN")
+                        .requestMatchers("/api/error-logs/**").hasAnyRole("ADMIN","SUPER_ADMIN")
+                        .requestMatchers("/errorlog/list").hasAnyRole("ADMIN", "SUPER_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
