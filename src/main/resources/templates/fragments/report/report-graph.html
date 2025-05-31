@@ -1,0 +1,52 @@
+<!-- fragments/report/report-graph.html -->
+<div th:fragment="reportGraph(testPlannedTestUuid)" class="chart-panel container">
+    <h3 th:text="'Test #' + ${testPlannedTestUuid} + ' – Measurements'"></h3>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div>
+            <label>Metrics</label><br/>
+            <th:block th:each="m : ${metricsAll}">
+                <input type="checkbox" class="metric-chk form-check-input me-1" th:data-metric="${m}" checked>
+                <span th:text="${m}"></span><br/>
+            </th:block>
+        </div>
+
+        <div>
+            <label>Interval</label><br/>
+            <select id="bucket-select" class="form-select">
+                <option value="PT1S">1 s</option>
+                <option value="PT10S">10 s</option>
+                <option value="PT1M">1 min</option>
+                <option value="PT5M">5 min</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Mode</label><br/>
+            <button class="btn btn-outline-primary" id="norm-btn" type="button">Raw ▸ Normalised</button>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="mt-4" style="height: 420px;">
+        <canvas id="measure-chart" class="w-100 h-100"></canvas>
+    </div>
+
+    <script th:inline="javascript">
+        const TEST_ID = /*[[${testPlannedTestUuid}]]*/ "";
+    </script>
+
+    <!-- Luxon (must come first) -->
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+    <!-- Adapter for Luxon (AFTER chart.js!) -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
+
+    <!-- Your custom chart logic -->
+    <script src="/js/visualisation.js"></script>
+
+</div>
