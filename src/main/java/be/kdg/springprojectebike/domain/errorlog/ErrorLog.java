@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-
 @Entity
 @Getter
 @Setter
@@ -16,20 +15,21 @@ public class ErrorLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id")
     private ErrorCategory category;
+
 
     @Enumerated(EnumType.STRING)
     private Severity severity;
 
     private String errorCode;
+    @Lob
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
-    private String troubleshootingSteps;
     private LocalDateTime timestamp;
     private String testBenchId;
-    //could add later:
-    //boolean isResolved;
-    //Admin resolvedBy;
-    //timestamp resolutionTime;
+
+    private boolean resolved = false;
+    private LocalDateTime resolutionTime;
 }
