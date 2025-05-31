@@ -17,6 +17,8 @@ services:
     image: postgres:15
     container_name: postgres-db
     restart: always
+    ports:
+      - "5432:5432"
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}

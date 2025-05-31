@@ -127,7 +127,7 @@ public class CustomerService {
             logger.info("Found user with ID: {}", id);
             return user.get();
         } else {
-            throw new org.webjars.NotFoundException("User not found with ID: " + id);
+            throw new NotFoundException("User not found with ID: " + id);
         }
     }
 
