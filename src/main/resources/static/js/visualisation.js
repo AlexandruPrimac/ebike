@@ -38,7 +38,10 @@ function buildDatasets(metrics, data, norm) {
 }
 
 function rebuildChart(ctx, metrics, data, norm) {
-    window.measureChart?.destroy();
+    if (window.measureChart) {
+        window.measureChart.destroy();
+        window.measureChart = null;
+    }
 
     const axes = norm
         ? {
@@ -86,6 +89,7 @@ function rebuildChart(ctx, metrics, data, norm) {
         }
     });
 }
+
 
 /* ---------- refresh & bootstrap --------------------------------------- */
 async function refresh() {

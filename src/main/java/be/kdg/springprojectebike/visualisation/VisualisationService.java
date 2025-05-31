@@ -23,21 +23,28 @@ public class VisualisationService {
     private final DataFrameRepository repo;
     private final TestPlannedTestRepository testPlannedRepo;
 
-    private static final List<String> ALL_METRICS = List.of("batteryVoltage", "batteryCurrent", "motorPower", "speed");
+    private static final List<String> ALL_METRICS = List.of(
+            "batteryVoltage",
+            "batteryCurrent",
+            "batteryCapacity",
+            "batteryTemperatureCelsius",
+            "bikeWheelSpeedKmh",
+            "enginePowerWatt",
+            "wheelPowerWatt",
+            "torqueCrankNm",
+            "cadanceRpm",
+            "engineRpm"
+    );
 
-
-    //Make This the DTO
     public Map<String, List<Double>> getMetricData(UUID testUuid) {
         TestPlannedTest testPlannedTest = testPlannedRepo.findByIdWithDataFrames(testUuid)
                 .orElseThrow(() -> new IllegalArgumentException("TestPlannedTest not found"));
 
-        // Initialize result map
         Map<String, List<Double>> metricValues = new HashMap<>();
         for (String metric : ALL_METRICS) {
             metricValues.put(metric, new ArrayList<>());
         }
 
-        // Iterate over each DataFrame and collect metric values
         for (DataFrame dataFrame : testPlannedTest.getDataFrames()) {
             for (DataPoint dataPoint : dataFrame.getDataPoints()) {
                 if (ALL_METRICS.contains(dataPoint.getName()) && dataPoint.getValue() != null) {
@@ -74,4 +81,3 @@ public class VisualisationService {
         return normalised ? NormalisationUtil.normalise(raw) : raw;
     }
 }
-

@@ -1,6 +1,5 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.repository.test.TestPlannedTestRepository;
 import be.kdg.springprojectebike.visualisation.VisualisationService;
 import be.kdg.springprojectebike.visualisation.dto.MeasurementDTO;
 import lombok.RequiredArgsConstructor;
@@ -26,11 +25,19 @@ public class VisualisationController {
             @RequestParam(name = "interval", defaultValue = "PT1S") String interval,
             @RequestParam(name = "normalised", defaultValue = "false") boolean normalised) {
 
-        Duration bucket = Duration.parse(interval); // e.g., PT10S, PT1M, PT5M
+        log.info("📈 Incoming request: id={}, metrics={}, interval={}, normalised={}",
+                id, metrics, interval, normalised);
+
+        // Parse the interval to a Java Duration
+        Duration bucket = Duration.parse(interval);
+
+        // Handle empty/null metric requests
         Set<String> metricSet = metrics == null ? Collections.emptySet() : metrics;
 
+        // Call the service to retrieve data
         List<MeasurementDTO> data = service.getSeries(id, metricSet, bucket, normalised);
+
+        log.info("📊 Returning {} data points", data.size());
         return ResponseEntity.ok(data);
     }
 }
-

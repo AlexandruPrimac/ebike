@@ -36,4 +36,17 @@
     <script th:inline="javascript">
         const TEST_ID = /*[[${testPlannedTestUuid}]]*/ "";
     </script>
+
+    <!-- Luxon (must come first) -->
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+    <!-- Adapter for Luxon (AFTER chart.js!) -->
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
+
+    <!-- Your custom chart logic -->
+    <script src="/js/visualisation.js"></script>
+
 </div>
