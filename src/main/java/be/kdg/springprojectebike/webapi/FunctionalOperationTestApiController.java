@@ -1,10 +1,8 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
 import be.kdg.springprojectebike.domain.test.enums.FunctionStatus;
 import be.kdg.springprojectebike.service.test.FunctionalOperationTestsService;
 import be.kdg.springprojectebike.webapi.dto.response.FunctionalOperationTestDto;
-import be.kdg.springprojectebike.webapi.dto.response.VisualInspectionTestDto;
 import be.kdg.springprojectebike.webapi.dto.response.mapper.FunctionalOperationTestMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

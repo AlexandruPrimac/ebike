@@ -1,6 +1,5 @@
 package be.kdg.springprojectebike.controller;
 
-import be.kdg.springprojectebike.controller.viewmodel.AdminViewModel;
 import be.kdg.springprojectebike.domain.errorlog.ErrorLog;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.errorlog.ErrorLogService;
@@ -10,7 +9,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 @Controller
@@ -22,16 +23,25 @@ public class ErrorLogController {
     private final ErrorLogService errorLogService;
 
     @GetMapping("/list")
-    public String listErrorLogs(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public ModelAndView listErrorLogs(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+        final ModelAndView modelAndView = new ModelAndView("errorlog/list");
 
         model.addAttribute("errors", errorLogService.getAllErrorLogs());
-        return "errorlog/list";
+
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
     }
 
     @GetMapping("/{id}")
-    public String showErrorLogDetails(@PathVariable Long id, Model model) {
+    public ModelAndView showErrorLogDetails(@AuthenticationPrincipal CustomUserDetails userDetails, @PathVariable Long id, Model model) {
+        final ModelAndView modelAndView = new ModelAndView("\"errorlog/details\"");
+
         ErrorLog errorLog = errorLogService.getErrorLog(id);
         model.addAttribute("error", errorLog);
-        return "errorlog/details";
+
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
     }
 }

@@ -24,7 +24,7 @@ export function handleBikeDeleteFormSubmission() {
             }
 
             alert("Bike deleted successfully!");
-            window.location.href = "/customer/dashboard";
+            window.location.href = "/customer/bikes";
         } catch (error) {
             console.error("Error:", error);
             alert("Error deleting bike.");
