@@ -1,0 +1,31 @@
+.chart-panel {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-top: 40px;
+}
+
+.chart-panel h3 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.controls label {
+    font-weight: 500;
+    color: #333;
+}
+
+canvas {
+    max-height: 500px;
+}

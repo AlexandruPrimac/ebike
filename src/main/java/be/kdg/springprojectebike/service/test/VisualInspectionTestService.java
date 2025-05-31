@@ -1,7 +1,9 @@
 package be.kdg.springprojectebike.service.test;
 
+import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.domain.test.VisualInspectionTest;
 import be.kdg.springprojectebike.domain.test.enums.ConditionStatus;
+import be.kdg.springprojectebike.repository.test.TestPlannedTestRepository;
 import be.kdg.springprojectebike.repository.test.VisualInspectionTestRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
@@ -18,7 +20,6 @@ import java.util.UUID;
 public class VisualInspectionTestService {
 
     private final VisualInspectionTestRepository visualInspectionTestRepository;
-
 
     public List<VisualInspectionTest> getInspectionsForTest(UUID testUuid) {
         return visualInspectionTestRepository.findByTestUuid(testUuid);

@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-	// Spring Boot Starters
+	/* ───── Spring Boot Starters ───── */
 	implementation("org.springframework.boot:spring-boot-starter")
 	implementation("org.springframework.boot:spring-boot-starter-web")
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -36,53 +36,58 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-jdbc")
 	implementation("org.springframework.boot:spring-boot-starter-logging")
 
-	// Thymeleaf Extras
+	/* ───── Thymeleaf Extras ───── */
 	implementation("org.thymeleaf.extras:thymeleaf-extras-springsecurity6")
 
-	// Database
+	/* ───── Database ───── */
 	runtimeOnly("org.postgresql:postgresql")
 	implementation("org.postgresql:postgresql:42.7.5")
 
-	// Lombok
+	/* ───── Lombok ───── */
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
 
-	// Model Mapper
+	/* ───── Model Mapper ───── */
 	implementation("org.modelmapper:modelmapper:3.2.0")
 
-	// MapStruct
+	/* ───── MapStruct ───── */
 	implementation("org.mapstruct:mapstruct:1.6.3")
 	annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
 
-	// WebJars
+	/* ───── Webjars ───── */
 	implementation("org.webjars:bootstrap:5.3.2")
 	implementation("org.webjars:webjars-locator-core:0.48")
 
-	// Webclient
+	/* ───── Webclient ───── */
 	implementation("org.springframework.boot:spring-boot-starter-webflux")
 
-	// JSON
+	/* ───── JSON ───── */
 	implementation("com.google.code.gson:gson:2.10.1")
 
-	// OpenCSV
+	/* ───── OpenCSV ───── */
 	implementation("com.opencsv:opencsv:5.8")
 
-	// ZXing for QR Code generation
+	/* ───── ZXing for QR Code generation ───── */
 	implementation("com.google.zxing:core:3.5.2")
 	implementation("com.google.zxing:javase:3.5.2")
 
-	// PDF
+	/* ───── PDF ───── */
 	implementation("org.xhtmlrenderer:flying-saucer-pdf-openpdf:9.1.22")
 	implementation("com.github.librepdf:openpdf:1.3.30")
 
-	// Email System
+	/* ───── Email System ───── */
 	implementation("org.springframework.boot:spring-boot-starter-mail")
 
-	// Development Tools
+	/* ───── Development Tools ───── */
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 	developmentOnly("org.springframework.boot:spring-boot-docker-compose")
 
-	// Testing
+	/* ───── Chart-JS + plugins ───── */
+	implementation("org.webjars.npm:chart.js:4.4.0")
+	implementation("org.webjars.npm:chartjs-plugin-zoom:2.0.1")
+	implementation("org.webjars.npm:luxon:3.4.0")
+
+	/* ───── Testing ───── */
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	testImplementation("org.mockito:mockito-core:5.2.0")
 	testImplementation("org.junit.jupiter:junit-jupiter:5.9.3")

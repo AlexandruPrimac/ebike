@@ -11,7 +11,8 @@ resultOverview,
 visualInspections,
 reportHeader,
 functionalOperations,
-reportUuid
+reportUuid,
+testPlannedTestUuid
 )" class="data-page container py-5">
 
     <!-- Buttons -->
@@ -60,4 +61,6 @@ reportUuid
     <!-- Functional Operations -->
     <div th:replace="~{fragments/report/report-functional-operations :: report-functional-operations(functionalOperations=${functionalOperations})}"></div>
 
+    <!-- ▼ NEW Visual pane: pulls in the chart fragment ▼ -->
+    <div th:insert="fragments/report/report-graph :: reportGraph(${testPlannedTestUuid})"></div>
 </div>
