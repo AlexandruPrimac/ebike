@@ -49,6 +49,7 @@ deploy:
 #        pkill -f 'java -jar';
 #      fi &&
 #      nohup java -jar *.jar > app.log 2>&1 &"
+    - scp ./* $SSH_USER@$SSH_HOST:/home/$SSH_USER/ebike/
     - docker compose up --build
   dependencies:
     - build
