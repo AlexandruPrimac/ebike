@@ -1,6 +1,5 @@
 package be.kdg.springprojectebike.controller;
 
-import be.kdg.springprojectebike.controller.viewmodel.AdminViewModel;
 import be.kdg.springprojectebike.domain.user.Technician;
 import be.kdg.springprojectebike.security.CustomUserDetails;
 import be.kdg.springprojectebike.service.user.AdminService;
@@ -30,18 +29,27 @@ public class AdminTechnicianController {
     }
 
     @GetMapping("/create-technician")
-    public String showCreateTechnicianForm(Model model, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ModelAndView showCreateTechnicianForm(Model model, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("accounts/create-technician");
+
         model.addAttribute("technician", new Technician());
-        return "accounts/create-technician";
+
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
     }
 
     @GetMapping("promote-technician")
-    public String promoteTechnicianToAdmin(Model model, @AuthenticationPrincipal CustomUserDetails userDetails) {
+    public ModelAndView promoteTechnicianToAdmin(Model model, @AuthenticationPrincipal CustomUserDetails userDetails) {
+        final ModelAndView modelAndView = new ModelAndView("accounts/promote-technician");
+
         List<Technician> allTechnicians = userService.getAllTechnicians();
 
         model.addAttribute("technicians", allTechnicians);
 
-        return "accounts/promote-technician";
+        SecurityUtils.addUserDetailsToModel(userDetails, modelAndView, "role", "username");
+
+        return modelAndView;
     }
 
 
