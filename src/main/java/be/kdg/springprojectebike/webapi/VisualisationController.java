@@ -28,6 +28,7 @@ public class VisualisationController {
         log.info("📈 Incoming request: id={}, metrics={}, interval={}, normalised={}",
                 id, metrics, interval, normalised);
 
+
         // Parse the interval to a Java Duration
         Duration bucket = Duration.parse(interval);
 

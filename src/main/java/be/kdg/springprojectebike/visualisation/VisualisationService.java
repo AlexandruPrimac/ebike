@@ -1,10 +1,6 @@
 package be.kdg.springprojectebike.visualisation;
 
-import be.kdg.springprojectebike.domain.test.DataFrame;
-import be.kdg.springprojectebike.domain.test.DataPoint;
-import be.kdg.springprojectebike.domain.test.TestPlannedTest;
 import be.kdg.springprojectebike.repository.test.DataFrameRepository;
-import be.kdg.springprojectebike.repository.test.TestPlannedTestRepository;
 import be.kdg.springprojectebike.visualisation.dto.MeasurementDTO;
 import be.kdg.springprojectebike.visualisation.util.NormalisationUtil;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +17,6 @@ import java.util.*;
 public class VisualisationService {
 
     private final DataFrameRepository repo;
-    private final TestPlannedTestRepository testPlannedRepo;
 
     private static final List<String> ALL_METRICS = List.of(
             "batteryVoltage",
@@ -33,28 +28,10 @@ public class VisualisationService {
             "wheelPowerWatt",
             "torqueCrankNm",
             "cadanceRpm",
-            "engineRpm"
+            "engineRpm",
+            "motorPower",
+            "speed"
     );
-
-    public Map<String, List<Double>> getMetricData(UUID testUuid) {
-        TestPlannedTest testPlannedTest = testPlannedRepo.findByIdWithDataFrames(testUuid)
-                .orElseThrow(() -> new IllegalArgumentException("TestPlannedTest not found"));
-
-        Map<String, List<Double>> metricValues = new HashMap<>();
-        for (String metric : ALL_METRICS) {
-            metricValues.put(metric, new ArrayList<>());
-        }
-
-        for (DataFrame dataFrame : testPlannedTest.getDataFrames()) {
-            for (DataPoint dataPoint : dataFrame.getDataPoints()) {
-                if (ALL_METRICS.contains(dataPoint.getName()) && dataPoint.getValue() != null) {
-                    metricValues.get(dataPoint.getName()).add(dataPoint.getValue());
-                }
-            }
-        }
-
-        return metricValues;
-    }
 
     public List<MeasurementDTO> getSeries(UUID testId,
                                           Set<String> metrics,
@@ -67,17 +44,39 @@ public class VisualisationService {
 
         List<Object[]> rows = repo.fetchAggregated(testId, bucket.toSeconds());
 
+        rows.stream().limit(5).forEach(r ->
+                log.info("Raw row: bucket={}, r1={}, r2={}, r3={}, r4={}",
+                        r[0], r[1], r[2], r[3], r[4]));
+
+        log.info(wanted.toString());
+
+
         List<MeasurementDTO> raw = rows.stream()
                 .map(r -> {
-                    Instant ts = ((java.sql.Timestamp) r[0]).toInstant();
+                    Instant ts = (Instant) r[0];
                     Map<String, Double> v = new HashMap<>();
-                    for (int i = 0; i < wanted.size(); i++) {
-                        v.put(wanted.get(i), ((Number) r[i + 1]).doubleValue());
+
+                    if (wanted.contains("batteryVoltage")) {
+                        v.put("batteryVoltage", ((Number) r[1]).doubleValue());
                     }
+                    if (wanted.contains("batteryCurrent")) {
+                        v.put("batteryCurrent", ((Number) r[2]).doubleValue());
+                    }
+                    if (wanted.contains("motorPower")) {
+                        v.put("motorPower", ((Number) r[3]).doubleValue());
+                    }
+                    if (wanted.contains("speed")) {
+                        v.put("speed", ((Number) r[4]).doubleValue());
+                    }
+
                     return new MeasurementDTO(ts, v);
                 })
                 .toList();
 
+
+        log.info("✅ getSeries(): Returning {} MeasurementDTOs", raw.size());
         return normalised ? NormalisationUtil.normalise(raw) : raw;
     }
+
+
 }
