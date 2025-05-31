@@ -1,39 +1,39 @@
 <!-- fragments/report/report-graph.html -->
-<div th:fragment="reportGraph(testPlannedTestUuid)">
-    <div class="container py-4">
-        <h2 th:text="'Test #' + ${testPlannedTestUuid} + ' – Measurements'"></h2>
+<div th:fragment="reportGraph(testPlannedTestUuid)" class="chart-panel container">
+    <h3 th:text="'Test #' + ${testPlannedTestUuid} + ' – Measurements'"></h3>
 
-        <!-- Control Panel -->
-        <div class="row gy-2">
-            <div class="col-md-3">
-                <label class="fw-semibold">Metrics</label><br/>
-                <th:block th:each="m : ${metricsAll}">
-                    <input type="checkbox" class="metric-chk form-check-input me-1" th:data-metric="${m}" checked>
-                    <span th:text="${m}"></span><br/>
-                </th:block>
-            </div>
-
-            <div class="col-md-2">
-                <label class="fw-semibold">Interval</label>
-                <select id="bucket-select" class="form-select">
-                    <option value="PT1S">1 s</option>
-                    <option value="PT10S">10 s</option>
-                    <option value="PT1M">1 min</option>
-                    <option value="PT5M">5 min</option>
-                </select>
-            </div>
-
-            <div class="col-md-2 d-flex align-items-end">
-                <button id="norm-btn" class="btn btn-outline-primary w-100">Raw ▸ Normalised</button>
-            </div>
+    <!-- Controls -->
+    <div class="controls">
+        <div>
+            <label>Metrics</label><br/>
+            <th:block th:each="m : ${metricsAll}">
+                <input type="checkbox" class="metric-chk form-check-input me-1" th:data-metric="${m}" checked>
+                <span th:text="${m}"></span><br/>
+            </th:block>
         </div>
 
-        <div class="mt-4" style="height:420px;">
-            <canvas id="measure-chart" class="w-100 h-100"></canvas>
+        <div>
+            <label>Interval</label><br/>
+            <select id="bucket-select" class="form-select">
+                <option value="PT1S">1 s</option>
+                <option value="PT10S">10 s</option>
+                <option value="PT1M">1 min</option>
+                <option value="PT5M">5 min</option>
+            </select>
         </div>
 
-        <script th:inline="javascript">
-            const TEST_ID = /*[[${testPlannedTestUuid}]]*/ "";
-        </script>
+        <div>
+            <label>Mode</label><br/>
+            <button class="btn btn-outline-primary" id="norm-btn" type="button">Raw ▸ Normalised</button>
+        </div>
     </div>
+
+    <!-- Chart -->
+    <div class="mt-4" style="height: 420px;">
+        <canvas id="measure-chart" class="w-100 h-100"></canvas>
+    </div>
+
+    <script th:inline="javascript">
+        const TEST_ID = /*[[${testPlannedTestUuid}]]*/ "";
+    </script>
 </div>
