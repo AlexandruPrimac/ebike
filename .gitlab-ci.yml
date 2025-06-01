@@ -20,11 +20,13 @@ cache:
 build:
   stage: build
   script:
-    - gradle bootJar --no-daemon
+    - gradle clean build --no-daemon
+    - cp build/libs/*-SNAPSHOT.jar build/libs/app.jar
   artifacts:
     paths:
-      - build/libs/*.jar
+      - build/libs/app.jar
     expire_in: 1 week
+
 
 # --------------------------
 # Test Stage
@@ -63,7 +65,7 @@ deploy:
     - ssh $SSH_USER@$SSH_HOST "mkdir -p ~/ebike"
 
     # Send only necessary files
-    - scp build/libs/*.jar $SSH_USER@$SSH_HOST:~/ebike/app.jar
+    - scp build/libs/app.jar $SSH_USER@$SSH_HOST:~/ebike/app.jar
     - scp .env docker-compose.yaml $SSH_USER@$SSH_HOST:~/ebike/
 
     # Run Docker Compose on server
