@@ -21,7 +21,7 @@ build:
   stage: build
   script:
     - gradle clean build -x test --no-daemon
-    - cp build/libs/*-SNAPSHOT.jar build/libs/app.jar
+    - find build/libs -name '*-SNAPSHOT.jar' ! -name '*-plain.jar' -exec cp {} build/libs/app.jar \;
   artifacts:
     paths:
       - build/libs/app.jar
