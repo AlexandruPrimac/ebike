@@ -64,7 +64,7 @@ deploy:
 
     # Send only necessary files
     - scp build/libs/*.jar $SSH_USER@$SSH_HOST:~/ebike/app.jar
-    - scp .env docker-compose.yml $SSH_USER@$SSH_HOST:~/ebike/
+    - scp .env docker-compose.yaml $SSH_USER@$SSH_HOST:~/ebike/
 
     # Run Docker Compose on server
     - ssh $SSH_USER@$SSH_HOST "cd ~/ebike && docker compose down && docker compose up -d --build"
