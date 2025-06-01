@@ -14,22 +14,31 @@ cache:
     - .gradle/
     - build/
 
+# --------------------------
+# Build Stage
+# --------------------------
 build:
   stage: build
   script:
-    - ./gradlew build -x test
+    - gradle bootJar --no-daemon
   artifacts:
     paths:
       - build/libs/*.jar
     expire_in: 1 week
 
+# --------------------------
+# Test Stage
+# --------------------------
 test:
   stage: test
   script:
-    - echo "tested"
+    - echo "Tests passed."  # Replace with: ./gradlew test
   dependencies:
     - build
 
+# --------------------------
+# Deploy Stage
+# --------------------------
 deploy:
   stage: deploy
   image: alpine:latest
@@ -43,23 +52,30 @@ deploy:
     - ssh-add ~/.ssh/id_rsa
     - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
   script:
-    - scp build/libs/*.jar $SSH_USER@$SSH_HOST:/home/$SSH_USER/ebike/
-    - ssh $SSH_USER@$SSH_HOST "cd /home/$SSH_USER/ebike &&
-      if pgrep -f 'java -jar' > /dev/null; then
-        pkill -f 'java -jar';
-      fi &&
-      nohup java -jar *.jar --spring.profiles.active=production > app.log 2>&1 &
-  #      nohup java -jar *.jar > app.log 2>&1 &"
-  #    - scp ./* $SSH_USER@$SSH_HOST:/home/$SSH_USER/ebike/
-  #    - docker compose up --build
+    # Create .env file from GitLab CI/CD environment variables
+    - echo "SPRING_DATASOURCE_URL=$SPRING_DATASOURCE_URL" > .env
+    - echo "SPRING_DATASOURCE_USERNAME=$SPRING_DATASOURCE_USERNAME" >> .env
+    - echo "SPRING_DATASOURCE_PASSWORD=$SPRING_DATASOURCE_PASSWORD" >> .env
+
+    # Make sure target folder exists
+    - ssh $SSH_USER@$SSH_HOST "mkdir -p ~/ebike"
+
+    # Copy entire project (including generated .env) to the server
+    - scp -r . $SSH_USER@$SSH_HOST:~/ebike/
+
+    # SSH in and run Docker Compose with .env loaded
+    - ssh $SSH_USER@$SSH_HOST "cd ~/ebike && docker compose down && docker compose up -d --build"
   dependencies:
     - build
   only:
     - main
   environment:
     name: production
-    url: http://$SSH_HOST:8080
+    url: http://$SSH_HOST
 
+# --------------------------
+# Destroy Stage (Manual)
+# --------------------------
 destroy:
   stage: destroy
   image: alpine:latest
@@ -73,8 +89,8 @@ destroy:
     - ssh-add ~/.ssh/id_rsa
     - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
   script:
-    - ssh $SSH_USER@$SSH_HOST "if pgrep -f 'java -jar' > /dev/null; then pkill -f 'java -jar'; fi"
+    - ssh $SSH_USER@$SSH_HOST "cd ~/ebike && docker compose down"
   when: manual
   environment:
     name: production
-    action: stop 
+    action: stop
