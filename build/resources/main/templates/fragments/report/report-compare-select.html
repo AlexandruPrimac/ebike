@@ -1,0 +1,40 @@
+<div class="container d-flex justify-content-center align-items-center">
+    <div class="container my-5">
+        <!-- Selection Card -->
+        <div class="card p-4 shadow">
+            <h2 class="card-title mb-4 justify-content-center align-items-center">
+                <i class="fas fa-balance-scale"></i> Select Report to Compare
+            </h2>
+
+            <div class="mb-3">
+                <input type="text" id="uuidSearch" class="form-control" placeholder="Search by UUID...">
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle text-center">
+                    <thead class="thead-dark">
+                    <tr>
+                        <th>Report UUID</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="report : ${availableReports}">
+                        <td th:text="${report.uuid}">UUID</td>
+                        <td>
+                            <a th:href="@{'/reports/compare/view?base=' + ${baseReportId} + '&compare=' + ${report.uuid}}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-eye"></i> Compare
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${#lists.isEmpty(availableReports)}" class="alert alert-info text-center mt-4">
+                <i class="fas fa-info-circle"></i> No other reports available to compare.
+            </div>
+        </div>
+    </div>
+</div>

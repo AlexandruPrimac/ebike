@@ -1,0 +1,36 @@
+<div th:fragment="report-header(reportHeader)">
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Report Header</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                <!-- Location -->
+                <tr>
+                    <td><strong>Location</strong></td>
+                    <td th:text="${reportHeader.location}"></td>
+                </tr>
+
+                <!-- Date -->
+                <tr>
+                    <td><strong>Date</strong></td>
+                    <td th:text="${#temporals.format(reportHeader.date, 'dd MMMM yyyy')}"></td>
+                </tr>
+
+                <!-- Grade -->
+                <tr>
+                    <td><strong>Grade</strong></td>
+                    <td th:text="${reportHeader.grade}"></td>
+                </tr>
+
+                <!-- Score -->
+                <tr>
+                    <td><strong>Score</strong></td>
+                    <td th:text="${reportHeader.score}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
