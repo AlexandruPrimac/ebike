@@ -11,7 +11,7 @@
 
 # Gradle-related ignores
 .gradle/
-build/
+#build/
 !gradle/wrapper/gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.properties
 gradle-app.setting
