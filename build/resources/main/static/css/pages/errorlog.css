@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+    padding: 20px;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Header */
+h1 {
+    font-size: 2.5rem;
+    color: #007bff;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Filter Form */
+form {
+    justify-content: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.1),
+    -6px -6px 15px rgba(255, 255, 255, 0.9);
+    margin-bottom: 30px;
+}
+
+/* Table */
+.errorlog-table {
+    background: #ffffff;
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.1),
+    -6px -6px 15px rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.errorlog-table th, .errorlog-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.errorlog-table th {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    color: white;
+    font-weight: 600;
+}
+
+.errorlog-table td {
+    background: #ffffff;
+}
+
+/* Severity Coloring */
+.error-severity-critical {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.error-severity-warning {
+    color: #fd7e14;
+    font-weight: bold;
+}
+
+.error-severity-info {
+    color: #28a745;
+    font-weight: bold;
+}
+
+/* Button Styles */
+.btn-info {
+    background: linear-gradient(135deg, #007bff, #6610f2);
+    border: none;
+    color: white;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #6610f2, #007bff);
+}
+
+/* Card Styling (for details.html) */
+.card {
+    border-radius: 12px;
+    border: none;
+    padding: 20px;
+    background: #ffffff;
+    box-shadow: 6px 6px 15px rgba(0, 0, 0, 0.1),
+    -6px -6px 15px rgba(255, 255, 255, 0.9);
+    transition: all 0.4s ease-in-out;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 8px 8px 18px rgba(0, 0, 0, 0.15),
+    -8px -8px 18px rgba(255, 255, 255, 0.9);
+}
+
+/* Centering the filter form and inputs */
+.filter-form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.filter-form-container form {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-form-container .col-md-3 {
+    max-width: 220px;
+    margin-bottom: 15px;
+}
+
+/* Customizing the button style */
+.btn-primary {
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+/* Add custom padding to the table */
+.table-responsive {
+    padding: 20px;
+}
+
+/* Make the page title more prominent */
+h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Adjust form spacing */
+.filter-form-container form .col-md-3 {
+    margin-right: 10px;
+}
+
+.col-12.text-center {
+    width: 100%;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

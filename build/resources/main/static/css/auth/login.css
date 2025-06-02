@@ -1,0 +1,115 @@
+/* Body Background */
+body {
+    background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login Card */
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    min-height: 500px;
+    border-radius: 15px; /* Rounded corners for the card */
+    background: #ffffff; /* White background */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+    transform: scale(1.05);
+}
+
+/* Login Header Styling */
+.login-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6a11cb, #35799c);
+    color: white;
+    border-top-left-radius: 15px; /* Rounded top corners */
+    border-top-right-radius: 15px;
+    padding: 20px;
+}
+
+.login-header svg {
+    fill: white;
+}
+
+.login-header h1 {
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+}
+
+.login-header p {
+    font-size: 1rem;
+}
+
+/* Input Styling */
+.input-group-text {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+.form-control-lg {
+    font-size: 1.2rem;
+    border-radius: 0.5rem;
+}
+
+/* Toggle Password Visibility */
+.password-toggle {
+    cursor: pointer;
+}
+
+/* Submit Button */
+button[type="submit"] {
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* Match button color with the header gradient */
+    border: none;
+    color: white; /* Ensure the text color is white */
+    border-radius: 1.5rem; /* Rounded button corners */
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 12px 20px; /* Add padding to make it bigger and more clickable */
+    width: 100%; /* Ensure the button spans the full width */
+    transition: background 0.3s ease;
+}
+
+/* Hover effect */
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb); /* Slight hover effect */
+}
+
+/* Focus state for accessibility */
+button[type="submit"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5); /* Add a subtle focus ring */
+}
+
+/* Form Text */
+.form-text {
+    font-size: 0.9rem;
+}
+
+/* Signup Link */
+a.text-primary {
+    color: #2575fc;
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+    .login-card {
+        width: 90%;
+    }
+}
+
+.login-header {
+    background: linear-gradient(135deg, #35799c, #2575fc) !important;
+    color: white;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    padding: 20px;
+}
