@@ -33,8 +33,7 @@ build:
 # --------------------------
 test:
   stage: test
-  script:
-    - echo "Tests passed."  # Replace with: ./gradlew test
+  script: ./gradlew test
   dependencies:
     - build
 
