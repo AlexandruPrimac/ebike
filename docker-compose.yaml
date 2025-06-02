@@ -1,22 +1,26 @@
+version: "3.8"
+
 services:
   backend:
-    build: .
+    image: eclipse-temurin:21-jdk
     container_name: spring-app
+    volumes:
+      - ./app.jar:/app/app.jar
+    working_dir: /app
+    command: ["java", "-jar", "app.jar", "--spring.profiles.active=production"]
     ports:
       - "80:8080"
     environment:
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
-    depends_on:
-      - db
 
   db:
     image: postgres:15
     container_name: postgres-db
     restart: always
     ports:
-      - "2000:5432"
+      - "5432:5432"
     environment:
       POSTGRES_DB: app
       POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
