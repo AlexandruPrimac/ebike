@@ -33,14 +33,24 @@ build:
 # --------------------------
 test:
   stage: test
+  services:
+    - postgres:17.2-alpine
   script:
-    - ./gradlew test
-  dependencies:
-    - build
+    - ./gradlew check
   artifacts:
+    when: always
     reports:
-      junit: build/test-results/test
+      junit: build/test-results/test/**/TEST-*.xml
+    paths:
+      - build/test-results/
+      - build/reports/
     expire_in: 1 week
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    policy: pull
+    paths:
+      - build
+      - .gradle
 
 # --------------------------
 # Deploy Stage
