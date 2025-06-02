@@ -1,4 +1,4 @@
-# Spring Project ebike EvalEbike - Integration 4
+# Spring Project ebike EvalEbike - Integration 4 - Team 1
 
 ## Authors:
 **Team:** 1
@@ -41,6 +41,48 @@ This project outlines the core structure of the system, which manages electric b
    - Workshops, Test Centers
 
 ---
+## User Roles Explanation
+### Customer:
+The customers have the possibility to add a new personal bike, edit or delete it. 
+In the bike details page the customer has access to a list of reports for his bike. 
+Here the customer can view the QR Code, download the report as PDF and compare his report to another one. 
+```
+/customer/bikes
+/customer/add-bike
+/customer-bikes/{id}
+/customer-bikes/{id}/edit
+/reports/{id}
+/reports/{id}/qrcode
+/reports/compare
+```
+### Technician:
+The technicians are responsible for creating and editing a new bike model, view accounts, and the most important part, they can view and create new tests.
+```
+/bikes
+/bikes/add
+/bikes/{id}
+/bikes/{id}/edit
+/tests
+/tests/{id}
+/tests/create
+```
+### Admins:
+The admins have the possibility to view the bikes models, tests, accounts, create a new technician and promote a technician to the rank of admin and they can also have access to the error page of the test bench. The admin role is one of supervision for the entire system.
+```
+/bikes
+/bikes/{id}
+/tests
+/tests/{id}
+/admin-technician/create-technician
+/admin-technician/promote-technician
+/errorlog/list
+```
+### SuperAdmins:
+The SuperAdmins have access to everything listed above plus a few extra features such as viewing and editing a location and adding a new one. 
+```
+/location-all
+/location/create
+```
 
 ---
 
