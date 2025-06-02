@@ -1,0 +1,80 @@
+<div th:fragment="testAll">
+    <!-- Filters Section -->
+    <div class="card mb-4 p-4">
+        <h2 class="card-title mb-3">
+            <i class="fas fa-filter"></i>
+            <span th:text="#{tests.filters}">Filters</span>
+        </h2>
+        <div class="row">
+            <!-- Status Filter -->
+            <div class="col-md-4 mb-3">
+                <label for="statusFilter" class="form-label" th:text="#{tests.status}">Status:</label>
+                <select id="statusFilter" class="form-select">
+                    <option value="" th:text="#{tests.all}">All</option>
+                    <option th:each="status : ${statuses}"
+                            th:value="${status}"
+                            th:text="${status}">Status</option>
+                </select>
+            </div>
+
+            <!-- Technician Filter -->
+            <div class="col-md-4 mb-3">
+                <label for="technicianFilter" class="form-label" th:text="#{tests.technician}">Technician:</label>
+                <select id="technicianFilter" class="form-select">
+                    <option value="" th:text="#{tests.all}">All</option>
+                    <option th:each="tech : ${technicians}"
+                            th:value="${tech.uuid}"
+                            th:text="${tech.fullName}">
+                    </option>
+                </select>
+            </div>
+
+            <!-- Location Filter -->
+            <div class="col-md-4 mb-3">
+                <label for="locationFilter" class="form-label" th:text="#{tests.location}">Location:</label>
+                <select id="locationFilter" class="form-select">
+                    <option value="" th:text="#{tests.all}">All</option>
+                    <option th:each="location : ${locations}"
+                            th:value="${location.uuid}"
+                            th:text="${location.workshopName}">
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="card p-4">
+        <h2 class="card-title mb-3"><i class="fas fa-table"></i> <span th:text="#{tests.table.title}">Tests Table</span>
+        </h2>
+        <div class="table-responsive">
+            <table id="bikeTable" class="table table-striped table-bordered align-middle text-center">
+                <thead class="thead-dark">
+                <tr>
+                    <th th:text="#{tests.table.id}">Test ID</th>
+                    <th th:text="#{tests.status}">Status</th>
+                    <th th:text="#{tests.createdDate}">Created Date</th>
+                    <th th:text="#{tests.technicianId}">Technician ID</th>
+                    <th th:text="#{tests.locationId}">Location ID</th>
+                    <th th:text="#{tests.action}">Action</th>
+                    <th th:if="${#authorization.expression('hasRole(''ADMIN'') or hasRole(''SUPERADMIN'')')}"
+                        th:text="#{tests.archive}">
+                        Archive
+                    </th>
+
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Thymeleaf data rows -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="noTestsMessage" class="no-tests-message" style="display: none;">
+        <i class="fas fa-exclamation-circle"></i> <span th:text="#{tests.noResults}">No tests found.</span>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    window.hasArchivePermission = [[${#authorization.expression('hasRole(''ADMIN'') or hasRole(''SUPER_ADMIN'')')}]];
+</script>

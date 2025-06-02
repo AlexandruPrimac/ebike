@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+</head>
+<body>
+<div th:fragment="navbar">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container-fluid px-4">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold text-primary" href="#">EVAL E-BIKE</a>
+
+            <!-- Toggler for mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarLinks"
+                    aria-controls="navbarLinks" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Centered nav links -->
+            <div class="collapse navbar-collapse" id="navbarLinks">
+                <!-- Centered nav links -->
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link scroll-link" href="#about" th:text="#{navbar.about}"></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scroll-link" href="#faq">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scroll-link" href="#locations" th:text="#{navbar.locations}">Locations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link scroll-link" href="#contact" th:text="#{navbar.contact}"></a>
+                    </li>
+                </ul>
+
+                <!-- Right-aligned items -->
+                <div class="d-flex ms-auto align-items-center">
+                    <!-- Language Dropdown -->
+                    <div class="topbar-item dropdown me-3">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false" th:text="#{lang.current}">
+                            <i class="fas fa-globe"></i>
+                            <span>EN</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageDropdown">
+                            <li><a class="dropdown-item" href="?lang=en" th:text="#{lang.english}">English</a></li>
+                            <li><a class="dropdown-item" href="?lang=nl" th:text="#{lang.dutch}">Dutch</a></li>
+                            <li><a class="dropdown-item" href="?lang=fr" th:text="#{lang.french}">French</a></li>
+                        </ul>
+                    </div>
+
+                    <div sec:authorize="isAuthenticated()" class="d-flex align-items-center">
+                        <ul class="navbar-nav">
+                            <li class="nav-item" sec:authorize="hasRole('TECHNICIAN')">
+                                <a th:href="@{/technician/dashboard}" class="nav-link scroll-link">My Profile</a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('ADMIN')">
+                                <a th:href="@{/admin/dashboard}" class="nav-link scroll-link">My Profile</a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('CUSTOMER')">
+                                <a th:href="@{/customer/dashboard}" class="nav-link scroll-link">My Profile</a>
+                            </li>
+
+                            <li class="nav-item" sec:authorize="hasRole('SUPER_ADMIN')">
+                                <a th:href="@{/super-admin/dashboard}" class="nav-link scroll-link">My Profile</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Login Button -->
+                    <ul class="navbar-nav align-items-center">
+                        <li sec:authorize="!isAuthenticated()" class="nav-item">
+                            <a href="/auth/login" class="btn btn-login" th:text="#{navbar.login}"></a>
+                        </li>
+                    </ul>
+
+                    <!-- Logout Button -->
+                    <ul class="navbar-nav align-items-center">
+                        <li sec:authorize="isAuthenticated()" class="nav-item">
+                            <a href="/auth/logout" class="nav-link" th:text="#{navbar.logout}">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+</div>
+</body>
+</html>

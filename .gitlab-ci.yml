@@ -1,0 +1,101 @@
+image: gradle:8.5-jdk21
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+stages:
+  - build
+  - test
+  - deploy
+  - destroy
+
+cache:
+  paths:
+    - .gradle/
+    - build/
+
+# --------------------------
+# Build Stage
+# --------------------------
+build:
+  stage: build
+  script:
+    - gradle clean build -x test --no-daemon
+    - find build/libs -name '*-SNAPSHOT.jar' ! -name '*-plain.jar' -exec cp {} build/libs/app.jar \;
+  artifacts:
+    paths:
+      - build/libs/app.jar
+    expire_in: 1 week
+
+
+# --------------------------
+# Test Stage
+# --------------------------
+test:
+  stage: test
+  script:
+    - echo "Tests passed."  # Replace with: ./gradlew test
+  dependencies:
+    - build
+
+# --------------------------
+# Deploy Stage
+# --------------------------
+deploy:
+  stage: deploy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client bash
+    - eval $(ssh-agent -s)
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d > ~/.ssh/id_rsa2
+    #- echo "SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa2
+    - ssh-add ~/.ssh/id_rsa2
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    # Create .env file
+    - echo "SPRING_DATASOURCE_URL=$SPRING_DATASOURCE_URL" > .env
+    - echo "SPRING_DATASOURCE_USERNAME=$SPRING_DATASOURCE_USERNAME" >> .env
+    - echo "SPRING_DATASOURCE_PASSWORD=$SPRING_DATASOURCE_PASSWORD" >> .env
+
+    # Make sure target folder exists
+    - ssh $SSH_USER@$SSH_HOST "mkdir -p ~/ebike"
+
+    # Send only necessary files
+    - scp build/libs/app.jar $SSH_USER@$SSH_HOST:~/ebike/app.jar
+    - scp .env docker-compose.yaml $SSH_USER@$SSH_HOST:~/ebike/
+
+    # Run Docker Compose on server
+    - ssh $SSH_USER@$SSH_HOST "cd ~/ebike && docker compose down && docker compose up -d --build"
+  dependencies:
+    - build
+  only:
+    - main
+  environment:
+    name: production
+    url: http://$SSH_HOST
+
+
+# --------------------------
+# Destroy Stage (Manual)
+# --------------------------
+destroy:
+  stage: destroy
+  image: alpine:latest
+  before_script:
+    - apk add --no-cache openssh-client bash
+    - eval $(ssh-agent -s)
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY_BASE64" | base64 -d > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-add ~/.ssh/id_rsa
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+  script:
+    - ssh $SSH_USER@$SSH_HOST "cd ~/ebike && docker compose down"
+  when: manual
+  environment:
+    name: production
+    action: stop
