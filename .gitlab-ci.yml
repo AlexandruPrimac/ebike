@@ -20,7 +20,7 @@ cache:
 build:
   stage: build
   script:
-    - gradle clean build -x test --no-daemon
+    - gradle clean build --no-daemon
     - find build/libs -name '*-SNAPSHOT.jar' ! -name '*-plain.jar' -exec cp {} build/libs/app.jar \;
   artifacts:
     paths:
