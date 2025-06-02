@@ -1,15 +1,28 @@
 services:
-  db:
-    image: postgres:17.2-alpine
-    restart: always
-    container_name: 'eval_ebike'
-    environment:
-      POSTGRES_DB: 'app_dev'
-      POSTGRES_USER: 'spring'
-      POSTGRES_PASSWORD: 'spring'
+  backend:
+    build: .
+    container_name: spring-app
     ports:
-      - '2000:5432'
+      - "80:8080"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    container_name: postgres-db
+    restart: always
+    ports:
+      - "2000:5432"
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql/data
+
 volumes:
-  db-data:
+  pgdata:
