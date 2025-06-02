@@ -4,53 +4,65 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Error Log Details</title>
+  <link rel="icon" type="image/png" th:href="@{/favicon/bike.png}" sizes="32x32">
 
+  <!-- Styles -->
   <link rel="stylesheet" href="/webjars/bootstrap/5.3.2/css/bootstrap.min.css"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" th:href="@{/css/general/navbar.css}">
   <link rel="stylesheet" th:href="@{/css/general/footer.css}">
   <link rel="stylesheet" th:href="@{/css/pages/errorlog.css}">
 
+  <!-- Scripts -->
   <script src="/js/components/footer.js" defer></script>
   <script src="/js/components/navbar.js" defer></script>
+  <script src="/js/features/errors/resolve-error.js" defer></script>
 </head>
 
 <body>
 <div th:replace="~{fragments/navbar-fragment :: navbar}"></div>
 
 <div class="container mt-5">
-  <h1 class="mb-4">Error Log Details</h1>
+  <h1 class="mb-4 text-center text-primary fw-bold">Error Log Details</h1>
 
-  <div class="card p-4 mb-4">
+  <div class="card p-4 shadow rounded-4">
     <div class="mb-3">
       <h5><i class="fas fa-bug"></i> Error Code:</h5>
-      <p th:text="${error.errorCode}">ERR123</p>
+      <p class="ms-3" th:text="${error.errorCode}">ERR123</p>
     </div>
+
     <div class="mb-3">
       <h5><i class="fas fa-layer-group"></i> Category:</h5>
-      <p th:text="${error.category}">Hardware</p>
+      <p class="ms-3" th:text="${error.category}">Hardware</p>
     </div>
+
     <div class="mb-3">
       <h5><i class="fas fa-exclamation-circle"></i> Severity:</h5>
-      <p th:text="${error.severity}" th:class="'error-severity-' + ${error.severity.toLowerCase()}">Critical</p>
+      <span th:if="${error.severity?.name() == 'INFO'}" class="badge bg-info">INFO</span>
+      <span th:if="${error.severity?.name() == 'WARNING'}" class="badge bg-warning text-dark">WARNING</span>
+      <span th:if="${error.severity?.name() == 'CRITICAL'}" class="badge bg-danger">CRITICAL</span>
+      <span th:if="${error.severity?.name() == 'MINIMAL'}" class="badge bg-secondary text-dark">MINIMAL</span>
+      <span th:if="${error.severity == null or (error.severity?.name() != 'INFO' and error.severity?.name() != 'WARNING' and error.severity?.name() != 'CRITICAL' and error.severity?.name() != 'MINIMAL')}"
+            class="badge bg-secondary">UNKNOWN</span>
     </div>
+
     <div class="mb-3">
       <h5><i class="fas fa-clock"></i> Timestamp:</h5>
-      <p th:text="${#temporals.format(error.timestamp, 'yyyy-MM-dd HH:mm')}">2025-04-28 10:00</p>
+      <p class="ms-3" th:text="${#temporals.format(error.timestamp, 'yyyy-MM-dd HH:mm')}">2025-04-28 10:00</p>
     </div>
-    <div class="mb-3">
-      <h5><i class="fas fa-cogs"></i> Test Bench ID:</h5>
-      <p th:text="${error.testBenchId}">TB-001</p>
-    </div>
-    <div class="mb-3">
-      <h5><i class="fas fa-tools"></i> Troubleshooting Steps:</h5>
-      <p th:text="${error.troubleshootingSteps}">
-        Check motor connections and perform voltage test.
-      </p>
+
+    <!-- Toggle Button or Badge -->
+    <div class="text-center mt-4">
+      <button type="button" id="resolve-btn" class="btn btn-success" th:data-id="${error.id}" th:if="${!error.resolved}">
+        <i class="fas fa-check-circle"></i> Mark as Resolved
+      </button>
+      <span class="badge bg-success p-2" th:if="${error.resolved}">
+        <i class="fas fa-check-circle"></i> Resolved
+      </span>
     </div>
 
     <div class="text-center">
-      <a th:href="@{/errorlog/list}" class="btn btn-primary mt-3">
+      <a th:href="@{/errorlog/list}" class="btn btn-primary mt-4">
         <i class="fas fa-arrow-left"></i> Back to Error Logs
       </a>
     </div>
@@ -58,6 +70,5 @@
 </div>
 
 <div th:replace="~{fragments/footer-fragment :: footer}"></div>
-
 </body>
 </html>

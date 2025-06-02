@@ -56,6 +56,11 @@ public class AdminTechnicianApiController {
     public ResponseEntity<AdminDto> promoteTechnicianToAdmin(@PathVariable UUID id) {
         logger.info("Received promote request for technician {}", id);
         Admin promotedAdmin = userService.promoteTechnicianToAdmin(id);
+
+        if (promotedAdmin == null) {
+            return ResponseEntity.notFound().build();
+        }
+
         AdminDto adminDto = adminMapper.toAdminDto(promotedAdmin);
         return ResponseEntity.ok(adminDto);
     }
