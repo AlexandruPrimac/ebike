@@ -50,7 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('/api/customers', {
                 method: 'POST',
                 headers: {
-                    [csrfHeader]: csrfToken,
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },

@@ -1,4 +1,4 @@
-package be.kdg.springprojectebike.visualisation.dto;
+package be.kdg.springprojectebike.webapi.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

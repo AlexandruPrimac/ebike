@@ -1,5 +1,6 @@
 package be.kdg.springprojectebike.service.bike;
 
+import be.kdg.springprojectebike.domain.bike.Battery;
 import be.kdg.springprojectebike.domain.bike.Bike;
 import be.kdg.springprojectebike.domain.bike.CustomerBike;
 import be.kdg.springprojectebike.domain.user.Customer;
@@ -84,11 +85,15 @@ public class CustomerBikeService {
                     return new NotFoundException("Bike with id " + addCustomerBikeDto.bikeId() + " not found");
                 });
 
+        Battery battery = new Battery();
+        battery.setMaxCapacity(500.0);
+
         CustomerBike customerBike = CustomerBike.builder()
                 .customer(customer)
                 .bikeName(addCustomerBikeDto.bikeName())
                 .frameNumber(addCustomerBikeDto.frameNumber())
                 .bikeSize(addCustomerBikeDto.bikeSize())
+                .battery(battery)
                 .bike(bike)
                 .build();
 

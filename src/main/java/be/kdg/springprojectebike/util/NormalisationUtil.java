@@ -1,6 +1,6 @@
-package be.kdg.springprojectebike.visualisation.util;
+package be.kdg.springprojectebike.util;
 
-import be.kdg.springprojectebike.visualisation.dto.MeasurementDTO;
+import be.kdg.springprojectebike.webapi.dto.response.MeasurementDTO;
 
 import java.util.*;
 import java.util.stream.*;

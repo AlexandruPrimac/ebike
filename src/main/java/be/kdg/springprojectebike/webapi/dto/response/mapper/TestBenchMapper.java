@@ -11,7 +11,7 @@ import static org.mapstruct.MappingConstants.ComponentModel.SPRING;
 public interface TestBenchMapper {
 
     @Mapping(target = "type", source = "plannedTest.testName")
-    @Mapping(target = "batteryCapacity", source = "test.customerBike.battery.capacity")
+    @Mapping(target = "batteryCapacity", source = "test.customerBike.battery.maxCapacity")
     @Mapping(target = "maxSupport", source = "test.customerBike.bike.motor.maxSupport")
     @Mapping(target = "enginePowerMax", source = "test.customerBike.bike.motor.maxMotorPower")
     @Mapping(target = "enginePowerNominal", source = "test.customerBike.bike.motor.nominalMotorPower")

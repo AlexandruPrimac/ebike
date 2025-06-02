@@ -1,7 +1,7 @@
 package be.kdg.springprojectebike.webapi;
 
-import be.kdg.springprojectebike.visualisation.VisualisationService;
-import be.kdg.springprojectebike.visualisation.dto.MeasurementDTO;
+import be.kdg.springprojectebike.service.visualisation.VisualisationService;
+import be.kdg.springprojectebike.webapi.dto.response.MeasurementDTO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:15
+    container_name: postgres-db
+    restart: always
+    ports:
+      - "2000:5432"
+    environment:
+      POSTGRES_DB: app_dev
+      POSTGRES_USER: spring
+      POSTGRES_PASSWORD: spring
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

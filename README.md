@@ -97,9 +97,8 @@ The SuperAdmins have access to everything listed above plus a few extra features
 #### There are 2 ways to run this project:
 1. First Way
 
-   - Go to docker-compose.yml file
-   - Run db 
-   - Then you can run the project (Intellij UI) RUN BUTTON
+   - Go to docker-compose-dev.yaml file and run it
+   - Then you can run the project (Intellij UI)
    
 
 2. Second Way
@@ -108,7 +107,7 @@ The SuperAdmins have access to everything listed above plus a few extra features
 ./gradlew bootJar
    ```
    - Rename .jar from build/libs to app.jar
-   - Move app.jar into main directory (spring project ebike) make sure its on the same level as docker-compose.yml file
+   - Move app.jar into main directory (spring project ebike) make sure its on the same level as docker-compose.yaml file
    - Run in terminal 
 ```bash
 docker compose up --build

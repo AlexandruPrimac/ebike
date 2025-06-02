@@ -1,8 +1,8 @@
-package be.kdg.springprojectebike.visualisation;
+package be.kdg.springprojectebike.service.visualisation;
 
 import be.kdg.springprojectebike.repository.test.DataFrameRepository;
-import be.kdg.springprojectebike.visualisation.dto.MeasurementDTO;
-import be.kdg.springprojectebike.visualisation.util.NormalisationUtil;
+import be.kdg.springprojectebike.webapi.dto.response.MeasurementDTO;
+import be.kdg.springprojectebike.util.NormalisationUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
