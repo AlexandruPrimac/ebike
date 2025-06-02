@@ -94,14 +94,25 @@ The SuperAdmins have access to everything listed above plus a few extra features
 1. Clone the repository:
    https://gitlab.com/kdg-ti/integration-4/2024-2025/team-1/spring-project-ebike.git
 
-2. Run the docker compose.yaml file and open docker application.
+#### There are 2 ways to run this project:
+1. First Way
 
-3. Add the PostgreSQL data source. 
+   - Go to docker-compose.yml file
+   - Run db 
+   - Then you can run the project (Intellij UI) RUN BUTTON
+   
 
-![alt text](DataSource Setup.png)
-
-
----
+2. Second Way
+   - Run in terminal 
+```bash
+./gradlew bootJar
+   ```
+   - Rename .jar from build/libs to app.jar
+   - Move app.jar into main directory (spring project ebike) make sure its on the same level as docker-compose.yml file
+   - Run in terminal 
+```bash
+docker compose up --build
+   ```
 
 ---
 
