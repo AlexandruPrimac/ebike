@@ -33,9 +33,14 @@ build:
 # --------------------------
 test:
   stage: test
-  script: ./gradlew test
+  script:
+    - ./gradlew test
   dependencies:
     - build
+  artifacts:
+    reports:
+      junit: build/test-results/test
+    expire_in: 1 week
 
 # --------------------------
 # Deploy Stage
