@@ -86,7 +86,7 @@ The SuperAdmins have access to everything listed above plus a few extra features
 
 ---
 
-## Instructions to Run the Project : http://evalebiketeam10.duckdns.org/
+## Instructions to Run the Project : http://evalebike-team1.duckdns.org/
 ### Prerequisites:
 1. **Java 21**
 
